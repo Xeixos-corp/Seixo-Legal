@@ -156,6 +156,7 @@
     <li><strong>When you create an invite</strong>, the server keeps that your account created it, when, and when it expires (7 days later). Of the invite's code it keeps only an irreversible fingerprint (hash): the code itself never reaches it when you create the invite.</li>
     <li><strong>When someone uses it</strong>, the server keeps that it was used and when, <strong>but not who used it</strong>. The conversation that opens next is kept on the server like any other.</li>
     <li><strong>Used or expired invites are deleted</strong> a day later.</li>
+    <li><strong>Daily totals.</strong> We count, per day and only as totals, how many invites are created, how often an invite page is opened and how many are accepted, so we know whether invites work. No account, no invite, no time of day. To count the openings, the page tells our server it was opened: that request carries no code, no cookies and no identifiers, but, like any request, it is kept in the hosting logs with the IP address of whoever opened the page.</li>
     <li><strong>The link</strong> points to a page of ours hosted on GitHub. The code goes in the part of the link after "#", which the browser never sends to any server: GitHub sees that someone opened the page (with the IP address, as any website does), but not the invite. The page has no tracking and no cookies.</li>
   </ul>
 

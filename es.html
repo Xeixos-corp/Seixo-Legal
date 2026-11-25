@@ -156,6 +156,7 @@
     <li><strong>Cuando creas una invitación</strong>, el servidor guarda que tu cuenta la creó, cuándo y cuándo caduca (7 días después). Del código de la invitación guarda solo una huella irreversible (hash): el código en sí nunca llega al servidor cuando la creas.</li>
     <li><strong>Cuando alguien la usa</strong>, el servidor guarda que se usó y cuándo, <strong>pero no quién la usó</strong>. La conversación que se abre después queda en el servidor como cualquier otra.</li>
     <li><strong>Las invitaciones usadas o caducadas se borran</strong> un día después.</li>
+    <li><strong>Totales por día.</strong> Contamos, por día y solo en totales, cuántas invitaciones se crean, cuántas veces se abre la página de una invitación y cuántas se aceptan, para saber si las invitaciones funcionan. Sin cuenta, sin invitación y sin hora. Para contar las aperturas, la página avisa a nuestro servidor de que se abrió: ese aviso no lleva el código, ni cookies, ni identificadores, pero, como cualquier petición, queda en los registros del alojamiento con la dirección IP de quien abrió la página.</li>
     <li><strong>El enlace</strong> apunta a una página nuestra alojada en GitHub. El código va en la parte del enlace después de «#», que el navegador nunca envía a ningún servidor: GitHub ve que alguien abrió la página (con la IP, como en cualquier web), pero no ve la invitación. La página no tiene rastreo ni cookies.</li>
   </ul>
 
