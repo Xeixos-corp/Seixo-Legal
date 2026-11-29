@@ -142,7 +142,7 @@
     <li><strong>La fecha del último uso</strong> (solo el día, nunca la hora) para poder borrar cuentas abandonadas.</li>
     <li><strong>La lista de personas que has bloqueado</strong>, visible solo para ti.</li>
     <li><strong>Un token de notificaciones</strong> de tu teléfono y los textos genéricos que tu teléfono eligió mostrar (por ejemplo, «Tienes un mensaje nuevo.»). Nunca incluyen el contenido ni quién lo envió.</li>
-    <li><strong>Un token de llamadas</strong> de tu teléfono, distinto del anterior, que permite hacerlo sonar cuando alguien te llama (ver «Sobre las llamadas de voz»).</li>
+    <li><strong>Un token de llamadas</strong> de tu teléfono, distinto del anterior, que permite hacerlo sonar cuando alguien te llama (ver «Sobre las llamadas de voz»). En el iPhone es un token de Apple; en Android, un token de Firebase de Google. Por eso el servidor sabe si tu cuenta usa iPhone o Android.</li>
   </ul>
   <p><strong>Sobre tus conversaciones:</strong></p>
   <ul>
@@ -164,10 +164,12 @@
   <ul>
     <li><strong>El sonido se cifra de extremo a extremo</strong> en tu teléfono, con claves acordadas dentro de la conversación que el protocolo Signal ya cifra. Nadie por el camino puede escucharlo, tampoco nosotros.</li>
     <li><strong>Llamar, contestar y colgar viajan como mensajes cifrados normales.</strong> El servidor los guarda como cualquier otro mensaje y no los distingue: no sabe si la llamada se contestó ni cuánto duró.</li>
-    <li><strong>Para que el teléfono suene con la app cerrada</strong>, el servidor pide a Apple que despierte el teléfono de quien recibe. Por eso, <strong>el servidor sabe que tu cuenta pidió hacer sonar el teléfono de otra cuenta, y cuándo</strong>. Esto no queda en nuestra base de datos, pero la petición queda en los registros del alojamiento, como cualquier otra. La notificación que va a Apple lleva solo un número aleatorio de la llamada: ni tu nombre, ni tu ID, ni la conversación. Solo puedes hacer sonar a alguien con quien ya tienes una conversación a dos y que no te ha bloqueado.</li>
+    <li><strong>Para que el teléfono suene con la app cerrada</strong>, el servidor pide a Apple (en un iPhone) o a Google, a través de Firebase (en un Android), que despierte el teléfono de quien recibe. Por eso, <strong>el servidor sabe que tu cuenta pidió hacer sonar el teléfono de otra cuenta, y cuándo</strong>. Esto no queda en nuestra base de datos, pero la petición queda en los registros del alojamiento, como cualquier otra. La notificación que va a Apple o a Google lleva solo un número aleatorio de la llamada: ni tu nombre, ni tu ID, ni la conversación. Solo puedes hacer sonar a alguien con quien ya tienes una conversación a dos y que no te ha bloqueado.</li>
+    <li><strong>Si te rindes antes de que contesten</strong>, tu teléfono pide al servidor que el otro teléfono deje de sonar (un Android con la app cerrada no tiene otra forma de saberlo). Por eso, en ese caso, <strong>el servidor también sabe que esa llamada dejó de sonar sin ser contestada</strong>. Como la petición anterior, no queda en nuestra base de datos, solo en los registros del alojamiento.</li>
     <li><strong>El sonido pasa siempre por un servidor de retransmisión de Cloudflare</strong>, incluso entre contactos, para que la otra persona nunca sepa tu dirección IP. Cloudflare ve las direcciones IP de los dos lados, la hora, la duración y la cantidad de datos de la llamada, pero no el sonido, que va cifrado.</li>
-    <li><strong>Si aceptas llamadas en cada conversación.</strong> Tu teléfono solo suena para quien ya tiene conversación contigo (le has escrito al menos una vez, o fuiste tú quien empezó la conversación). Como una llamada con la app cerrada llega por una notificación que el iPhone muestra antes de que la app pueda decidir, es el servidor quien tiene que saber si puede hacerte sonar: guarda, para cada conversación, si ya has participado en ella. Nunca lo que escribiste.</li>
-    <li><strong>Las llamadas no quedan en el historial de la app Teléfono del iPhone</strong>, que se sincroniza con iCloud. En la conversación queda una línea («Llamada de voz · 3:12»), solo en vuestros teléfonos, que desaparece con el temporizador de la conversación.</li>
+    <li><strong>Si aceptas llamadas en cada conversación.</strong> Tu teléfono solo suena para quien ya tiene conversación contigo (le has escrito al menos una vez, o fuiste tú quien empezó la conversación). Como una llamada con la app cerrada llega por una notificación que el teléfono muestra antes de que la app pueda decidir, es el servidor quien tiene que saber si puede hacerte sonar: guarda, para cada conversación, si ya has participado en ella. Nunca lo que escribiste.</li>
+    <li><strong>Las llamadas no quedan en el historial de la app Teléfono</strong>, ni en el iPhone (que lo sincroniza con iCloud) ni en Android. En la conversación queda una línea («Llamada de voz · 3:12»), solo en vuestros teléfonos, que desaparece con el temporizador de la conversación.</li>
+    <li><strong>En Android, una llamada entrante aparece sobre la pantalla bloqueada</strong>, como una llamada normal, para que puedas contestar sin desbloquear. Solo se ve la pantalla de la llamada: el resto de la app sigue oculto hasta que desbloquees, y deja de aparecer sobre el bloqueo cuando la llamada termina.</li>
   </ul>
 
   <p><strong>Sobre las fotos y los archivos que envías:</strong></p>
@@ -210,12 +212,12 @@
   <h2>Permisos del teléfono</h2>
   <ul>
     <li><strong>Cámara</strong>: para leer el código QR de un contacto y para hacer fotos que decidas enviar. Un código QR se lee en el teléfono y nunca se envía ni se guarda; una foto solo sale si la envías, cifrada.</li>
-    <li><strong>Fotos</strong>: ningún acceso a tu galería. Cuando eliges una foto para enviar, es el propio iPhone el que te muestra la galería y entrega a la app solo la que elegiste.</li>
-    <li><strong>Archivos</strong>: ningún acceso a tus archivos. Cuando eliges uno para enviar, es el propio iPhone el que te muestra los archivos y entrega a la app solo el que elegiste.</li>
+    <li><strong>Fotos</strong>: ningún acceso a tu galería. Cuando eliges una foto para enviar, es el propio sistema del teléfono (iPhone o Android) el que te muestra la galería y entrega a la app solo la que elegiste.</li>
+    <li><strong>Archivos</strong>: ningún acceso a tus archivos. Cuando eliges uno para enviar, es el propio sistema del teléfono el que te muestra los archivos y entrega a la app solo el que elegiste.</li>
     <li><strong>Ubicación</strong>: solo «mientras se usa la app», y solo cuando decides enviar tu ubicación a una conversación. Se lee una vez, en ese momento, y va cifrada. Nunca en segundo plano.</li>
     <li><strong>Micrófono</strong>: solo para grabar mensajes de voz, cuando pulsas el botón, y durante las llamadas de voz. Tu voz se cifra en el teléfono antes de salir.</li>
-    <li><strong>Face ID</strong>: solo para desbloquear la app, si activas el bloqueo. Lo gestiona el propio sistema del teléfono; nada sale del aparato.</li>
-    <li><strong>Notificaciones</strong>: para que sepas que ha llegado un mensaje.</li>
+    <li><strong>Face ID o huella dactilar</strong>: solo para desbloquear la app, si activas el bloqueo. Lo gestiona el propio sistema del teléfono; nada sale del aparato.</li>
+    <li><strong>Notificaciones</strong>: para que sepas que ha llegado un mensaje y, en Android, para mostrar una llamada entrante a pantalla completa.</li>
   </ul>
 
   <h2>Qué no recogemos</h2>
@@ -238,7 +240,7 @@
   <ul>
     <li><strong>Las personas de la conversación</strong>: solo ellas pueden descifrar el contenido, en sus teléfonos.</li>
     <li><strong>Supabase Inc.</strong>, que aloja la base de datos, el servidor y los archivos cifrados de las fotos y de los archivos enviados en la Unión Europea (París). Tiene acceso a los datos descritos arriba y al contenido cifrado, que no puede leer, así como al contenido de los mensajes denunciados. Es una empresa estadounidense: los servidores están en Europa, pero la empresa que los opera está sujeta a la ley de Estados Unidos, y una solicitud legal hecha allí puede alcanzarla. Lo que habría para entregar es exactamente lo que describe esta política: texto cifrado que nadie fuera de la conversación puede abrir, y metadatos mínimos que se borran solos en los plazos indicados arriba.</li>
-    <li><strong>Expo (650 Industries, Inc.) y Apple</strong>, que hacen llegar las notificaciones a tu teléfono. Reciben el token y el texto genérico de la notificación: nunca el contenido ni el remitente. Las notificaciones de llamada van directamente de nuestro servidor a Apple, con el token de llamadas y un número aleatorio de la llamada.</li>
+    <li><strong>Expo (650 Industries, Inc.), y Apple (iPhone) o Google (Android, a través de Firebase Cloud Messaging)</strong>, que hacen llegar las notificaciones a tu teléfono. Reciben el token y el texto genérico de la notificación: nunca el contenido ni el remitente. Las notificaciones de llamada van directamente de nuestro servidor a Apple o a Google, con el token de llamadas y un número aleatorio de la llamada.</li>
     <li><strong>Cloudflare, Inc.</strong>, que retransmite el sonido de las llamadas de voz. Ve las direcciones IP de los dos lados, la hora, la duración y la cantidad de datos de cada llamada, pero no el sonido, que va cifrado de extremo a extremo. Como Supabase, es una empresa estadounidense.</li>
     <li><strong>Proton AG</strong>, solo si nos escribes a seixo.app@proton.me.</li>
     <li><strong>Resend (Resend, Inc.)</strong>, que envía al desarrollador el correo de aviso de cada denuncia. Ese correo solo dice que llegó una denuncia, cuántas personas denunciaron la cuenta y si está suspendida: nunca el texto denunciado ni identificadores.</li>

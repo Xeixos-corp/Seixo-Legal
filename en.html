@@ -142,7 +142,7 @@
     <li><strong>The date you last used the app</strong> (the day only, never the time), so abandoned accounts can be deleted.</li>
     <li><strong>The list of people you have blocked</strong>, visible only to you.</li>
     <li><strong>A notification token</strong> for your phone and the generic text your phone chose to display (for example, “You have a new message.”). It never includes the content or the sender.</li>
-    <li><strong>A call token</strong> for your phone, separate from the one above, which lets it ring when someone calls you (see “About voice calls”).</li>
+    <li><strong>A call token</strong> for your phone, separate from the one above, which lets it ring when someone calls you (see “About voice calls”). On an iPhone it is an Apple token; on Android, a token from Google’s Firebase. So the server learns whether your account uses an iPhone or Android.</li>
   </ul>
   <p><strong>About your conversations:</strong></p>
   <ul>
@@ -164,10 +164,12 @@
   <ul>
     <li><strong>The sound is end-to-end encrypted</strong> on your phone, with keys agreed inside the conversation that the Signal Protocol already encrypts. Nobody along the way can listen to it, including us.</li>
     <li><strong>Calling, answering and hanging up travel as ordinary encrypted messages.</strong> The server stores them like any other message and cannot tell them apart: it does not know whether a call was answered or how long it lasted.</li>
-    <li><strong>To make a phone ring while the app is closed</strong>, the server asks Apple to wake the recipient’s phone. So <strong>the server knows that your account asked for another account’s phone to be rung, and when</strong>. This is not kept in our database, but the request stays in the hosting logs, like any other. The notification sent to Apple carries only a random number for the call: not your name, not your ID, not the conversation. You can only ring someone you already have a one-to-one conversation with and who has not blocked you.</li>
+    <li><strong>To make a phone ring while the app is closed</strong>, the server asks Apple (for an iPhone) or Google, through Firebase (for Android), to wake the recipient’s phone. So <strong>the server knows that your account asked for another account’s phone to be rung, and when</strong>. This is not kept in our database, but the request stays in the hosting logs, like any other. The notification sent to Apple or Google carries only a random number for the call: not your name, not your ID, not the conversation. You can only ring someone you already have a one-to-one conversation with and who has not blocked you.</li>
+    <li><strong>If you give up before the call is answered</strong>, your phone asks the server to make the other phone stop ringing (an Android phone with the app closed has no other way to know). So, in that case, <strong>the server also learns that this call stopped ringing unanswered</strong>. Like the request above, this is not kept in our database, only in the hosting logs.</li>
     <li><strong>The sound always goes through a Cloudflare relay server</strong>, even between contacts, so the other person never learns your IP address. Cloudflare sees both sides’ IP addresses, and the time, length and amount of data of the call, but not the sound, which is encrypted.</li>
-    <li><strong>Whether you accept calls in each conversation.</strong> Your phone only rings for people you already talk to (you have written to them at least once, or you started the conversation). Because a call to a closed app arrives as a notification the iPhone shows before the app can decide, the server has to know whether it may ring you: for each conversation it keeps whether you have taken part in it. Never what you wrote.</li>
-    <li><strong>Calls are not added to the iPhone’s Phone app history</strong>, which syncs through iCloud. The conversation shows a line (“Voice call · 3:12”), only on your two phones, which disappears with the conversation’s timer.</li>
+    <li><strong>Whether you accept calls in each conversation.</strong> Your phone only rings for people you already talk to (you have written to them at least once, or you started the conversation). Because a call to a closed app arrives as a notification the phone shows before the app can decide, the server has to know whether it may ring you: for each conversation it keeps whether you have taken part in it. Never what you wrote.</li>
+    <li><strong>Calls are not added to the Phone app’s history</strong>, neither on an iPhone (which syncs it through iCloud) nor on Android. The conversation shows a line (“Voice call · 3:12”), only on your two phones, which disappears with the conversation’s timer.</li>
+    <li><strong>On Android, a ringing call shows over the lock screen</strong>, like an ordinary call, so you can answer without unlocking. Only the call screen is visible: the rest of the app stays hidden until you unlock, and stops showing over the lock screen when the call ends.</li>
   </ul>
 
   <p><strong>About the photos and files you send:</strong></p>
@@ -210,12 +212,12 @@
   <h2>Phone permissions</h2>
   <ul>
     <li><strong>Camera</strong>: to scan a contact's QR code and to take photos you choose to send. A QR code is read on the phone and never sent or stored; a photo only leaves if you send it, encrypted.</li>
-    <li><strong>Photos</strong>: no access to your library. When you choose a photo to send, the iPhone itself shows you your library and hands the app only the one you picked.</li>
-    <li><strong>Files</strong>: no access to your files. When you choose one to send, the iPhone itself shows you your files and hands the app only the one you picked.</li>
+    <li><strong>Photos</strong>: no access to your library. When you choose a photo to send, the phone’s own system (iPhone or Android) shows you your library and hands the app only the one you picked.</li>
+    <li><strong>Files</strong>: no access to your files. When you choose one to send, the phone’s own system shows you your files and hands the app only the one you picked.</li>
     <li><strong>Location</strong>: only “while using the app”, and only when you choose to send your location to a conversation. It is read once, at that moment, and travels encrypted. Never in the background.</li>
     <li><strong>Microphone</strong>: only to record voice messages, when you press the button, and during voice calls. Your voice is encrypted on the phone before it leaves.</li>
-    <li><strong>Face ID</strong>: only to unlock the app, if you turn the lock on. It is handled by the phone's own system; nothing leaves the device.</li>
-    <li><strong>Notifications</strong>: so you know a message has arrived.</li>
+    <li><strong>Face ID or fingerprint</strong>: only to unlock the app, if you turn the lock on. It is handled by the phone's own system; nothing leaves the device.</li>
+    <li><strong>Notifications</strong>: so you know a message has arrived and, on Android, to show a ringing call full screen.</li>
   </ul>
 
   <h2>What we do not collect</h2>
@@ -238,7 +240,7 @@
   <ul>
     <li><strong>The people in the conversation</strong>: only they can decrypt the content, on their own phones.</li>
     <li><strong>Supabase Inc.</strong>, which hosts the database, the server and the encrypted photo and file uploads in the European Union (Paris). It has access to the data described above and to the encrypted content, which it cannot read, as well as to the content of reported messages. It is a United States company: the servers are in Europe, but the company operating them is subject to US law, and a legal demand made there can reach it. What would be there to hand over is exactly what this policy describes: encrypted text nobody outside the conversation can open, and minimal metadata that deletes itself within the periods given above.</li>
-    <li><strong>Expo (650 Industries, Inc.) and Apple</strong>, which relay notifications to your phone. They receive the token and the generic notification text: never the content or the sender. Call notifications go straight from our server to Apple, with the call token and a random number for the call.</li>
+    <li><strong>Expo (650 Industries, Inc.), and Apple (iPhone) or Google (Android, through Firebase Cloud Messaging)</strong>, which relay notifications to your phone. They receive the token and the generic notification text: never the content or the sender. Call notifications go straight from our server to Apple or Google, with the call token and a random number for the call.</li>
     <li><strong>Cloudflare, Inc.</strong>, which relays the sound of voice calls. It sees both sides’ IP addresses, and the time, length and amount of data of each call, but not the sound, which is end-to-end encrypted. Like Supabase, it is a US company.</li>
     <li><strong>Proton AG</strong>, only if you write to us at seixo.app@proton.me.</li>
     <li><strong>Resend (Resend, Inc.)</strong>, which sends the developer the alert email for each report. That email only says a report arrived, how many people have reported the account and whether it is suspended: never the reported text or any identifiers.</li>

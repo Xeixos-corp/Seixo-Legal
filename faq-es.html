@@ -180,9 +180,9 @@
   <p>Por eso, antes de salir, la foto se <strong>rehace a partir de los píxeles</strong>: sale un archivo nuevo, sin nada de eso. Y la app no da por hecho que ha funcionado: lee el archivo que ha producido, campo a campo, y <strong>se niega a enviar</strong> si ha quedado algún dato que no debería. Si alguna vez ves esa negativa, es la app protegiéndote, no una avería.</p>
   <p>Tres cosas más que conviene saber:</p>
   <ul>
-    <li><strong>La app nunca ve tu galería.</strong> Cuando eliges una foto, es el propio iPhone el que te muestra la galería y entrega a la app solo la que elegiste. Lo mismo cuando compartes una foto desde otra app: Seixo recibe solo esa, y la trata exactamente igual.</li>
+    <li><strong>La app nunca ve tu galería.</strong> Cuando eliges una foto, es el propio sistema del teléfono el que te muestra la galería y entrega a la app solo la que elegiste. Lo mismo cuando compartes una foto desde otra app: Seixo recibe solo esa, y la trata exactamente igual.</li>
     <li><strong>Las fotos desaparecen como los mensajes.</strong> En el servidor duran como mucho 24 horas, y se borran aproximadamente un minuto después del mensaje al que pertenecen.</li>
-    <li><strong>No hay botón para guardar una foto recibida.</strong> Sería la forma más fácil de sacarla del alcance del temporizador. Quien de verdad quiera guardarla puede hacer una captura de pantalla, pero entonces es una decisión, no un toque sin querer, y la otra persona se entera.</li>
+    <li><strong>No hay botón para guardar una foto recibida.</strong> Sería la forma más fácil de sacarla del alcance del temporizador. Quien de verdad quiera guardarla puede hacer una captura de pantalla, pero entonces es una decisión, no un toque sin querer, y la otra persona se entera. En Android ni eso: las capturas están bloqueadas dentro de las conversaciones.</li>
   </ul>
 
   <h2>¿Puedo enviar archivos, como un PDF o un Excel?</h2>
@@ -195,10 +195,10 @@
   <p>Sí, una vez cada vez. Pulsa el clip y elige <strong>«Enviar mi ubicación»</strong>. La app te explica lo que va a pasar y solo la envía si confirmas.</p>
   <p>La ubicación va cifrada solo para esa conversación, como un mensaje: el servidor nunca la ve. Es tu posición en ese momento, no sigue tus movimientos, y desaparece con el temporizador de la conversación. Seixo solo pide acceso a la ubicación «mientras se usa la app» y nunca la lee en segundo plano.</p>
   <p>Quien la recibe ve las coordenadas y un botón <strong>«Abrir en un mapa»</strong>, que ofrece Mapas y, si están instalados, Google Maps y Waze. Solo entonces la empresa del mapa elegido sabe de qué sitio se trata, porque es ella la que dibuja el mapa. Por eso la app no muestra un mapa en la conversación.</p>
-  <p><strong>En una emergencia, no cuentes con Seixo.</strong> Llama al 112 (o al número de emergencias de tu país) o usa la Emergencia SOS del iPhone, que también envía tu ubicación a tus contactos de emergencia. Un mensaje depende de que la otra persona tenga el teléfono encendido y vea la notificación.</p>
+  <p><strong>En una emergencia, no cuentes con Seixo.</strong> Llama al 112 (o al número de emergencias de tu país) o usa la función de emergencia de tu teléfono (Emergencia SOS en el iPhone, SOS de emergencia en Android), que también puede enviar tu ubicación a tus contactos de emergencia. Un mensaje depende de que la otra persona tenga el teléfono encendido y vea la notificación.</p>
 
   <h2>¿Puedo hacer llamadas de voz?</h2>
-  <p>Sí, en una conversación a dos. Toca el teléfono en la parte de arriba de la conversación. Quien recibe ve la llamada como una llamada normal del iPhone, incluso con la pantalla bloqueada y la app cerrada, y contesta o rechaza como siempre.</p>
+  <p>Sí, en una conversación a dos, entre iPhone y Android. Toca el teléfono en la parte de arriba de la conversación. Quien recibe ve la llamada como una llamada normal, incluso con la pantalla bloqueada y la app cerrada, y contesta o rechaza como siempre.</p>
 
   <p><strong>Tu teléfono solo suena para quien ya tiene conversación contigo</strong>: alguien a quien ya has escrito al menos una vez, o con quien fuiste tú quien empezó la conversación. Si otra persona abre una conversación contigo y llama enseguida, el teléfono no suena: queda una línea en la conversación diciendo que llamó. Si le respondes, sus siguientes llamadas ya suenan. Esto no depende de los mensajes: aunque desaparezcan, sigue contando.</p>
 
@@ -216,7 +216,7 @@
 
   <h2>¿La otra persona sabe si hago una captura de pantalla?</h2>
   <p>Sí. Si haces una captura de pantalla dentro de una conversación, aparece en esa conversación, para todos, una línea que dice que la hiciste. No genera notificación.</p>
-  <p>Es una cortesía, no una protección. El iPhone solo avisa a la app cuando la captura ya está hecha, y una foto de la pantalla hecha con otro teléfono no se detecta en absoluto. Lo que cambia el aviso es que una captura aquí deja de ser silenciosa.</p>
+  <p>Es una cortesía, no una protección. El iPhone solo avisa a la app cuando la captura ya está hecha, y una foto de la pantalla hecha con otro teléfono no se detecta en absoluto. Lo que cambia el aviso es que una captura aquí deja de ser silenciosa. En Android se va más lejos: dentro de una conversación, las capturas y las grabaciones de pantalla quedan bloqueadas (salen negras), y la conversación tampoco aparece en la lista de apps recientes.</p>
 
   <h2>¿Por qué la notificación no dice quién escribió ni qué decía?</h2>
   <p>Porque no hay forma de decirlo, y porque es mejor así.</p>
@@ -283,8 +283,11 @@
   <p>Basta con abrir la app de vez en cuando. Y ten en cuenta que esto también se aplica a una cuenta de la que tengas copia de seguridad: si la cuenta se borra, la copia deja de servir para volver a entrar.</p>
 
   <h2>¿Hay versión para Android o para ordenador?</h2>
-  <p>Por ahora Seixo es solo para iPhone.</p>
-  <p>Android está previsto (buena parte del trabajo ya está hecha, porque el núcleo criptográfico es el mismo en ambos sistemas), pero no hay fecha, y prefiero no inventarla. Para ordenador no hay planes.</p>
+  <p><strong>Sí, para Android.</strong> No está en Google Play: se instala desde un archivo (APK) publicado en nuestra página de GitHub, que muestra también su huella (SHA-256) para quien quiera comprobar que el archivo es nuestro. Para instalarlo, Android pide permiso para «instalar apps desconocidas» desde el navegador.</p>
+  <p>Funciona como en el iPhone: las mismas conversaciones, cifradas de la misma forma, e iPhone y Android hablan entre sí. Las notificaciones, y las llamadas con la app cerrada, pasan por Firebase de Google, como ocurre con casi todas las apps en Android.</p>
+  <p>Las actualizaciones no son automáticas: cuando haya una versión nueva, la app avisa, con el enlace para descargarla.</p>
+  <p><strong>En algunos teléfonos (sobre todo Huawei, Xiaomi y Samsung)</strong>, el ahorro de batería impide que la app despierte cuando está cerrada, y las notificaciones o las llamadas llegan tarde o no llegan. Si pasa, en los ajustes de batería del teléfono, deja que Seixo se inicie y funcione en segundo plano.</p>
+  <p>Para ordenador no hay planes.</p>
 
   <h2>No he encontrado aquí mi pregunta</h2>
   <div class="contact-box">
