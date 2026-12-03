@@ -264,7 +264,8 @@
   <ul>
     <li><strong>It is ours, and the server is its phone.</strong> So, unlike any other conversation, <strong>what you write to the demo account is decrypted by our server</strong>: it is the other end of the conversation. It reads each message only to reply, with sample messages that are always the same (one of them with offensive language, to show the filter), and it does not keep or log what it read.</li>
     <li><strong>Calls to the demo account:</strong> it answers and plays your own voice back, so you can try a call with a single phone. For that, the sound goes through Cloudflare’s call server (SFU), which decrypts it to send it back: <strong>on this call, and only this one, your voice is not end-to-end encrypted</strong>. Nothing is recorded.</li>
-    <li><strong>What it keeps:</strong> the account's own keys and, for each person who writes to it, their ID, the encrypted session with them, whether they have received the sample messages and how many replies they got that day.</li>
+    <li><strong>What it keeps:</strong> the account's own keys and, for each person who writes to it, their ID, the encrypted session with them, whether they have received the sample messages and the account's profile, and how many replies they got that day.</li>
+    <li><strong>It has a profile of its own</strong>, “Seixo Demo”, with a sample photo, which it sends to whoever writes to it, so you can see how a received profile looks. Your profile is never sent to it.</li>
     <li><strong>No other conversation</strong> goes through this code.</li>
   </ul>
 
