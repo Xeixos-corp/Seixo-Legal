@@ -120,7 +120,7 @@
   <header>
     <p class="brand">Seixo</p>
     <h1>Frequently asked questions</h1>
-    <p class="updated">Last updated: 3 December 2026</p>
+    <p class="updated">Last updated: 5 December 2026</p>
   </header>
 
   <p>Answers to the questions Seixo raises by being unlike other messaging apps: it asks for no phone number, does not keep your conversations, and cannot read them. Everything here is verifiable in how the app behaves.</p>
@@ -180,6 +180,7 @@
   <p>So before it leaves, the photo is <strong>rebuilt from its pixels</strong>: a new file comes out, with none of that. And the app does not trust that it worked: it reads the file it produced, field by field, and <strong>refuses to send</strong> if anything that should not be there survived. If you ever see that refusal, it is the app protecting you, not a fault.</p>
   <p>Three more things worth knowing:</p>
   <ul>
+    <li><strong>GIFs are cleaned too.</strong> A GIF from your library cannot be rebuilt without losing its animation, so the app removes its comments and hidden data block by block, and keeps only the frames and the timing between them.</li>
     <li><strong>The app never sees your library.</strong> When you choose a photo, the phone's own system shows you your library and hands the app only the one you picked. The same when you share a photo from another app: Seixo receives only that one, and treats it exactly the same way.</li>
     <li><strong>Photos disappear like messages.</strong> On the server they last at most 24 hours, and are deleted about a minute after the message they belong to.</li>
     <li><strong>There is no button to save a photo you received.</strong> It would be the easiest way to put it beyond the timer's reach. Anyone who truly wants to keep it can take a screenshot, but then it is a decision, not a stray tap, and the other person will know. On Android not even that: screenshots are blocked inside conversations.</li>
@@ -225,6 +226,8 @@
   <h2>Are there stickers?</h2>
   <p>Yes. In a conversation, tap the smiley beside the paperclip. Seixo's stickers are drawn by us and come inside the app: when you send one, <strong>no image travels</strong>, only a small code, encrypted like any message, and the other person's phone draws the sticker. The server does not learn it was a sticker. Someone on an older version of the app gets the matching emoji.</p>
 
+  <p>You can also <strong>make your own</strong>: in the same sheet, under “My stickers”, tap <strong>+</strong> and choose a photo. If the photo has a transparent background (on iPhone, pressing and holding a person or an animal in Photos cuts it out), the sticker keeps it. Your stickers stay only on your phone and travel encrypted like a photo. When someone sends you a sticker they made, press and hold it and choose <strong>“Add to my stickers”</strong>. WhatsApp stickers cannot be brought over: they are locked inside WhatsApp.</p>
+
   <h2>Does the other person know if I take a screenshot?</h2>
   <p>Yes. If you take a screenshot inside a conversation, a line appears in that conversation, for everyone, saying that you did. It does not send a notification.</p>
   <p>It is a courtesy, not a protection. The iPhone only tells the app once the screenshot has been taken, and a photo of the screen taken with another phone is not detected at all. What the notice changes is that a screenshot here is no longer silent. Android goes further: inside a conversation, screenshots and screen recordings are blocked (they come out black), and the conversation does not show in the recent apps list either.</p>
@@ -251,7 +254,7 @@
     <li>Of photos and files: one encrypted object for each, with its size rounded, and <strong>when it was downloaded</strong>. A file's name and type never reach it. That last part is close to a read receipt, and we cannot prevent it, but it exists only as long as the file does, a day at most.</li>
     <li>Your IP address. There is a distinction worth making here: in our database the IP is erased every minute, but the hosting provider's entry logs, which we do not control, keep the IP, the approximate city and postal code, your internet provider, what was requested (never the content) and, in most cases, your account id. They are kept under the provider's own rules. The app does not hide your IP; if that matters to you, use a VPN.</li>
   </ul>
-  <p>The names you give contacts, the names of groups and your profile (if you create one) never reach the server in readable form.</p>
+  <p>The names you give contacts, the names and photos of groups and your profile (if you create one) never reach the server in readable form.</p>
   <p>And you do not have to take our word for any of this. On any message, press and hold and choose <strong>"What the server saw"</strong>: the app reads that message from the server right then and shows you exactly what is there. In Settings, <strong>"What the server knows"</strong> does the same for your whole account, and at the end has a button that shows you the IP address the host sees you with at that moment. With a VPN, you see the VPN's address.</p>
   <p>News appears in the <strong>"Seixo"</strong> conversation, with the blue badge, at the top of the conversation list. It comes from a public list, the same for everyone. The app fetches it without saying who you are, and what you have read stays only on your phone. That conversation is not an account: nobody can imitate it or write to you from it.</p>
 
