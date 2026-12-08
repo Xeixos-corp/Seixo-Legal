@@ -120,7 +120,7 @@
   <header>
     <p class="brand">Seixo</p>
     <h1>Privacy policy</h1>
-    <p class="updated">Last updated: 5 December 2026</p>
+    <p class="updated">Last updated: 8 December 2026</p>
   </header>
 
   <p>This policy describes, accurately and verifiably against the app's actual source code, what data the Seixo app collects, who else has access to it, for how long, and how you can ask for it to be deleted.</p>
@@ -130,6 +130,7 @@
   <ul>
     <li>We never ask for a phone number, name, email or access to your contacts. If you want, you can show a name and a photo to the people you choose: they travel encrypted and the server does not see them.</li>
     <li>The server can never read your messages or listen to your calls: they are encrypted on your phone before they leave it. The exceptions are a message someone reports (the person who received it chooses to show it), and what you write to our automatic demo account.</li>
+    <li><strong>From version 2.0, between two people who both have it, the server no longer knows who sends each message or who talks to whom.</strong> It still knows whom each message is for, and when. We explain below what this protects and what it does not.</li>
     <li>Almost everything the server keeps deletes itself: we say below when.</li>
     <li>We use no third-party advertising, analytics or tracking.</li>
   </ul>
@@ -140,22 +141,46 @@
     <li><strong>A random identifier</strong>, created the first time you open the app. It is not linked to any data about you.</li>
     <li><strong>Your public identity key and temporary public keys</strong> (Signal Protocol), so other people can start encrypted conversations with you. Private keys never leave your phone.</li>
     <li><strong>The date you last used the app</strong> (the day only, never the time), so abandoned accounts can be deleted.</li>
-    <li><strong>The list of people you have blocked</strong>, visible only to you.</li>
+    <li><strong>The list of people you have blocked</strong>, visible only to you. It stays on the server because of people still using a version older than 2.0. With people who already use 2.0, blocking is done by your phone (see “About your mailbox”).</li>
+    <li><strong>Your mailbox</strong> (from version 2.0): that it is yours, and an irreversible fingerprint (hash) of your access key. See “About your mailbox”.</li>
     <li><strong>A notification token</strong> for your phone and the generic text your phone chose to display (for example, “You have a new message.”). It never includes the content or the sender.</li>
     <li><strong>A call token</strong> for your phone, separate from the one above, which lets it ring when someone calls you (see “About voice calls”). On an iPhone it is an Apple token; on Android, a token from Google’s Firebase. So the server learns whether your account uses an iPhone or Android.</li>
   </ul>
   <p><strong>About your conversations:</strong></p>
+  <p>Version 2.0 changes how messages arrive, but only between people who both have it. The app picks the route person by person, so what the server learns depends on who is at the other end.</p>
   <ul>
-    <li><strong>Which conversations exist and who belongs to each</strong> and, for groups, who owns them. This is the minimum the server needs to know where to deliver each message.</li>
-    <li><strong>Messages, always encrypted.</strong> For each one the server sees which conversation it belongs to, the exact time, its size and whether it should trigger a notification: never its content, unless someone reports that message (see "Reports").</li>
-    <li><strong>Who sent it:</strong> in a one-to-one conversation, <strong>this is not kept in our database</strong>. But the server knows who you are at the moment you send, and the hosting logs record that your account sent something at that time, which, for as long as those logs and the message exist, makes it possible to tell who sent it. <strong>In a group, the server can see who sent each message</strong> for as long as that message exists, because recipients need to know which key to decrypt it with.</li>
+    <li><strong>Which conversations exist and who belongs to each</strong> and, for groups, who owns them, for the conversations that go through the server: those started before version 2.0, those with someone on an older version, and all groups. <strong>A one-to-one conversation started between two 2.0 apps does not exist on the server</strong>: it exists only on the two phones. In a later version, the other conversations and groups will leave the server too.</li>
+    <li><strong>Messages, always encrypted.</strong> The server never sees their content, unless someone reports that message (see "Reports"). The rest depends on the route:
+      <ul>
+        <li><strong>With people who already use version 2.0</strong>, each message goes to that person's mailbox. The server sees whom it is for, the exact time, its size and whether it should trigger a notification. <strong>It does not see which conversation it belongs to, or who sent it</strong> (see below). In a group, each member gets their own copy in their own mailbox. The message leaves the server as soon as the recipient's phone collects it, or when the timer runs out, whichever comes first.</li>
+        <li><strong>With people still on an older version</strong>, as before: the server sees which conversation the message belongs to, the exact time, its size and whether it should trigger a notification.</li>
+      </ul>
+    </li>
+    <li><strong>Who sent it:</strong>
+      <ul>
+        <li><strong>On the version 2.0 route, the server does not learn who sent each message.</strong> The message is delivered without a logged-in session, and the sender's name is sealed inside it, encrypted: only the recipient's phone opens and checks it. There is one exception: <strong>the first message to someone you have not talked to yet goes identified</strong>, because you do not yet have that person's access key; from their reply on, it no longer does. The same happens, once, when that person changes their key.</li>
+        <li><strong>And there is a limit, which we state in full:</strong> the hosting logs record the IP address of every request, including those your phone makes while logged in. Someone operating the server <strong>in real time</strong> could try to link a delivery to your IP address and the time. What 2.0 protects is the database, the backups and everything that is kept; it does not make the server blind to traffic at the moment it passes. With a VPN or Tor, that link is harder to make.</li>
+        <li><strong>On the old route</strong>, as before: in a one-to-one conversation, the sender <strong>is not kept in our database</strong>, but the server knows who you are at the moment you send, and the hosting logs record that your account sent something at that time. <strong>In a group where someone still uses an older version</strong>, the server can see who sent each message for as long as it exists, because recipients need to know which key to decrypt it with.</li>
+      </ul>
+    </li>
     <li><strong>Group names and photos, and the names you give contacts,</strong> never reach the server in readable form. A group photo is chosen by whoever created the group and travels encrypted and silently to the members, like the name.</li>
     <li><strong>Your profile, if you create one.</strong> An optional name and photo that nobody sees by default. You choose who sees them: all your contacts (the people you have a one-to-one conversation with) or only some. They travel inside a silent, encrypted message, in the one-to-one conversation with each person you chose: the server sees a message like any other, not the name or the photo. If you remove someone, the app sends them, the same way, an instruction to delete your profile from their phone. In groups, people who are not your contacts do not see your profile, and it is never sent to the demo account. The photo is remade on your phone at a small size, without the location or the other data of the original.</li>
     <li><strong>A forwarded message</strong> is sent again, as new, encrypted for the conversation it goes to. It carries only the mark “Forwarded”: not where it came from or who wrote it first, and the server cannot link the two messages.</li>
   </ul>
+
+  <p><strong>About your mailbox (version 2.0):</strong></p>
+  <ul>
+    <li><strong>It is where messages sent to you wait</strong> until your phone collects them. Each one is deleted as soon as your phone receives it.</li>
+    <li><strong>The access key.</strong> To leave a message in your mailbox without saying who they are, someone must present your access key: a random number made on your phone. The app gives it to the people you talk to, always inside encrypted messages, and in the invites you create. The server keeps only an irreversible fingerprint of it, to check it.</li>
+    <li><strong>When you block someone, the key changes.</strong> The app makes a new key and sends it, silently and encrypted, to your other contacts. The person you blocked keeps the old one, which stops working: they can only write to you identified, and your phone throws away what they send without showing it. In a group you share, the messages they get from you do not carry the new key. The key also changes when you restore a backup on a new phone.</li>
+    <li><strong>The sender certificate.</strong> So that recipients know a message really is from you, your phone asks the server, roughly once a day, for a certificate saying “this account has this identity key”, valid for 24 hours. The server learns that your account asked for one, and when; it does not know whom you will use it with. The certificate travels encrypted inside each message.</li>
+    <li><strong>Muting a conversation.</strong> Until now, muting was marked on the server, which stopped sending you notifications for that conversation. With the mailbox, the server no longer knows which conversation each message belongs to. So when you mute a conversation, the app asks the other people in it, in an encrypted and silent message, to send to you from there without a notification. In conversations that still go through the server, the mark stays there, as before.</li>
+    <li><strong>How many deliveries you get per minute.</strong> To stop anyone from flooding your mailbox, the server counts the deliveries to each mailbox, minute by minute, and deletes that count two minutes later.</li>
+  </ul>
   <p><strong>About invites:</strong></p>
   <ul>
     <li><strong>When you create an invite</strong>, the server keeps that your account created it, when, and when it expires (7 days later). Of the invite's code it keeps only an irreversible fingerprint (hash): the code itself never reaches it when you create the invite.</li>
+    <li><strong>From version 2.0, the link also carries your access key</strong>, after the code, so that the first message from whoever uses it no longer has to go identified. The app of the person using the invite sends the server only the code, never the key.</li>
     <li><strong>When someone uses it</strong>, the server keeps that it was used and when, <strong>but not who used it</strong>. The conversation that opens next is kept on the server like any other.</li>
     <li><strong>Used or expired invites are deleted</strong> a day later.</li>
     <li><strong>Daily totals.</strong> We count, per day and only as totals, how many invites are created, how often an invite page is opened and how many are accepted, so we know whether invites work. No account, no invite, no time of day. To count the openings, the page tells our server it was opened: that request carries no code, no cookies and no identifiers, but, like any request, it is kept in the hosting logs with the IP address of whoever opened the page.</li>
@@ -166,7 +191,13 @@
   <ul>
     <li><strong>The sound is end-to-end encrypted</strong> on your phone, with keys agreed inside the conversation that the Signal Protocol already encrypts. Nobody along the way can listen to it, including us.</li>
     <li><strong>Calling, answering and hanging up travel as ordinary encrypted messages.</strong> The server stores them like any other message and cannot tell them apart: it does not know whether a call was answered or how long it lasted.</li>
-    <li><strong>To make a phone ring while the app is closed</strong>, the server asks Apple (for an iPhone) or Google, through Firebase (for Android), to wake the recipient’s phone. So <strong>the server knows that your account asked for another account’s phone to be rung, and when</strong>. This is not kept in our database, but the request stays in the hosting logs, like any other. The notification sent to Apple or Google carries only a random number for the call: not your name, not your ID, not the conversation. You can only ring someone you already have a one-to-one conversation with and who has not blocked you.</li>
+    <li><strong>To make a phone ring while the app is closed</strong>, the server asks Apple (for an iPhone) or Google, through Firebase (for Android), to wake the recipient’s phone. What the server learns depends on the route:
+      <ul>
+        <li><strong>With people who already use version 2.0</strong>, your phone makes the request without a logged-in session, with that person's access key. <strong>The server knows that someone asked for that account to be rung, and when, but not who.</strong> You can only ring someone whose access key you have, and anyone who blocked you has already changed theirs.</li>
+        <li><strong>With people still on an older version</strong>, as before: <strong>the server knows that your account asked for another account’s phone to be rung, and when</strong>. You can only ring someone you already have a one-to-one conversation with and who has not blocked you.</li>
+        <li>Either way, this is not kept in our database, but the request stays in the hosting logs, like any other, with the IP address it comes from. The notification sent to Apple or Google carries only a random number for the call: not your name, not your ID, not the conversation.</li>
+      </ul>
+    </li>
     <li><strong>If you give up before the call is answered</strong>, your phone asks the server to make the other phone stop ringing: the server sends it a second notice, through Google (Android) or Apple (iPhone, from version 1.22), carrying only the call's random number. With the app closed or the phone locked, it has no other way to know. So, in that case, <strong>the server also learns that this call stopped ringing unanswered</strong>. Like the request above, this is not kept in our database, only in the hosting logs.</li>
     <li><strong>The sound always goes through a Cloudflare relay server</strong>, even between contacts, so the other person never learns your IP address. Cloudflare sees both sides’ IP addresses, and the time, length and amount of data of the call, but not the sound, which is encrypted.</li>
     <li><strong>Whether you accept calls in each conversation.</strong> Your phone only rings for people you already talk to (you have written to them at least once, or you started the conversation). Because a call to a closed app arrives as a notification the phone shows before the app can decide, the server has to know whether it may ring you: for each conversation it keeps whether you have taken part in it. Never what you wrote.</li>
@@ -176,7 +207,9 @@
 
   <p><strong>About the photos and files you send:</strong></p>
   <ul>
-    <li><strong>Each photo is encrypted on your phone</strong> with a key made for it alone, and stored as a file named after the message it belongs to. The key travels inside the encrypted message: the server never has it and cannot open the file.</li>
+    <li><strong>Each photo is encrypted on your phone</strong> with a key made for it alone. The key travels inside the encrypted message: the server never has it and cannot open the file.</li>
+    <li><strong>What the file is called on the server.</strong> For people still on an older version, the file is named after the message it belongs to. For people who already use 2.0, it has a random name, with the time it should be deleted, and it is uploaded before the message; the name travels inside the encrypted message. So the server cannot link the file to a conversation. Any account can download such a file if it knows the name, which cannot be guessed, and what it downloads is encrypted.</li>
+    <li><strong>How many files you send per minute.</strong> On the 2.0 route, the server counts the files each account uploads, minute by minute, so nobody can fill the storage, and deletes that count two minutes later. (The upload itself, with your account, is already in the hosting logs, as always.)</li>
     <li><strong>Of the file, the server sees:</strong> its size (rounded up, so it does not reveal the photo's real size), when it was stored and <strong>when it was last downloaded</strong>. That last piece is close to a read receipt: it says roughly when the other person received the photo. We cannot prevent it, because the storage service writes it; it exists only as long as the file does.</li>
     <li><strong>In the database, who sent the file is not recorded.</strong> The storage service tries to keep it; we erase it before it is written. (The hosting logs, as for messages, record the upload.)</li>
     <li><strong>Before it leaves the phone, the photo is rebuilt</strong> without the location, the phone model, the date and the other data photos usually carry. The app checks the result and <strong>refuses to send</strong> if any of it survived.</li>
@@ -207,7 +240,7 @@
     <li>your internet provider;</li>
     <li>a technical fingerprint of the device: the way your phone negotiates the encrypted connection, which is not an identifier of you, but does tell devices apart;</li>
     <li>what was requested, for example that the account sent a message or which conversation it fetched messages from, but never the content, which is encrypted;</li>
-    <li>and, on most requests, the id of the account that made it.</li>
+    <li>and, on most requests, the id of the account that made it. Version 2.0's sealed deliveries, and its requests to ring a contact, do not carry it: they go without a logged-in session.</li>
   </ul>
   <p>We do not write that log and cannot touch it. It is kept by the hosting provider, under its own rules, which we do not control. We spell it out because, while it exists, a link between an account, a place and its activity exists at the hosting layer, exactly the information the rest of this policy goes out of its way not to create.</p>
   <p>The app does not hide your IP. If that matters to you, use a VPN or Tor.</p>
@@ -230,13 +263,14 @@
 
   <h2>How long we keep data</h2>
   <ul>
-    <li><strong>Messages</strong>: deleted from the server when the timer you chose runs out (between 30 seconds and 1 week, for the conversation or for a single message), even if nobody opens the app.</li>
+    <li><strong>Messages</strong>: deleted from the server when the timer you chose runs out (between 30 seconds and 1 week, for the conversation or for a single message), even if nobody opens the app. In the mailbox (version 2.0) they leave sooner: as soon as the recipient's phone collects them.</li>
+    <li><strong>Per-minute counts</strong> (deliveries to each mailbox and files uploaded by each account): <strong>2 minutes</strong>.</li>
     <li><strong>Voice messages</strong>: on the server for at most <strong>24 hours</strong>, or less if the timer is shorter. Anyone who does not open the app within that window will not receive them.</li>
-    <li><strong>Photos and files</strong>: on the server for at most <strong>24 hours</strong>, or less if the timer is shorter, and deleted about a minute after the message they belong to. Anyone who does not open the app within that window will not receive them. On the recipient's phone they last as long as the conversation's timer says. A file can be saved or opened in another app by whoever receives it, and from then on it no longer depends on the timer.</li>
+    <li><strong>Photos and files</strong>: on the server for at most <strong>24 hours</strong>, or less if the timer is shorter, and deleted about a minute after the timer of the message they belong to runs out. Anyone who does not open the app within that window will not receive them. On the recipient's phone they last as long as the conversation's timer says. A file can be saved or opened in another app by whoever receives it, and from then on it no longer depends on the timer.</li>
     <li><strong>Conversations</strong>: a conversation that never had a single message is deleted after <strong>7 days</strong>. A conversation that has been used stays on the server for as long as its members' accounts exist (even after every message has expired), so that it does not disappear merely for having been quiet.</li>
     <li><strong>Temporary keys never used</strong>: 30 days.</li>
     <li><strong>Accounts</strong>: deleted after <strong>6 months without opening the app</strong>, with everything that belongs to them. A backup of that account stops working.</li>
-    <li><strong>Block list, notification and call tokens, and backup credentials</strong>: for as long as the account exists.</li>
+    <li><strong>Block list, notification and call tokens, mailbox and access key fingerprint, and backup credentials</strong>: for as long as the account exists.</li>
     <li><strong>Reports</strong>: 90 days. The mark of a suspended or expelled account: for as long as the account exists.</li>
     <li><strong>IP addresses</strong>: see the section above.</li>
   </ul>
@@ -255,9 +289,10 @@
   <h2>Reports</h2>
   <p>You can report a message or a person. It is the <strong>only way message content ever reaches the server in readable form</strong> (apart from what is written to the demo account, below), and it happens only because the person who received it chooses to show it.</p>
   <ul>
-    <li><strong>A report keeps:</strong> who reported, the reported account, the conversation, and the reported message: its text, or the photo or voice message itself, which the reporter chooses to send. For a reported file, only its name goes: the file itself is not sent. For a reported location, the location does not go. <strong>Reporting a profile</strong> sends the name and photo that person shows you. <strong>Reporting a group photo</strong> sends that photo, and the account reported is the one that created the group. In a one-to-one conversation this also reveals who sent that message, which the server does not normally keep.</li>
+    <li><strong>A report keeps:</strong> who reported, the reported account, the conversation (if it exists on the server; a one-to-one conversation that exists only on the phones is reported without one), and the reported message: its text, or the photo or voice message itself, which the reporter chooses to send. For a reported file, only its name goes: the file itself is not sent. For a reported location, the location does not go. <strong>Reporting a profile</strong> sends the name and photo that person shows you. <strong>Reporting a group photo</strong> sends that photo, and the account reported is the one that created the group. In a one-to-one conversation this also reveals who sent that message, which the server does not normally keep.</li>
     <li><strong>Who sees it:</strong> only the developer, on a page reached through the link in the alert email. The email itself only says a report arrived: never the content or identifiers. A reported photo or voice message is kept in a private area of the server, and the page shows it only through a link that expires in 10 minutes.</li>
     <li><strong>For how long:</strong> the report is deleted <strong>90 days</strong> after it is made.</li>
+    <li><strong>Who can be reported.</strong> In a conversation that goes through the server, only someone in that conversation. In a conversation that exists only on the phones, the server can no longer confirm that the two people talked, because it no longer knows: it accepts the report if both accounts use version 2.0. The limit of 20 reports a day still applies, and a person still reads every report.</li>
     <li><strong>What can happen to the reported account:</strong> if three different people report it, it is suspended automatically until reviewed. If the report is confirmed, the account is expelled. A suspended or expelled account stays marked on the server for as long as it exists, and it is the only one that can see that mark.</li>
   </ul>
 
@@ -269,17 +304,18 @@
     <li><strong>What it keeps:</strong> the account's own keys and, for each person who writes to it, their ID, the encrypted session with them, whether they have received the sample messages and the account's profile, and how many replies they got that day.</li>
     <li><strong>It has a profile of its own</strong>, “Seixo Demo”, with a sample photo, which it sends to whoever writes to it, so you can see how a received profile looks. Your profile is never sent to it.</li>
     <li><strong>No other conversation</strong> goes through this code.</li>
+    <li><strong>In version 2.0, the demo account has no mailbox</strong>: the conversation with it still goes through the server as before, and the server knows who writes to it, because it is the one reading.</li>
   </ul>
 
   <h2>Your rights</h2>
   <ul>
-    <li><strong>Delete your account and all data</strong>: at any time, under Settings → “Delete account and all data”. This deletes your identity, keys, conversation memberships, block list, notification and call tokens, and backup credentials from the server, and clears the data on your phone. Messages you already sent remain encrypted until their timer deletes them, and any backup you saved stops working.</li>
+    <li><strong>Delete your account and all data</strong>: at any time, under Settings → “Delete account and all data”. This deletes your identity, keys, conversation memberships, block list, notification and call tokens, your mailbox with whatever is waiting in it, and backup credentials from the server, and clears the data on your phone. Messages you already sent remain encrypted until their timer deletes them, and any backup you saved stops working.</li>
     <li><strong>Access, correct or request a copy of your data</strong>: write to seixo.app@proton.me. Since we do not know who you are, we may ask for the ID shown in the app to find your data.</li>
     <li>If you are in the European Union, these correspond to the rights of access, rectification, erasure and portability under the GDPR.</li>
   </ul>
 
   <h2>Security</h2>
-  <p>Messages are end-to-end encrypted with the Signal Protocol (PQXDH and Double Ratchet), using the official <code>libsignal</code> library. Your keys are stored encrypted on your phone, protected by the Keychain (iOS) or Keystore (Android), and temporary session keys are renewed every 2 days. On the iPhone, the key that protects them becomes available only after you have unlocked the phone once since switching it on, and it never leaves the phone: that is what lets you answer a call on the lock screen. Voice calls are encrypted with DTLS-SRTP, with keys agreed inside the Signal session. This is not an absolute guarantee: no app can protect you if your own phone is compromised, or if someone photographs the screen with another device.</p>
+  <p>Messages are end-to-end encrypted with the Signal Protocol (PQXDH and Double Ratchet), using the official <code>libsignal</code> library. From version 2.0, between people who have it, they are also delivered with sealed sender (the same mechanism Signal uses): the sender's name is encrypted inside the message, and the recipient checks it with a certificate signed by a key of ours, whose public part ships inside the app. Your keys are stored encrypted on your phone, protected by the Keychain (iOS) or Keystore (Android), and temporary session keys are renewed every 2 days. On the iPhone, the key that protects them becomes available only after you have unlocked the phone once since switching it on, and it never leaves the phone: that is what lets you answer a call on the lock screen. Voice calls are encrypted with DTLS-SRTP, with keys agreed inside the Signal session. This is not an absolute guarantee: no app can protect you if your own phone is compromised, or if someone photographs the screen with another device.</p>
 
   <h2>Children</h2>
   <p>The app is for adults <strong>18 and over</strong> only, as the terms of use say. We do not knowingly request data from minors. We do not have an age verification mechanism.</p>

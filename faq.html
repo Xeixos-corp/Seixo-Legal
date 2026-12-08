@@ -120,7 +120,7 @@
   <header>
     <p class="brand">Seixo</p>
     <h1>Perguntas frequentes</h1>
-    <p class="updated">Última atualização: 5 de dezembro de 2026</p>
+    <p class="updated">Última atualização: 8 de dezembro de 2026</p>
   </header>
 
   <p>Respostas às perguntas que a Seixo levanta por ser diferente das outras apps de mensagens: não pede número de telefone, não guarda as tuas conversas e não consegue lê-las. Tudo o que está aqui é verificável no comportamento da app.</p>
@@ -209,7 +209,7 @@
 
   <p>A tua voz é cifrada no teu telemóvel e só a outra pessoa a ouve. O som passa sempre por um servidor de retransmissão, para que nenhum dos dois fique a saber o endereço IP do outro. Por isso a qualidade depende um pouco da ligação dos dois, como em qualquer chamada pela internet.</p>
 
-  <p>O que o servidor fica a saber de uma chamada está na <a href="index.html">política de privacidade</a>: que alguém pediu para fazer tocar o telemóvel de outra pessoa, e quando. Não sabe se atendeste nem quanto durou.</p>
+  <p>O que o servidor fica a saber de uma chamada está na <a href="index.html">política de privacidade</a>: que alguém pediu para fazer tocar o telemóvel de outra pessoa, e quando. Com quem já usa a versão 2.0, não sabe quem pediu. Não sabe se atendeste nem quanto durou.</p>
 
   <p>As chamadas do Seixo não aparecem no histórico da app Telefone e não se sincronizam com o iCloud. Na conversa fica uma linha com a duração, que desaparece com o temporizador.</p>
 
@@ -236,7 +236,7 @@
   <p>Porque não há como dizer, e porque é melhor assim.</p>
   <p>O servidor que envia a notificação <strong>nunca viu o conteúdo</strong> da mensagem: recebeu-a já cifrada. Nem sequer diz de que conversa se trata: essa informação não viaja na notificação, precisamente para que a Apple e o serviço de envio não fiquem a saber com quem falas. O texto genérico é escolhido pelo teu telemóvel, não por nós.</p>
   <p>Efeito secundário que é uma vantagem: quem espreite o teu ecrã bloqueado não fica a saber nada. Ao abrires a app, ela leva-te à conversa certa.</p>
-  <p>Se uma conversa te incomoda sem ser ao ponto de a bloqueares, podes <strong>silenciá-la</strong>: mantém o dedo sobre ela na lista e escolhe «Silenciar».</p>
+  <p>Se uma conversa te incomoda sem ser ao ponto de a bloqueares, podes <strong>silenciá-la</strong>: mantém o dedo sobre ela na lista e escolhe «Silenciar». Com quem já usa a versão 2.0, o servidor já não sabe de que conversa é cada mensagem, por isso a app pede a essas pessoas, numa mensagem cifrada e silenciosa, que te enviem dali sem notificação.</p>
 
   <h2>O que é o «número de segurança» e quando o devo comparar?</h2>
   <p>É a impressão digital da vossa conversa. Dentro de uma conversa, em <strong>«Verificar»</strong>, vês um número comprido, e a outra pessoa vê exactamente o mesmo, se estiverem mesmo a falar um com o outro e mais ninguém estiver pelo meio.</p>
@@ -246,16 +246,27 @@
   <h2>Vocês conseguem ler as minhas mensagens? O que é que o servidor sabe?</h2>
   <p>Ler, não. As mensagens são cifradas no teu telemóvel antes de saírem e a chave nunca sai de lá. O que chega ao servidor é um bloco que ele não consegue abrir.</p>
   <p>O que ele <strong>vê</strong>, e que dizemos por inteiro na <a href="index.html">política de privacidade</a>:</p>
+  <p>A partir da versão 2.0, isto depende de quem está do outro lado. <strong>Entre duas pessoas que já tenham a 2.0</strong>:</p>
+  <ul>
+    <li>Cada mensagem vai para a caixa de correio de quem a recebe. O servidor vê <strong>a quem se destina</strong>, a hora e o tamanho. <strong>Não vê de que conversa é, nem quem a enviou</strong>, e uma conversa a dois começada entre duas apps 2.0 não existe no servidor. A primeira mensagem a alguém novo é a excepção: vai identificada, porque ainda não tens a chave dessa pessoa.</li>
+    <li>De cada chamada: que alguém pediu para fazer tocar uma conta, e quando, mas não quem.</li>
+    <li>O limite: os registos do alojamento guardam o endereço IP de cada pedido. Quem operasse o servidor em tempo real poderia tentar ligar uma entrega a um IP e a uma hora. O Signal tem o mesmo limite.</li>
+  </ul>
+  <p><strong>Com quem ainda usa uma versão anterior</strong>, e em todos os grupos, como antes:</p>
   <ul>
     <li>Que conversas existem e quem pertence a cada uma: é o mínimo para saber a quem entregar cada mensagem.</li>
-    <li>De cada mensagem: a que conversa pertence, a hora e o tamanho. Nunca o conteúdo: a não ser o de uma mensagem que alguém nos denuncie, e só essa.</li>
-    <li>De cada chamada: que uma conta pediu para fazer tocar outra, e quando. Nunca o som, nem se foi atendida, nem quanto durou.</li>
-    <li>Numa conversa a dois, <strong>não guarda quem enviou na base de dados</strong>, mas os registos do alojamento permitem sabê-lo enquanto existirem. <strong>Num grupo, guarda</strong>: quem recebe precisa de saber com que chave decifrar. Dizemos isto porque é verdade, não porque nos agrade.</li>
+    <li>De cada mensagem: a que conversa pertence, a hora e o tamanho.</li>
+    <li>De cada chamada: que uma conta pediu para fazer tocar outra, e quando.</li>
+    <li>Numa conversa a dois, <strong>não guarda quem enviou na base de dados</strong>, mas os registos do alojamento permitem sabê-lo enquanto existirem. <strong>Num grupo em que alguém ainda use uma versão anterior, guarda</strong>: quem recebe precisa de saber com que chave decifrar. Dizemos isto porque é verdade, não porque nos agrade.</li>
+  </ul>
+  <p>Em qualquer caso:</p>
+  <ul>
+    <li>Nunca o conteúdo de uma mensagem: a não ser o de uma mensagem que alguém nos denuncie, e só essa. Nunca o som de uma chamada, nem se foi atendida, nem quanto durou.</li>
     <li>Das fotografias e dos ficheiros: um objecto cifrado por cada um, com o tamanho arredondado, e <strong>quando foi descarregado</strong>. O nome e o tipo de um ficheiro nunca lá chegam. Isto último é quase um aviso de leitura, e não o conseguimos impedir, mas existe só enquanto o ficheiro existir, no máximo um dia.</li>
-    <li>O teu endereço IP. Aqui há uma distinção que vale a pena: na nossa base de dados o IP é apagado a cada minuto, mas os registos de entrada do alojamento, que não controlamos, guardam o IP, a cidade e o código postal aproximados, o teu fornecedor de internet, o que foi pedido (nunca o conteúdo) e, na maioria dos casos, o identificador da tua conta. Ficam guardados segundo as regras do fornecedor. A app não esconde o teu IP; se isso te importa, usa uma VPN.</li>
+    <li>O teu endereço IP. Aqui há uma distinção que vale a pena: na nossa base de dados o IP é apagado a cada minuto, mas os registos de entrada do alojamento, que não controlamos, guardam o IP, a cidade e o código postal aproximados, o teu fornecedor de internet, o que foi pedido (nunca o conteúdo) e, na maioria dos casos, o identificador da tua conta (as entregas seladas da 2.0 não o levam). Ficam guardados segundo as regras do fornecedor. A app não esconde o teu IP; se isso te importa, usa uma VPN.</li>
   </ul>
   <p>Os nomes que dás aos contactos, os nomes e as fotografias dos grupos e o teu perfil (se o criares) nunca chegam ao servidor em texto legível.</p>
-  <p>E não tens de acreditar só no que aqui escrevemos. Em qualquer mensagem, mantém o dedo e escolhe <strong>«O que o servidor viu»</strong>: a app lê essa mensagem no servidor nesse momento e mostra-te exactamente o que lá está. Em Definições, <strong>«O que o servidor sabe»</strong> faz o mesmo para a tua conta inteira, e no fim tem um botão que te mostra o endereço IP com que o alojamento te vê nesse momento. Com uma VPN, vês o endereço da VPN.</p>
+  <p>E não tens de acreditar só no que aqui escrevemos. Em qualquer mensagem, mantém o dedo e escolhe <strong>«O que o servidor viu»</strong>: a app lê essa mensagem no servidor nesse momento e mostra-te exactamente o que lá está. Numa mensagem que foi pela caixa de correio, a app não a consegue ler de volta, porque está na caixa de quem a recebe e sai de lá quando essa pessoa a recebe: explica-te o que o servidor viu dela. Em Definições, <strong>«O que o servidor sabe»</strong> faz o mesmo para a tua conta inteira, e no fim tem um botão que te mostra o endereço IP com que o alojamento te vê nesse momento. Com uma VPN, vês o endereço da VPN.</p>
   <p>As <strong>novidades</strong> aparecem na conversa <strong>«Seixo»</strong>, com o selo azul, no topo da lista de conversas. Vêm de uma lista pública, igual para toda a gente. A app vai buscá-la sem dizer quem és, e o que já leste fica só no teu telemóvel. Essa conversa não é uma conta: ninguém consegue imitá-la nem escrever-te a partir dela.</p>
 
   <h2>O que é a conta de demonstração?</h2>
@@ -263,7 +274,7 @@
 
   <h2>Alguém me está a incomodar. O que faço?</h2>
   <ul>
-    <li><strong>Numa conversa a dois:</strong> abre a conversa, carrega em <strong>«⋯»</strong> no topo e escolhe <strong>«Bloquear»</strong>. Essa pessoa deixa de te conseguir escrever e ligar. Durante uma chamada, o mesmo está no <strong>«⋯»</strong> do ecrã da chamada.</li>
+    <li><strong>Numa conversa a dois:</strong> abre a conversa, carrega em <strong>«⋯»</strong> no topo e escolhe <strong>«Bloquear»</strong>. Essa pessoa deixa de te conseguir escrever e ligar. Na versão 2.0, a app muda também a tua chave de acesso e entrega a nova aos teus outros contactos, em silêncio. Durante uma chamada, o mesmo está no <strong>«⋯»</strong> do ecrã da chamada.</li>
     <li><strong>Num grupo:</strong> abre <strong>«Membros»</strong> e bloqueia essa pessoa. As mensagens dela deixam de te chegar (no grupo e em qualquer conversa) enquanto ela continua no grupo e não fica a saber. Se preferires sair, carrega em <strong>«⋯»</strong> no topo da conversa e escolhe <strong>«Sair do grupo»</strong>.</li>
     <li><strong>Para nos dizeres:</strong> mantém o dedo sobre a mensagem e escolhe <strong>«Denunciar»</strong>. A denúncia chega-nos de imediato, com essa mensagem (texto, fotografia ou áudio), e é a única forma de a vermos, porque não conseguimos ler as mensagens. Numa conversa a dois, também podes denunciar a pessoa no <strong>«⋯»</strong> no topo da conversa, ou no ecrã de uma chamada.</li>
     <li><strong>O que fazemos:</strong> analisamos cada denúncia em <strong>menos de 24 horas</strong> e expulsamos quem violar os termos. Se três pessoas diferentes denunciarem a mesma conta, ela fica suspensa de imediato, até decidirmos.</li>

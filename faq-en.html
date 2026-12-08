@@ -120,7 +120,7 @@
   <header>
     <p class="brand">Seixo</p>
     <h1>Frequently asked questions</h1>
-    <p class="updated">Last updated: 5 December 2026</p>
+    <p class="updated">Last updated: 8 December 2026</p>
   </header>
 
   <p>Answers to the questions Seixo raises by being unlike other messaging apps: it asks for no phone number, does not keep your conversations, and cannot read them. Everything here is verifiable in how the app behaves.</p>
@@ -209,7 +209,7 @@
 
   <p>Your voice is encrypted on your phone and only the other person hears it. The sound always goes through a relay server, so neither of you learns the other’s IP address. That is why quality depends a little on both connections, as with any call over the internet.</p>
 
-  <p>What the server learns about a call is in the <a href="en.html">privacy policy</a>: that someone asked for another person’s phone to be rung, and when. It does not know whether you answered or how long you talked.</p>
+  <p>What the server learns about a call is in the <a href="en.html">privacy policy</a>: that someone asked for another person’s phone to be rung, and when. With people who already use version 2.0, it does not know who asked. It does not know whether you answered or how long you talked.</p>
 
   <p>Seixo calls do not appear in the Phone app’s history and do not sync to iCloud. The conversation shows a line with the length, which disappears with the timer.</p>
 
@@ -236,7 +236,7 @@
   <p>Because there is no way for it to, and because it is better this way.</p>
   <p>The server that sends the notification <strong>never saw the content</strong> of the message: it received it already encrypted. It does not even say which conversation it is: that does not travel in the notification, precisely so that Apple and the push service never learn who you talk to. The generic wording is chosen by your phone, not by us.</p>
   <p>A side effect that is an advantage: anyone glancing at your lock screen learns nothing. When you open the app, it takes you to the right conversation.</p>
-  <p>If a conversation bothers you without warranting a block, you can <strong>mute</strong> it: press and hold it in the list and choose "Mute".</p>
+  <p>If a conversation bothers you without warranting a block, you can <strong>mute</strong> it: press and hold it in the list and choose "Mute". With people who already use version 2.0, the server no longer knows which conversation each message belongs to, so the app asks them, in an encrypted and silent message, to send to you from there without a notification.</p>
 
   <h2>What is the "safety number" and when should I compare it?</h2>
   <p>It is the fingerprint of your conversation. Inside a conversation, under <strong>"Verify"</strong>, you see a long number, and the other person sees exactly the same one, if you really are talking to each other with nobody in between.</p>
@@ -246,16 +246,27 @@
   <h2>Can you read my messages? What does the server know?</h2>
   <p>Read them, no. Messages are encrypted on your phone before they leave, and the key never leaves it. What reaches the server is a block it cannot open.</p>
   <p>What it does <strong>see</strong>, set out in full in the <a href="en.html">privacy policy</a>:</p>
+  <p>From version 2.0, this depends on who is at the other end. <strong>Between two people who both have 2.0</strong>:</p>
+  <ul>
+    <li>Each message goes to the recipient's mailbox. The server sees <strong>whom it is for</strong>, the time and the size. <strong>It does not see which conversation it belongs to, or who sent it</strong>, and a one-to-one conversation started between two 2.0 apps does not exist on the server. The first message to someone new is the exception: it goes identified, because you do not have that person's key yet.</li>
+    <li>For each call: that someone asked for an account to be rung, and when, but not who.</li>
+    <li>The limit: the hosting logs keep the IP address of every request. Someone operating the server in real time could try to link a delivery to an IP address and a time. Signal has the same limit.</li>
+  </ul>
+  <p><strong>With people still on an older version</strong>, and in every group, as before:</p>
   <ul>
     <li>Which conversations exist and who belongs to each: the minimum needed to know where to deliver a message.</li>
-    <li>For each message: which conversation it belongs to, the time, and the size. Never the content: except for a message someone reports to us, and only that one.</li>
-    <li>For each call: that one account asked for another to be rung, and when. Never the sound, whether it was answered, or how long it lasted.</li>
-    <li>In a one-to-one conversation it <strong>does not store who sent it in the database</strong>, but the hosting logs make it possible to tell for as long as they exist. <strong>In a group it does</strong>: whoever receives it needs to know which key to decrypt with. We say so because it is true, not because we like it.</li>
+    <li>For each message: which conversation it belongs to, the time, and the size.</li>
+    <li>For each call: that one account asked for another to be rung, and when.</li>
+    <li>In a one-to-one conversation it <strong>does not store who sent it in the database</strong>, but the hosting logs make it possible to tell for as long as they exist. <strong>In a group where someone still uses an older version, it does</strong>: whoever receives it needs to know which key to decrypt with. We say so because it is true, not because we like it.</li>
+  </ul>
+  <p>In every case:</p>
+  <ul>
+    <li>Never the content of a message: except for a message someone reports to us, and only that one. Never the sound of a call, whether it was answered, or how long it lasted.</li>
     <li>Of photos and files: one encrypted object for each, with its size rounded, and <strong>when it was downloaded</strong>. A file's name and type never reach it. That last part is close to a read receipt, and we cannot prevent it, but it exists only as long as the file does, a day at most.</li>
-    <li>Your IP address. There is a distinction worth making here: in our database the IP is erased every minute, but the hosting provider's entry logs, which we do not control, keep the IP, the approximate city and postal code, your internet provider, what was requested (never the content) and, in most cases, your account id. They are kept under the provider's own rules. The app does not hide your IP; if that matters to you, use a VPN.</li>
+    <li>Your IP address. There is a distinction worth making here: in our database the IP is erased every minute, but the hosting provider's entry logs, which we do not control, keep the IP, the approximate city and postal code, your internet provider, what was requested (never the content) and, in most cases, your account id (2.0's sealed deliveries do not carry it). They are kept under the provider's own rules. The app does not hide your IP; if that matters to you, use a VPN.</li>
   </ul>
   <p>The names you give contacts, the names and photos of groups and your profile (if you create one) never reach the server in readable form.</p>
-  <p>And you do not have to take our word for any of this. On any message, press and hold and choose <strong>"What the server saw"</strong>: the app reads that message from the server right then and shows you exactly what is there. In Settings, <strong>"What the server knows"</strong> does the same for your whole account, and at the end has a button that shows you the IP address the host sees you with at that moment. With a VPN, you see the VPN's address.</p>
+  <p>And you do not have to take our word for any of this. On any message, press and hold and choose <strong>"What the server saw"</strong>: the app reads that message from the server right then and shows you exactly what is there. For a message that went through the mailbox, the app cannot read it back, because it sits in the recipient's mailbox and leaves as soon as they receive it: it explains what the server saw of it instead. In Settings, <strong>"What the server knows"</strong> does the same for your whole account, and at the end has a button that shows you the IP address the host sees you with at that moment. With a VPN, you see the VPN's address.</p>
   <p>News appears in the <strong>"Seixo"</strong> conversation, with the blue badge, at the top of the conversation list. It comes from a public list, the same for everyone. The app fetches it without saying who you are, and what you have read stays only on your phone. That conversation is not an account: nobody can imitate it or write to you from it.</p>
 
   <h2>What is the demo account?</h2>
@@ -263,7 +274,7 @@
 
   <h2>Somebody is harassing me. What do I do?</h2>
   <ul>
-    <li><strong>In a one-to-one conversation:</strong> open it, tap <strong>"⋯"</strong> at the top and choose <strong>"Block"</strong>. They can no longer write to you or call you. During a call, the same is in the call screen's <strong>"⋯"</strong>.</li>
+    <li><strong>In a one-to-one conversation:</strong> open it, tap <strong>"⋯"</strong> at the top and choose <strong>"Block"</strong>. They can no longer write to you or call you. In version 2.0, the app also changes your access key and gives the new one to your other contacts, silently. During a call, the same is in the call screen's <strong>"⋯"</strong>.</li>
     <li><strong>In a group:</strong> open <strong>"Members"</strong> and block that person. Their messages stop reaching you (in the group and in any conversation) while they stay in the group and are never told. If you would rather leave, tap <strong>"⋯"</strong> at the top of the conversation and choose <strong>"Leave group"</strong>.</li>
     <li><strong>To tell us:</strong> press and hold the message and choose <strong>"Report"</strong>. The report reaches us immediately, with that message (text, photo or audio), and it is the only way we can ever see it, because we cannot read messages. In a one-to-one conversation you can also report the person from the <strong>“⋯”</strong> at the top of the conversation, or from the call screen.</li>
     <li><strong>What we do:</strong> we review every report <strong>within 24 hours</strong> and expel anyone who breaks the terms. If three different people report the same account, it is suspended immediately, until we decide.</li>

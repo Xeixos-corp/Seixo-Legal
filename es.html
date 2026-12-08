@@ -120,7 +120,7 @@
   <header>
     <p class="brand">Seixo</p>
     <h1>Política de privacidad</h1>
-    <p class="updated">Última actualización: 5 de diciembre de 2026</p>
+    <p class="updated">Última actualización: 8 de diciembre de 2026</p>
   </header>
 
   <p>Esta política describe, de forma exacta y verificable frente al código fuente real de la app, qué datos recoge la app Seixo, quién más tiene acceso a ellos, durante cuánto tiempo, y cómo puedes pedir que se eliminen.</p>
@@ -130,6 +130,7 @@
   <ul>
     <li>No pedimos número de teléfono, nombre, email ni acceso a tus contactos. Si quieres, puedes mostrar un nombre y una foto a quien elijas: viajan cifrados y el servidor no los ve.</li>
     <li>El servidor nunca puede leer tus mensajes ni escuchar tus llamadas: se cifran en tu teléfono antes de salir. Las excepciones son un mensaje que alguien denuncie (quien lo recibió decide mostrarlo), y lo que escribas a nuestra cuenta automática de demostración.</li>
+    <li><strong>A partir de la versión 2.0, entre dos personas que ya la tengan, el servidor deja de saber quién envía cada mensaje y quién habla con quién.</strong> Sigue sabiendo a quién va dirigido cada mensaje y cuándo. Abajo explicamos qué protege esto y qué no.</li>
     <li>Casi todo lo que guarda el servidor se borra solo: abajo decimos cuándo.</li>
     <li>No usamos publicidad, analítica ni rastreo de terceros.</li>
   </ul>
@@ -140,22 +141,46 @@
     <li><strong>Un identificador aleatorio</strong>, creado la primera vez que abres la app. No está vinculado a ningún dato tuyo.</li>
     <li><strong>Tu clave pública de identidad y claves públicas temporales</strong> (protocolo Signal), para que otras personas puedan iniciar conversaciones cifradas contigo. Las claves privadas nunca salen de tu teléfono.</li>
     <li><strong>La fecha del último uso</strong> (solo el día, nunca la hora) para poder borrar cuentas abandonadas.</li>
-    <li><strong>La lista de personas que has bloqueado</strong>, visible solo para ti.</li>
+    <li><strong>La lista de personas que has bloqueado</strong>, visible solo para ti. Sigue en el servidor por las personas que aún usan una versión anterior a la 2.0. Con quien ya usa la 2.0, el bloqueo lo hace tu teléfono (ver «Sobre tu buzón»).</li>
+    <li><strong>Tu buzón</strong> (a partir de la versión 2.0): que es tuyo, y una huella irreversible (hash) de tu clave de acceso. Ver «Sobre tu buzón».</li>
     <li><strong>Un token de notificaciones</strong> de tu teléfono y los textos genéricos que tu teléfono eligió mostrar (por ejemplo, «Tienes un mensaje nuevo.»). Nunca incluyen el contenido ni quién lo envió.</li>
     <li><strong>Un token de llamadas</strong> de tu teléfono, distinto del anterior, que permite hacerlo sonar cuando alguien te llama (ver «Sobre las llamadas de voz»). En el iPhone es un token de Apple; en Android, un token de Firebase de Google. Por eso el servidor sabe si tu cuenta usa iPhone o Android.</li>
   </ul>
   <p><strong>Sobre tus conversaciones:</strong></p>
+  <p>La versión 2.0 cambia la forma en que llegan los mensajes, pero solo entre personas que ya la tengan. La app elige el camino persona a persona, así que lo que el servidor llega a saber depende de quién está al otro lado.</p>
   <ul>
-    <li><strong>Qué conversaciones existen y quién pertenece a cada una</strong> y, en los grupos, quién es el propietario. Es lo mínimo para que el servidor sepa a quién entregar cada mensaje.</li>
-    <li><strong>Los mensajes, siempre cifrados.</strong> De cada uno, el servidor ve la conversación a la que pertenece, la hora exacta, el tamaño y si debe generar notificación: nunca el contenido, salvo que alguien denuncie ese mensaje (ver «Denuncias»).</li>
-    <li><strong>Quién lo envió:</strong> en una conversación entre dos, <strong>no se guarda en nuestra base de datos</strong>. Pero el servidor sabe quién eres en el momento en que envías, y los registros del alojamiento guardan que tu cuenta envió algo a esa hora, lo que permite, mientras esos registros y el mensaje existan, saber quién lo envió. <strong>En un grupo, el servidor puede ver quién envió cada mensaje</strong> mientras ese mensaje exista, porque quien lo recibe necesita saber con qué clave descifrarlo.</li>
+    <li><strong>Qué conversaciones existen y quién pertenece a cada una</strong> y, en los grupos, quién es el propietario, para las conversaciones que pasan por el servidor: las que empezaron antes de la versión 2.0, las que tienen a alguien con una versión anterior, y todos los grupos. <strong>Una conversación entre dos empezada entre dos apps 2.0 no existe en el servidor</strong>: existe solo en los dos teléfonos. En una versión posterior, también las demás conversaciones y los grupos dejarán de estar allí.</li>
+    <li><strong>Los mensajes, siempre cifrados.</strong> El servidor nunca ve el contenido, salvo que alguien denuncie ese mensaje (ver «Denuncias»). El resto depende del camino:
+      <ul>
+        <li><strong>Con quien ya usa la versión 2.0</strong>, cada mensaje va al buzón de esa persona. El servidor ve a quién va dirigido, la hora exacta, el tamaño y si debe generar notificación. <strong>No ve de qué conversación es, ni quién lo envió</strong> (ver a continuación). En un grupo, cada miembro recibe su propia copia en su buzón. El mensaje sale del servidor en cuanto el teléfono de quien lo recibe lo recoge, o cuando termina el temporizador, lo que ocurra primero.</li>
+        <li><strong>Con quien aún usa una versión anterior</strong>, como antes: el servidor ve la conversación a la que pertenece el mensaje, la hora exacta, el tamaño y si debe generar notificación.</li>
+      </ul>
+    </li>
+    <li><strong>Quién lo envió:</strong>
+      <ul>
+        <li><strong>Por el camino de la versión 2.0, el servidor no llega a saber quién envió cada mensaje.</strong> El mensaje se entrega sin sesión iniciada, y el nombre de quien lo envió va cerrado dentro, cifrado: solo el teléfono de quien lo recibe lo abre y lo comprueba. Hay una excepción: <strong>el primer mensaje a alguien con quien aún no has hablado va identificado</strong>, porque aún no tienes la clave de acceso de esa persona; a partir de su respuesta, deja de ir así. Lo mismo ocurre, una vez, cuando esa persona cambia de clave.</li>
+        <li><strong>Y hay un límite, que decimos entero:</strong> los registros del alojamiento guardan la dirección IP de cada petición, incluidas las de tu teléfono con la sesión iniciada. Quien operara el servidor <strong>en tiempo real</strong> podría intentar relacionar una entrega con tu dirección IP y la hora. Lo que protege la 2.0 es la base de datos, las copias de seguridad y todo lo que se guarda; no deja al servidor ciego al tráfico en el momento en que pasa. Con una VPN o Tor, esa relación es más difícil.</li>
+        <li><strong>Por el camino antiguo</strong>, como antes: en una conversación entre dos, quién envió <strong>no se guarda en nuestra base de datos</strong>, pero el servidor sabe quién eres en el momento en que envías, y los registros del alojamiento guardan que tu cuenta envió algo a esa hora. <strong>En un grupo en el que alguien aún use una versión anterior</strong>, el servidor puede ver quién envió cada mensaje mientras exista, porque quien lo recibe necesita saber con qué clave descifrarlo.</li>
+      </ul>
+    </li>
     <li><strong>Los nombres y las fotos de los grupos, y los nombres que das a tus contactos,</strong> nunca llegan al servidor en texto legible. La foto de un grupo la elige quien lo creó y viaja cifrada y en silencio a los miembros, como el nombre.</li>
     <li><strong>Tu perfil, si lo creas.</strong> Un nombre y una foto, opcionales, que por defecto nadie ve. Eliges quién los ve: todos tus contactos (las personas con las que tienes una conversación a dos) o solo algunos. Viajan dentro de un mensaje cifrado y silencioso, en la conversación a dos con cada persona elegida: el servidor ve un mensaje como cualquier otro, no el nombre ni la foto. Si quitas a alguien, la app le envía de la misma forma una orden para borrar tu perfil de su teléfono. En los grupos, quien no es tu contacto no ve tu perfil, y nunca se envía a la cuenta de demostración. La foto se rehace en tu teléfono en tamaño pequeño, sin la ubicación ni los demás datos de la original.</li>
     <li><strong>Un mensaje reenviado</strong> se envía de nuevo, como nuevo, cifrado para la conversación de destino. Lleva solo la marca «Reenviado»: no lleva de dónde vino ni quién lo escribió primero, y el servidor no puede relacionar los dos mensajes.</li>
   </ul>
+
+  <p><strong>Sobre tu buzón (versión 2.0):</strong></p>
+  <ul>
+    <li><strong>Es donde esperan los mensajes que te envían</strong>, hasta que tu teléfono los recoge. Cada uno se borra en cuanto tu teléfono lo recibe.</li>
+    <li><strong>La clave de acceso.</strong> Para dejar un mensaje en tu buzón sin decir quién es, hay que presentar tu clave de acceso: un número aleatorio hecho en tu teléfono. La app se la da a las personas con las que hablas, siempre dentro de mensajes cifrados, y en las invitaciones que creas. El servidor guarda solo una huella irreversible de ella, para comprobarla.</li>
+    <li><strong>Cuando bloqueas a alguien, la clave cambia.</strong> La app hace una clave nueva y la envía, en silencio y cifrada, a tus otros contactos. Quien bloqueaste se queda con la antigua, que deja de servir: solo puede escribirte identificado, y tu teléfono tira lo que esa persona envíe, sin mostrarlo. En un grupo en común, los mensajes que le llegan de ti no llevan la clave nueva. La clave también cambia cuando restauras una copia de seguridad en un teléfono nuevo.</li>
+    <li><strong>El certificado de remitente.</strong> Para que quien recibe sepa que un mensaje es de verdad tuyo, tu teléfono pide al servidor, más o menos una vez al día, un certificado que dice «esta cuenta tiene esta clave de identidad», válido durante 24 horas. El servidor sabe que tu cuenta pidió uno, y cuándo; no sabe con quién lo vas a usar. El certificado va cifrado dentro de cada mensaje.</li>
+    <li><strong>Silenciar una conversación.</strong> Hasta ahora, silenciar quedaba marcado en el servidor, que dejaba de enviarte notificaciones de esa conversación. Con el buzón, el servidor ya no sabe de qué conversación es cada mensaje. Por eso, cuando silencias una conversación, la app pide a las demás personas de ella, en un mensaje cifrado y silencioso, que te envíen desde allí sin notificación. En las conversaciones que aún pasan por el servidor, la marca sigue allí, como antes.</li>
+    <li><strong>Cuántas entregas recibes por minuto.</strong> Para impedir que alguien llene tu buzón, el servidor cuenta las entregas a cada buzón, minuto a minuto, y borra ese recuento dos minutos después.</li>
+  </ul>
   <p><strong>Sobre las invitaciones:</strong></p>
   <ul>
     <li><strong>Cuando creas una invitación</strong>, el servidor guarda que tu cuenta la creó, cuándo y cuándo caduca (7 días después). Del código de la invitación guarda solo una huella irreversible (hash): el código en sí nunca llega al servidor cuando la creas.</li>
+    <li><strong>A partir de la versión 2.0, el enlace lleva también tu clave de acceso</strong>, después del código, para que el primer mensaje de quien lo use ya no tenga que ir identificado. La app de quien usa la invitación envía al servidor solo el código, nunca la clave.</li>
     <li><strong>Cuando alguien la usa</strong>, el servidor guarda que se usó y cuándo, <strong>pero no quién la usó</strong>. La conversación que se abre después queda en el servidor como cualquier otra.</li>
     <li><strong>Las invitaciones usadas o caducadas se borran</strong> un día después.</li>
     <li><strong>Totales por día.</strong> Contamos, por día y solo en totales, cuántas invitaciones se crean, cuántas veces se abre la página de una invitación y cuántas se aceptan, para saber si las invitaciones funcionan. Sin cuenta, sin invitación y sin hora. Para contar las aperturas, la página avisa a nuestro servidor de que se abrió: ese aviso no lleva el código, ni cookies, ni identificadores, pero, como cualquier petición, queda en los registros del alojamiento con la dirección IP de quien abrió la página.</li>
@@ -166,7 +191,13 @@
   <ul>
     <li><strong>El sonido se cifra de extremo a extremo</strong> en tu teléfono, con claves acordadas dentro de la conversación que el protocolo Signal ya cifra. Nadie por el camino puede escucharlo, tampoco nosotros.</li>
     <li><strong>Llamar, contestar y colgar viajan como mensajes cifrados normales.</strong> El servidor los guarda como cualquier otro mensaje y no los distingue: no sabe si la llamada se contestó ni cuánto duró.</li>
-    <li><strong>Para que el teléfono suene con la app cerrada</strong>, el servidor pide a Apple (en un iPhone) o a Google, a través de Firebase (en un Android), que despierte el teléfono de quien recibe. Por eso, <strong>el servidor sabe que tu cuenta pidió hacer sonar el teléfono de otra cuenta, y cuándo</strong>. Esto no queda en nuestra base de datos, pero la petición queda en los registros del alojamiento, como cualquier otra. La notificación que va a Apple o a Google lleva solo un número aleatorio de la llamada: ni tu nombre, ni tu ID, ni la conversación. Solo puedes hacer sonar a alguien con quien ya tienes una conversación a dos y que no te ha bloqueado.</li>
+    <li><strong>Para que el teléfono suene con la app cerrada</strong>, el servidor pide a Apple (en un iPhone) o a Google, a través de Firebase (en un Android), que despierte el teléfono de quien recibe. Lo que el servidor llega a saber depende del camino:
+      <ul>
+        <li><strong>Con quien ya usa la versión 2.0</strong>, tu teléfono hace la petición sin sesión iniciada, con la clave de acceso de esa persona. <strong>El servidor sabe que alguien pidió hacer sonar esa cuenta, y cuándo, pero no quién.</strong> Solo puedes hacer sonar a alguien de quien tienes la clave de acceso, y quien te bloqueó ya cambió la suya.</li>
+        <li><strong>Con quien aún usa una versión anterior</strong>, como antes: <strong>el servidor sabe que tu cuenta pidió hacer sonar el teléfono de otra cuenta, y cuándo</strong>. Solo puedes hacer sonar a alguien con quien ya tienes una conversación a dos y que no te ha bloqueado.</li>
+        <li>En ambos casos, esto no queda en nuestra base de datos, pero la petición queda en los registros del alojamiento, como cualquier otra, con la dirección IP de la que viene. La notificación que va a Apple o a Google lleva solo un número aleatorio de la llamada: ni tu nombre, ni tu ID, ni la conversación.</li>
+      </ul>
+    </li>
     <li><strong>Si te rindes antes de que contesten</strong>, tu teléfono pide al servidor que el otro teléfono deje de sonar: el servidor le envía un segundo aviso, a través de Google (Android) o de Apple (iPhone, desde la versión 1.22), solo con el número aleatorio de la llamada. Con la app cerrada o el teléfono bloqueado, no tiene otra forma de saberlo. Por eso, en ese caso, <strong>el servidor también sabe que esa llamada dejó de sonar sin ser contestada</strong>. Como la petición anterior, no queda en nuestra base de datos, solo en los registros del alojamiento.</li>
     <li><strong>El sonido pasa siempre por un servidor de retransmisión de Cloudflare</strong>, incluso entre contactos, para que la otra persona nunca sepa tu dirección IP. Cloudflare ve las direcciones IP de los dos lados, la hora, la duración y la cantidad de datos de la llamada, pero no el sonido, que va cifrado.</li>
     <li><strong>Si aceptas llamadas en cada conversación.</strong> Tu teléfono solo suena para quien ya tiene conversación contigo (le has escrito al menos una vez, o fuiste tú quien empezó la conversación). Como una llamada con la app cerrada llega por una notificación que el teléfono muestra antes de que la app pueda decidir, es el servidor quien tiene que saber si puede hacerte sonar: guarda, para cada conversación, si ya has participado en ella. Nunca lo que escribiste.</li>
@@ -176,7 +207,9 @@
 
   <p><strong>Sobre las fotos y los archivos que envías:</strong></p>
   <ul>
-    <li><strong>Cada foto se cifra en tu teléfono</strong> con una clave hecha solo para ella, y se guarda como un archivo con el nombre del mensaje al que pertenece. La clave viaja dentro del mensaje cifrado: el servidor nunca la tiene y no puede abrir el archivo.</li>
+    <li><strong>Cada foto se cifra en tu teléfono</strong> con una clave hecha solo para ella. La clave viaja dentro del mensaje cifrado: el servidor nunca la tiene y no puede abrir el archivo.</li>
+    <li><strong>Cómo se llama el archivo en el servidor.</strong> Para quien aún usa una versión anterior, el archivo tiene el nombre del mensaje al que pertenece. Para quien ya usa la 2.0, tiene un nombre aleatorio, con la hora a la que debe borrarse, y se envía antes del mensaje; el nombre viaja dentro del mensaje cifrado. Así, el servidor no puede relacionar el archivo con una conversación. Cualquier cuenta puede descargar uno de estos archivos si conoce el nombre, que es imposible de adivinar, y lo que descarga está cifrado.</li>
+    <li><strong>Cuántos archivos envías por minuto.</strong> En el camino de la 2.0, el servidor cuenta los archivos que envía cada cuenta, minuto a minuto, para que nadie pueda llenar el almacenamiento, y borra ese recuento dos minutos después. (El envío en sí, con tu cuenta, ya queda en los registros del alojamiento, como siempre.)</li>
     <li><strong>Del archivo, el servidor ve:</strong> el tamaño (redondeado hacia arriba, para no revelar el tamaño real de la foto), cuándo se guardó y <strong>cuándo se descargó</strong> por última vez. Esto último es casi un acuse de lectura: indica, aproximadamente, cuándo recibió la foto la otra persona. No podemos impedirlo, porque lo escribe el servicio de almacenamiento; solo existe mientras exista el archivo.</li>
     <li><strong>En la base de datos, no queda registrado quién envió el archivo.</strong> El servicio de almacenamiento intenta guardarlo; nosotros lo borramos antes de que se grabe. (Los registros del alojamiento, como para los mensajes, registran el envío.)</li>
     <li><strong>Antes de salir del teléfono, la foto se rehace</strong> sin la ubicación, el modelo del teléfono, la fecha y los demás datos que suelen llevar las fotos. La app comprueba el resultado y <strong>se niega a enviar</strong> si ha quedado alguno.</li>
@@ -207,7 +240,7 @@
     <li>tu proveedor de acceso a internet;</li>
     <li>una huella técnica del dispositivo: la forma en que tu teléfono negocia la conexión cifrada, que no es un identificador tuyo, pero distingue aparatos;</li>
     <li>lo que se pidió, por ejemplo que la cuenta envió un mensaje o de qué conversación fue a buscar mensajes, pero nunca el contenido, que va cifrado;</li>
-    <li>y, en la mayoría de las peticiones, el identificador de la cuenta que la hizo.</li>
+    <li>y, en la mayoría de las peticiones, el identificador de la cuenta que la hizo. Las entregas selladas de la versión 2.0 y las peticiones para hacer sonar a un contacto en la 2.0 no lo llevan: van sin sesión iniciada.</li>
   </ul>
   <p>No escribimos ese registro ni podemos tocarlo. Lo guarda el proveedor del alojamiento, según sus propias reglas, que no controlamos. Lo decimos entero porque, mientras existe, hay en el alojamiento un vínculo posible entre una cuenta, un lugar y su actividad, exactamente la información que el resto de esta política se esfuerza en no crear.</p>
   <p>La app no oculta tu IP. Si eso es importante para ti, usa una VPN o Tor.</p>
@@ -230,13 +263,14 @@
 
   <h2>Durante cuánto tiempo guardamos los datos</h2>
   <ul>
-    <li><strong>Mensajes</strong>: se borran del servidor cuando termina el temporizador que elijas (entre 30 segundos y 1 semana, para la conversación o solo para un mensaje), aunque nadie abra la app.</li>
+    <li><strong>Mensajes</strong>: se borran del servidor cuando termina el temporizador que elijas (entre 30 segundos y 1 semana, para la conversación o solo para un mensaje), aunque nadie abra la app. En el buzón (versión 2.0) salen antes: en cuanto el teléfono de quien los recibe los recoge.</li>
+    <li><strong>Recuentos por minuto</strong> (entregas a cada buzón y archivos enviados por cada cuenta): <strong>2 minutos</strong>.</li>
     <li><strong>Mensajes de voz</strong>: en el servidor, como máximo <strong>24 horas</strong>, o menos si el temporizador es más corto. Quien no abra la app en ese plazo no los recibe.</li>
-    <li><strong>Fotos y archivos</strong>: en el servidor, como máximo <strong>24 horas</strong>, o menos si el temporizador es más corto, y se borran aproximadamente un minuto después del mensaje al que pertenecen. Quien no abra la app en ese plazo no las recibe. En el teléfono de quien las recibe, duran lo que indique el temporizador de la conversación. Quien recibe un archivo puede guardarlo o abrirlo en otra app, y desde entonces ya no depende del temporizador.</li>
+    <li><strong>Fotos y archivos</strong>: en el servidor, como máximo <strong>24 horas</strong>, o menos si el temporizador es más corto, y se borran aproximadamente un minuto después de que termine el temporizador del mensaje al que pertenecen. Quien no abra la app en ese plazo no las recibe. En el teléfono de quien las recibe, duran lo que indique el temporizador de la conversación. Quien recibe un archivo puede guardarlo o abrirlo en otra app, y desde entonces ya no depende del temporizador.</li>
     <li><strong>Conversaciones</strong>: una conversación que nunca llegó a tener un mensaje se borra a los <strong>7 días</strong>. Una conversación que ya se usó se queda en el servidor mientras existan las cuentas de quienes la tienen (incluso después de que todos los mensajes hayan expirado) para que no desaparezca solo por haber estado en silencio.</li>
     <li><strong>Claves temporales nunca usadas</strong>: 30 días.</li>
     <li><strong>Cuentas</strong>: se borran tras <strong>6 meses sin abrir la app</strong>, con todo lo que les pertenece. Una copia de seguridad de esa cuenta deja de funcionar.</li>
-    <li><strong>Lista de bloqueados, tokens de notificaciones y de llamadas, y credenciales de la copia de seguridad</strong>: mientras exista la cuenta.</li>
+    <li><strong>Lista de bloqueados, tokens de notificaciones y de llamadas, buzón y huella de la clave de acceso, y credenciales de la copia de seguridad</strong>: mientras exista la cuenta.</li>
     <li><strong>Denuncias</strong>: 90 días. La marca de cuenta suspendida o expulsada: mientras exista la cuenta.</li>
     <li><strong>Direcciones IP</strong>: ver la sección anterior.</li>
   </ul>
@@ -255,9 +289,10 @@
   <h2>Denuncias</h2>
   <p>Puedes denunciar un mensaje o a una persona. Es la <strong>única forma de que el contenido de un mensaje llegue al servidor en texto legible</strong> (salvo lo que se escribe a la cuenta de demostración, más abajo), y solo ocurre porque quien lo recibió decide mostrarlo.</p>
   <ul>
-    <li><strong>Una denuncia guarda:</strong> quién denunció, la cuenta denunciada, la conversación y el mensaje denunciado: su texto, o la propia foto o mensaje de voz, que quien denuncia decide enviar. De un archivo denunciado, solo se envía el nombre: el archivo en sí no se envía. De una ubicación denunciada, no se envía la ubicación. <strong>Denunciar un perfil</strong> envía el nombre y la foto que esa persona te muestra. <strong>Denunciar la foto de un grupo</strong> envía esa foto, y la cuenta denunciada es la de quien creó el grupo. En una conversación entre dos, esto revela también quién envió ese mensaje, algo que el servidor normalmente no guarda.</li>
+    <li><strong>Una denuncia guarda:</strong> quién denunció, la cuenta denunciada, la conversación (si existe en el servidor; una conversación entre dos que solo existe en los teléfonos se denuncia sin conversación) y el mensaje denunciado: su texto, o la propia foto o mensaje de voz, que quien denuncia decide enviar. De un archivo denunciado, solo se envía el nombre: el archivo en sí no se envía. De una ubicación denunciada, no se envía la ubicación. <strong>Denunciar un perfil</strong> envía el nombre y la foto que esa persona te muestra. <strong>Denunciar la foto de un grupo</strong> envía esa foto, y la cuenta denunciada es la de quien creó el grupo. En una conversación entre dos, esto revela también quién envió ese mensaje, algo que el servidor normalmente no guarda.</li>
     <li><strong>Quién la ve:</strong> solo el desarrollador, en una página a la que se llega desde el enlace del correo de aviso. El correo en sí solo dice que llegó una denuncia: nunca el contenido ni los identificadores. Una foto o un mensaje de voz denunciados se guardan en un espacio privado del servidor, y la página solo los muestra mediante un enlace que caduca en 10 minutos.</li>
     <li><strong>Durante cuánto tiempo:</strong> la denuncia se borra <strong>90 días</strong> después de hacerse.</li>
+    <li><strong>Quién puede ser denunciado.</strong> En una conversación que pasa por el servidor, solo alguien de esa conversación. En una conversación que solo existe en los teléfonos, el servidor ya no puede confirmar que las dos personas hablaron, porque dejó de saberlo: acepta la denuncia si las dos cuentas usan la versión 2.0. Siguen valiendo el límite de 20 denuncias al día y la lectura de cada denuncia por una persona.</li>
     <li><strong>Qué puede pasarle a la cuenta denunciada:</strong> si tres personas distintas la denuncian, queda suspendida automáticamente hasta que se revise. Si la denuncia se confirma, la cuenta es expulsada. Una cuenta suspendida o expulsada queda marcada en el servidor mientras exista, y es la única que puede ver esa marca.</li>
   </ul>
 
@@ -269,17 +304,18 @@
     <li><strong>Qué guarda:</strong> las claves de la propia cuenta y, de cada persona que le escribe, su ID, la sesión cifrada con ella, si ya recibió los mensajes de ejemplo y el perfil de la cuenta, y cuántas respuestas recibió ese día.</li>
     <li><strong>Tiene un perfil propio</strong>, «Seixo Demo», con una foto de ejemplo, que envía a quien le escribe, para que se vea cómo aparece un perfil recibido. Tu perfil nunca se le envía.</li>
     <li><strong>Ninguna otra conversación</strong> pasa por este código.</li>
+    <li><strong>En la versión 2.0, la cuenta de demostración no tiene buzón</strong>: la conversación con ella sigue pasando por el servidor como antes, y el servidor sabe quién le escribe, porque es él quien lee.</li>
   </ul>
 
   <h2>Tus derechos</h2>
   <ul>
-    <li><strong>Eliminar tu cuenta y todos los datos</strong>: en cualquier momento, en Ajustes → «Eliminar cuenta y todos los datos». Borra del servidor tu identidad, claves, participación en conversaciones, lista de bloqueados, tokens de notificaciones y de llamadas, y credenciales de la copia de seguridad, y limpia los datos de tu teléfono. Los mensajes que ya enviaste siguen cifrados hasta que el temporizador los borre, y cualquier copia de seguridad que hayas guardado deja de funcionar.</li>
+    <li><strong>Eliminar tu cuenta y todos los datos</strong>: en cualquier momento, en Ajustes → «Eliminar cuenta y todos los datos». Borra del servidor tu identidad, claves, participación en conversaciones, lista de bloqueados, tokens de notificaciones y de llamadas, tu buzón con lo que haya esperando en él, y credenciales de la copia de seguridad, y limpia los datos de tu teléfono. Los mensajes que ya enviaste siguen cifrados hasta que el temporizador los borre, y cualquier copia de seguridad que hayas guardado deja de funcionar.</li>
     <li><strong>Acceder, corregir o pedir una copia de tus datos</strong>: escribe a seixo.app@proton.me. Como no sabemos quién eres, podemos pedirte el ID que aparece en la app para encontrar los datos.</li>
     <li>Si estás en la Unión Europea, estos derechos corresponden a los derechos de acceso, rectificación, supresión y portabilidad previstos en el RGPD.</li>
   </ul>
 
   <h2>Seguridad</h2>
-  <p>Los mensajes se cifran de extremo a extremo con el protocolo Signal (PQXDH y Double Ratchet), mediante la biblioteca oficial <code>libsignal</code>. Tus claves quedan cifradas en el teléfono, protegidas por el Keychain (iOS) o el Keystore (Android), y las claves temporales de sesión se renuevan cada 2 días. En el iPhone, la clave que las protege solo está disponible después de que hayas desbloqueado el teléfono una vez desde que lo encendiste, y nunca sale de él: es lo que permite contestar una llamada con la pantalla bloqueada. Las llamadas de voz se cifran con DTLS-SRTP, con las claves acordadas dentro de la sesión Signal. Esto no es una garantía absoluta: ninguna app puede protegerte si tu propio teléfono está comprometido, o si alguien fotografía la pantalla con otro aparato.</p>
+  <p>Los mensajes se cifran de extremo a extremo con el protocolo Signal (PQXDH y Double Ratchet), mediante la biblioteca oficial <code>libsignal</code>. A partir de la versión 2.0, entre quienes la tienen, también se entregan con remitente sellado («sealed sender», el mismo mecanismo de Signal): el nombre de quien envía va cifrado dentro del mensaje, y quien recibe lo comprueba con un certificado firmado por una clave nuestra, cuya parte pública viene dentro de la app. Tus claves quedan cifradas en el teléfono, protegidas por el Keychain (iOS) o el Keystore (Android), y las claves temporales de sesión se renuevan cada 2 días. En el iPhone, la clave que las protege solo está disponible después de que hayas desbloqueado el teléfono una vez desde que lo encendiste, y nunca sale de él: es lo que permite contestar una llamada con la pantalla bloqueada. Las llamadas de voz se cifran con DTLS-SRTP, con las claves acordadas dentro de la sesión Signal. Esto no es una garantía absoluta: ninguna app puede protegerte si tu propio teléfono está comprometido, o si alguien fotografía la pantalla con otro aparato.</p>
 
   <h2>Menores de edad</h2>
   <p>La app es solo para mayores de <strong>18 años</strong>, como dicen los términos de uso. No pedimos, a sabiendas, datos de menores de edad. No tenemos un mecanismo de verificación de edad.</p>
