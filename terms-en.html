@@ -4,135 +4,64 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seixo: Terms of use</title>
-<style>
-  :root {
-    color-scheme: light dark;
-    --bg: #F5F1EC;
-    --surface: #FFFFFF;
-    --border: #DDD6CB;
-    --text: #2B2A27;
-    --text-secondary: #6B6558;
-    --accent: #CC785C;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #262624;
-      --surface: #30302E;
-      --border: #47463F;
-      --text: #F2EFE9;
-      --text-secondary: #B3ADA0;
-      --accent: #DA9179;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-  }
-  .wrapper {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 48px 24px 80px;
-  }
-  header {
-    margin-bottom: 32px;
-  }
-  .brand {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--accent);
-    margin: 0 0 8px;
-  }
-  h1 {
-    font-size: 28px;
-    margin: 0 0 8px;
-  }
-  .updated {
-    font-size: 14px;
-    color: var(--text-secondary);
-    margin: 0;
-  }
-  h2 {
-    font-size: 19px;
-    margin: 36px 0 12px;
-    border-top: 1px solid var(--border);
-    padding-top: 24px;
-  }
-  p, li {
-    font-size: 15px;
-    color: var(--text);
-  }
-  ul {
-    padding-left: 20px;
-  }
-  li {
-    margin-bottom: 8px;
-  }
-  a {
-    color: var(--accent);
-  }
-  strong {
-    font-weight: 600;
-  }
-  .contact-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 20px;
-    margin-top: 12px;
-  }
-  .lang-switch {
-    font-size: 13px;
-    margin-bottom: 24px;
-  }
-  .lang-switch a {
-    margin-right: 12px;
-    text-decoration: none;
-  }
-  .lang-switch a.current {
-    color: var(--text);
-    font-weight: 600;
-    text-decoration: underline;
-  }
-  .doc-switch {
-    margin-top: -12px;
-  }
-</style>
+<meta name="theme-color" content="#F5F1EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1F1D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="alternate" hreflang="pt" href="terms.html">
+<link rel="alternate" hreflang="en" href="terms-en.html">
+<link rel="alternate" hreflang="es" href="terms-es.html">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
-<div class="wrapper">
-  <nav class="lang-switch">
-    <a href="terms.html">Português</a>
-    <a href="terms-en.html" class="current">English</a>
-    <a href="terms-es.html">Español</a>
-  </nav>
-  <nav class="lang-switch doc-switch">
-    <a href="en.html">Privacy policy</a>
-    <a href="terms-en.html" class="current">Terms of use</a>
-    <a href="faq-en.html">FAQ</a>
-  </nav>
-  <header>
-    <p class="brand">Seixo</p>
-    <h1>Terms of use</h1>
-    <p class="updated">Last updated: 8 December 2026</p>
-  </header>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="faq-en.html"><img src="assets/pebble-64.png" alt="" width="28" height="25">Seixo</a>
+    <nav class="nav" aria-label="Pages"><a href="en.html">Privacy</a><a href="terms-en.html" class="current" aria-current="page">Terms</a><a href="faq-en.html">FAQ</a><a href="convite-en.html">Invite</a></nav>
+    <nav class="lang" aria-label="Language"><a href="terms.html" hreflang="pt" lang="pt">PT</a><a href="terms-en.html" hreflang="en" lang="en" class="current">EN</a><a href="terms-es.html" hreflang="es" lang="es">ES</a></nav>
+  </div>
+</header>
 
+<section class="hero">
+  <div class="pebble"><img src="assets/pebble.png" alt="" width="320" height="285"></div>
+  <p class="eyebrow">Seixo</p>
+  <h1>Terms of use</h1>
+    <p class="updated">Last updated: 8 December 2026</p>
+</section>
+
+<div class="page with-toc">
+    <nav class="toc" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <ol>
+          <li><a href="#1-acceptance">1. Acceptance</a></li>
+          <li><a href="#2-minimum-age">2. Minimum age</a></li>
+          <li><a href="#3-your-account">3. Your account</a></li>
+          <li><a href="#4-rules-zero-tolerance">4. Rules: zero tolerance</a></li>
+          <li><a href="#5-how-we-enforce-these-rules">5. How we enforce these rules</a></li>
+          <li><a href="#6-your-content">6. Your content</a></li>
+          <li><a href="#7-disappearing-messages">7. Disappearing messages</a></li>
+          <li><a href="#8-the-service">8. The service</a></li>
+          <li><a href="#9-liability">9. Liability</a></li>
+          <li><a href="#10-app-store-and-android">10. App Store and Android</a></li>
+          <li><a href="#11-deleting-your-account">11. Deleting your account</a></li>
+          <li><a href="#12-changes">12. Changes</a></li>
+          <li><a href="#13-governing-law">13. Governing law</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </details>
+    </nav>
+  <main class="doc">
   <p>These terms are the rules for using the Seixo app. They are short on purpose and written to be read.</p>
   <p>The app is developed and maintained by Bruno, an individual developer. Contact: <a href="mailto:seixo.app@proton.me">seixo.app@proton.me</a>.</p>
 
-  <h2>1. Acceptance</h2>
+  <h2 id="1-acceptance">1. Acceptance</h2>
   <p>By tapping “Accept and continue” in the app, or by using it, you agree to these terms and to the <a href="en.html">privacy policy</a>. If you do not agree, do not use the app.</p>
 
-  <h2>2. Minimum age</h2>
+  <h2 id="2-minimum-age">2. Minimum age</h2>
   <p>You must be at least <strong>18 years old</strong>.</p>
 
-  <h2>3. Your account</h2>
+  <h2 id="3-your-account">3. Your account</h2>
   <ul>
     <li>Your account is anonymous: we do not ask for your name, phone number or email.</li>
     <li>Anyone with access to your unlocked phone, or to your backup and your 12 words, can use your account. Protect them.</li>
@@ -140,7 +69,7 @@
     <li>Accounts that are not opened for 6 months are deleted automatically.</li>
   </ul>
 
-  <h2>4. Rules: zero tolerance</h2>
+  <h2 id="4-rules-zero-tolerance">4. Rules: zero tolerance</h2>
   <p>You may not use Seixo to:</p>
   <ul>
     <li>Send illegal content, including any content depicting the sexual abuse or exploitation of children.</li>
@@ -155,7 +84,7 @@
   <p>These rules also apply to the name and photo on your profile, to the photo of groups you create and to the stickers you make.</p>
   <p><strong>There is no tolerance for objectionable or offensive content, or for users who abuse others.</strong></p>
 
-  <h2>5. How we enforce these rules</h2>
+  <h2 id="5-how-we-enforce-these-rules">5. How we enforce these rules</h2>
   <p>Messages are end-to-end encrypted: <strong>nobody but the people in the conversation can read them, not even us</strong>. That means we do not monitor what is sent, so these are the tools:</p>
   <ul>
     <li><strong>Filter</strong>: on your phone, received messages containing offensive language are hidden, and received photos are blurred, until you tap them.</li>
@@ -166,38 +95,47 @@
     <li>If a competent authority asks us for data, we can only hand over the little the server keeps, as described in the privacy policy. Never message content, which we do not have: except the content of messages someone has reported to us in the last 90 days.</li>
   </ul>
 
-  <h2>6. Your content</h2>
+  <h2 id="6-your-content">6. Your content</h2>
   <p>What you send is yours. We claim no rights over it, and you are responsible for what you send and share.</p>
 
-  <h2>7. Disappearing messages</h2>
+  <h2 id="7-disappearing-messages">7. Disappearing messages</h2>
   <p>Messages are deleted from the server and the app after the time you choose. That does not stop recipients taking a screenshot, photographing them with another device, copying them or saving a file you sent them. And Seixo is not an emergency service: Seixo calls only reach other people on Seixo, not phone numbers, and in an emergency you should call 112 or your local emergency number. We do not promise that a message stops existing everywhere.</p>
 
-  <h2>8. The service</h2>
+  <h2 id="8-the-service">8. The service</h2>
   <ul>
     <li>The app is provided as is. We do our best to keep it working well and securely, but we do not guarantee it will always be available or free of errors.</li>
     <li>We may change, suspend or discontinue features.</li>
   </ul>
 
-  <h2>9. Liability</h2>
+  <h2 id="9-liability">9. Liability</h2>
   <p>To the fullest extent permitted by law, we are not liable for indirect damages arising from use of the app, or for what other people send you. Nothing in these terms limits rights the law gives you as a consumer.</p>
 
-  <h2>10. App Store and Android</h2>
+  <h2 id="10-app-store-and-android">10. App Store and Android</h2>
   <p>If you downloaded the app from the App Store, <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's Standard Licensed Application End User License Agreement</a> also applies. These terms add to that agreement. Apple is not responsible for the app, its content or its support.</p>
   <p>On Android, the app is distributed by us, as an APK file, not through a store. Google is not a party to these terms nor responsible for the app.</p>
 
-  <h2>11. Deleting your account</h2>
+  <h2 id="11-deleting-your-account">11. Deleting your account</h2>
   <p>You can delete your account at any time under Settings → “Delete account and all data”. We may delete your account if you breach these terms.</p>
 
-  <h2>12. Changes</h2>
+  <h2 id="12-changes">12. Changes</h2>
   <p>If these terms change significantly, we will update this page and the app will ask you to accept the new version.</p>
 
-  <h2>13. Governing law</h2>
+  <h2 id="13-governing-law">13. Governing law</h2>
   <p>These terms are governed by Portuguese law. If you are a consumer in another European Union country, you keep the mandatory protection that country's law gives you.</p>
 
-  <h2>Contact</h2>
+  <h2 id="contact">Contact</h2>
   <div class="contact-box">
     <p style="margin:0">Questions or reports:<br><strong><a href="mailto:seixo.app@proton.me">seixo.app@proton.me</a></strong></p>
   </div>
+  </main>
 </div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="promise"><img src="assets/pebble-64.png" alt="" width="30" height="27"><p>Seixo is an end-to-end encrypted messenger with no phone number, email or password. These pages use no cookies, no analytics and nothing from other companies.</p></div>
+    <div><h4>Documents</h4><ul><li><a href="en.html">Privacy</a></li><li><a href="terms-en.html">Terms</a></li><li><a href="faq-en.html">FAQ</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:seixo.app@proton.me">seixo.app@proton.me</a></li><li><a href="https://apps.apple.com/app/id6799254811">App Store</a></li><li><a href="https://github.com/Xeixos-corp/seixo">Open source</a></li></ul></div>
+  </div>
+</footer>
 </body>
 </html>

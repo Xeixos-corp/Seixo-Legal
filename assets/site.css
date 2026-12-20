@@ -1,0 +1,232 @@
+/* One stylesheet for every public Seixo page. Nothing is loaded from anyone
+   else (no web fonts, no CDN): a privacy app's pages should not tell a third
+   party who read them. */
+:root {
+  color-scheme: light dark;
+  --bg: #F5F1EC;
+  --bg-2: #EDE6DC;
+  --surface: #FFFFFF;
+  --border: #E2DACE;
+  --text: #2B2A27;
+  --text-2: #6B6558;
+  --accent: #CC785C;
+  --accent-soft: rgba(204, 120, 92, 0.12);
+  --shadow: 0 1px 2px rgba(43, 42, 39, 0.05), 0 8px 24px rgba(43, 42, 39, 0.06);
+  --radius: 18px;
+  --content: 720px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1F1F1D;
+    --bg-2: #262624;
+    --surface: #2A2A28;
+    --border: #3A3934;
+    --text: #F2EFE9;
+    --text-2: #B3ADA0;
+    --accent: #DA9179;
+    --accent-soft: rgba(218, 145, 121, 0.14);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+strong { font-weight: 650; }
+code { font-size: 0.9em; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* ---- Top bar ---- */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1100px; margin: 0 auto; padding: 10px 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 18px; letter-spacing: 0.2px; }
+.logo img { width: 28px; height: auto; display: block; }
+.nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+.nav a {
+  text-decoration: none; color: var(--text-2); font-size: 14px; font-weight: 550;
+  padding: 7px 12px; border-radius: 999px; transition: background .2s, color .2s;
+}
+.nav a:hover { background: var(--accent-soft); color: var(--text); }
+.nav a.current { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.lang {
+  display: flex; background: var(--bg-2); border-radius: 999px; padding: 3px; gap: 2px;
+}
+.lang a {
+  text-decoration: none; font-size: 12px; font-weight: 700; color: var(--text-2);
+  padding: 4px 9px; border-radius: 999px; letter-spacing: 0.5px;
+}
+.lang a.current { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+
+/* Narrow screens: the page links move to a second row that scrolls sideways. */
+@media (max-width: 760px) {
+  .topbar-inner { flex-wrap: wrap; row-gap: 8px; padding: 10px 16px; }
+  .lang { margin-left: auto; }
+  .nav { order: 3; width: 100%; margin: 0 -4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { white-space: nowrap; font-size: 13px; padding: 6px 11px; }
+}
+
+/* ---- Hero ---- */
+.hero {
+  position: relative; overflow: hidden;
+  padding: 64px 20px 56px; text-align: center;
+  background:
+    radial-gradient(60% 80% at 50% 0%, var(--accent-soft), transparent 70%),
+    linear-gradient(180deg, var(--bg-2), var(--bg));
+  border-bottom: 1px solid var(--border);
+}
+.pebble {
+  position: relative; width: 92px; margin: 0 auto 22px;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.22));
+  animation: float 6s ease-in-out infinite;
+}
+.pebble img { width: 100%; height: auto; display: block; }
+/* The light that crosses the stone, as on the app's launch screen. The image
+   itself is the mask, so the glint never leaves the stone's outline. */
+.pebble::after {
+  content: ""; position: absolute; inset: 0;
+  -webkit-mask: url(pebble.png) center / contain no-repeat;
+  mask: url(pebble.png) center / contain no-repeat;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  background-size: 300% 100%;
+  background-position: 120% 0;
+  animation: shine 5s ease-in-out 0.6s infinite;
+}
+@keyframes shine { 0% { background-position: 120% 0; } 35%, 100% { background-position: -20% 0; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .pebble, .pebble::after { animation: none; }
+}
+.eyebrow { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); }
+.hero h1 { margin: 0 auto; max-width: 18ch; font-size: clamp(30px, 5.2vw, 46px); line-height: 1.12; letter-spacing: -0.8px; }
+.hero .updated {
+  display: inline-block; margin: 18px 0 0; font-size: 13px; color: var(--text-2);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 5px 14px;
+}
+
+/* ---- Layout ---- */
+.page { max-width: 1100px; margin: 0 auto; padding: 40px 20px 72px; display: grid; grid-template-columns: 1fr; gap: 32px; }
+.page.with-toc { grid-template-columns: 240px minmax(0, var(--content)); justify-content: center; }
+.doc { max-width: var(--content); width: 100%; margin: 0 auto; }
+@media (max-width: 960px) { .page.with-toc { grid-template-columns: 1fr; } }
+
+/* Contents list: a sticky column on wide screens, a folded box on phones. */
+.toc { position: sticky; top: 84px; align-self: start; font-size: 14px; }
+.toc details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 6px 6px; }
+.toc summary { cursor: pointer; list-style: none; font-weight: 700; padding: 8px 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-2); }
+.toc summary::-webkit-details-marker { display: none; }
+.toc ol { list-style: none; margin: 0; padding: 0 0 6px; max-height: calc(100vh - 190px); overflow: auto; }
+.toc li { margin: 0; }
+.toc a { display: block; padding: 6px 10px; border-radius: 8px; text-decoration: none; color: var(--text-2); line-height: 1.35; }
+.toc a:hover { background: var(--accent-soft); color: var(--text); }
+.toc a.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+@media (max-width: 960px) { .toc { position: static; } .toc ol { max-height: none; } }
+
+/* ---- Text ---- */
+.doc > p:first-child { font-size: 18px; color: var(--text); }
+.doc h2 {
+  font-size: 23px; line-height: 1.3; letter-spacing: -0.3px;
+  margin: 48px 0 14px; padding-top: 0;
+}
+.doc h2::before {
+  content: ""; display: block; width: 36px; height: 3px; border-radius: 3px;
+  background: var(--accent); margin-bottom: 14px; opacity: 0.8;
+}
+.doc h3 { font-size: 18px; margin: 28px 0 10px; }
+.doc p, .doc li { color: var(--text); }
+.doc ul, .doc ol { padding-left: 22px; }
+.doc li { margin-bottom: 10px; }
+.doc li::marker { color: var(--accent); }
+.doc ul ul { margin-top: 10px; }
+
+.contact-box, .card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px 22px; margin-top: 14px; box-shadow: var(--shadow);
+}
+.note { color: var(--text-2); font-size: 15px; margin-top: 32px; }
+.howto-video {
+  width: 100%; max-width: 360px; display: block; margin: 28px auto;
+  border-radius: 24px; background: #000; box-shadow: var(--shadow);
+}
+
+/* ---- Questions (FAQ) ---- */
+.qa {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  margin: 12px 0; box-shadow: var(--shadow); transition: border-color .2s;
+}
+.qa[open] { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.qa > summary {
+  cursor: pointer; list-style: none; position: relative;
+  padding: 18px 54px 18px 22px; font-weight: 650; font-size: 17px; line-height: 1.4;
+}
+.qa > summary::-webkit-details-marker { display: none; }
+.qa > summary::after {
+  content: ""; position: absolute; right: 22px; top: 50%; width: 10px; height: 10px;
+  border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
+  transform: translateY(-70%) rotate(45deg); transition: transform .25s;
+}
+.qa[open] > summary::after { transform: translateY(-30%) rotate(-135deg); }
+.qa > summary:hover { color: var(--accent); }
+.qa .answer { padding: 0 22px 8px; border-top: 1px solid var(--border); padding-top: 6px; }
+.faq-tools { display: flex; gap: 10px; margin: 8px 0 20px; }
+.faq-search {
+  flex: 1; font: inherit; font-size: 15px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+  padding: 11px 18px; outline: none;
+}
+.faq-search:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.faq-empty { color: var(--text-2); display: none; }
+
+/* ---- Footer ---- */
+.footer { border-top: 1px solid var(--border); background: var(--bg-2); }
+.footer-inner {
+  max-width: 1100px; margin: 0 auto; padding: 36px 20px 44px;
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; font-size: 14px; color: var(--text-2);
+}
+.footer h4 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--text); }
+.footer ul { list-style: none; padding: 0; margin: 0; }
+.footer li { margin: 0 0 6px; }
+.footer a { color: var(--text-2); text-decoration: none; }
+.footer a:hover { color: var(--accent); }
+.footer .promise { display: flex; gap: 12px; align-items: flex-start; }
+.footer .promise img { width: 30px; flex: none; margin-top: 2px; }
+.footer .promise p { margin: 0; }
+@media (max-width: 760px) { .footer-inner { grid-template-columns: 1fr; } }
+
+/* Gentle arrival: sections rise in as they scroll into view (site.js adds
+   .reveal only when motion is allowed, so without JS everything shows). */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* A black stone on a dark page needs a little light around it. */
+@media (prefers-color-scheme: dark) {
+  .pebble { filter: drop-shadow(0 0 26px rgba(218, 145, 121, 0.28)) drop-shadow(0 14px 18px rgba(0, 0, 0, 0.5)); }
+}
+/* The folded contents box says it opens. */
+.toc summary { display: flex; align-items: center; justify-content: space-between; }
+.toc summary::after {
+  content: ""; width: 8px; height: 8px; margin-right: 4px;
+  border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg) translateY(-2px); transition: transform .25s;
+}
+.toc details[open] summary::after { transform: rotate(-135deg); }

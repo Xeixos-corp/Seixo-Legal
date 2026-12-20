@@ -4,129 +4,58 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seixo: Política de privacidad</title>
-<style>
-  :root {
-    color-scheme: light dark;
-    --bg: #F5F1EC;
-    --surface: #FFFFFF;
-    --border: #DDD6CB;
-    --text: #2B2A27;
-    --text-secondary: #6B6558;
-    --accent: #CC785C;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #262624;
-      --surface: #30302E;
-      --border: #47463F;
-      --text: #F2EFE9;
-      --text-secondary: #B3ADA0;
-      --accent: #DA9179;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-  }
-  .wrapper {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 48px 24px 80px;
-  }
-  header {
-    margin-bottom: 32px;
-  }
-  .brand {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--accent);
-    margin: 0 0 8px;
-  }
-  h1 {
-    font-size: 28px;
-    margin: 0 0 8px;
-  }
-  .updated {
-    font-size: 14px;
-    color: var(--text-secondary);
-    margin: 0;
-  }
-  h2 {
-    font-size: 19px;
-    margin: 36px 0 12px;
-    border-top: 1px solid var(--border);
-    padding-top: 24px;
-  }
-  p, li {
-    font-size: 15px;
-    color: var(--text);
-  }
-  ul {
-    padding-left: 20px;
-  }
-  li {
-    margin-bottom: 8px;
-  }
-  a {
-    color: var(--accent);
-  }
-  strong {
-    font-weight: 600;
-  }
-  .contact-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 20px;
-    margin-top: 12px;
-  }
-  .lang-switch {
-    font-size: 13px;
-    margin-bottom: 24px;
-  }
-  .lang-switch a {
-    margin-right: 12px;
-    text-decoration: none;
-  }
-  .lang-switch a.current {
-    color: var(--text);
-    font-weight: 600;
-    text-decoration: underline;
-  }
-  .doc-switch {
-    margin-top: -12px;
-  }
-</style>
+<meta name="theme-color" content="#F5F1EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1F1D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="alternate" hreflang="pt" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="alternate" hreflang="es" href="es.html">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
-<div class="wrapper">
-  <nav class="lang-switch">
-    <a href="index.html">Português</a>
-    <a href="en.html">English</a>
-    <a href="es.html" class="current">Español</a>
-  </nav>
-  <nav class="lang-switch doc-switch">
-    <a href="es.html" class="current">Política de privacidad</a>
-    <a href="terms-es.html">Términos de uso</a>
-    <a href="faq-es.html">Preguntas frecuentes</a>
-  </nav>
-  <header>
-    <p class="brand">Seixo</p>
-    <h1>Política de privacidad</h1>
-    <p class="updated">Última actualización: 12 de diciembre de 2026</p>
-  </header>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="faq-es.html"><img src="assets/pebble-64.png" alt="" width="28" height="25">Seixo</a>
+    <nav class="nav" aria-label="Páginas"><a href="es.html" class="current" aria-current="page">Privacidad</a><a href="terms-es.html">Términos</a><a href="faq-es.html">Preguntas frecuentes</a><a href="convite-es.html">Invitar</a></nav>
+    <nav class="lang" aria-label="Language"><a href="index.html" hreflang="pt" lang="pt">PT</a><a href="en.html" hreflang="en" lang="en">EN</a><a href="es.html" hreflang="es" lang="es" class="current">ES</a></nav>
+  </div>
+</header>
 
+<section class="hero">
+  <div class="pebble"><img src="assets/pebble.png" alt="" width="320" height="285"></div>
+  <p class="eyebrow">Seixo</p>
+  <h1>Política de privacidad</h1>
+    <p class="updated">Última actualización: 12 de diciembre de 2026</p>
+</section>
+
+<div class="page with-toc">
+    <nav class="toc" aria-label="En esta página">
+      <details>
+        <summary>En esta página</summary>
+        <ol>
+          <li><a href="#en-resumen">En resumen</a></li>
+          <li><a href="#que-guarda-el-servidor">Qué guarda el servidor</a></li>
+          <li><a href="#direcciones-ip">Direcciones IP</a></li>
+          <li><a href="#permisos-del-telefono">Permisos del teléfono</a></li>
+          <li><a href="#que-no-recogemos">Qué no recogemos</a></li>
+          <li><a href="#durante-cuanto-tiempo-guardamos-los-datos">Durante cuánto tiempo guardamos los datos</a></li>
+          <li><a href="#quien-mas-tiene-acceso-a-tus-datos">Quién más tiene acceso a tus datos</a></li>
+          <li><a href="#denuncias">Denuncias</a></li>
+          <li><a href="#cuenta-de-demostracion">Cuenta de demostración</a></li>
+          <li><a href="#tus-derechos">Tus derechos</a></li>
+          <li><a href="#seguridad">Seguridad</a></li>
+          <li><a href="#menores-de-edad">Menores de edad</a></li>
+          <li><a href="#cambios-en-esta-politica">Cambios en esta política</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ol>
+      </details>
+    </nav>
+  <main class="doc">
   <p>Esta política describe, de forma exacta y verificable frente al código fuente real de la app, qué datos recoge la app Seixo, quién más tiene acceso a ellos, durante cuánto tiempo, y cómo puedes pedir que se eliminen.</p>
   <p>Responsable del tratamiento de datos: Bruno, desarrollador individual de la app Seixo. Contacto: <a href="mailto:seixo.app@proton.me">seixo.app@proton.me</a>.</p>
 
-  <h2>En resumen</h2>
+  <h2 id="en-resumen">En resumen</h2>
   <ul>
     <li>No pedimos número de teléfono, nombre, email ni acceso a tus contactos. Si quieres, puedes mostrar un nombre y una foto a quien elijas: viajan cifrados y el servidor no los ve.</li>
     <li>El servidor nunca puede leer tus mensajes ni escuchar tus llamadas: se cifran en tu teléfono antes de salir. Las excepciones son un mensaje que alguien denuncie (quien lo recibió decide mostrarlo), y lo que escribas a nuestra cuenta automática de demostración.</li>
@@ -135,7 +64,7 @@
     <li>No usamos publicidad, analítica ni rastreo de terceros.</li>
   </ul>
 
-  <h2>Qué guarda el servidor</h2>
+  <h2 id="que-guarda-el-servidor">Qué guarda el servidor</h2>
   <p><strong>Sobre tu cuenta:</strong></p>
   <ul>
     <li><strong>Un identificador aleatorio</strong>, creado la primera vez que abres la app. No está vinculado a ningún dato tuyo.</li>
@@ -226,7 +155,7 @@
     <li><strong>El fichero de la copia no se queda con nosotros.</strong> Queda donde tú lo guardes, y solo se abre con tus 12 palabras, que nunca recibimos.</li>
   </ul>
 
-  <h2>Direcciones IP</h2>
+  <h2 id="direcciones-ip">Direcciones IP</h2>
   <p>Como cualquier servicio en internet, el servidor ve la dirección IP desde la que te conectas. Aparece en dos sitios, y solo podemos actuar sobre uno.</p>
   <p><strong>En nuestra base de datos</strong>, donde sí podemos:</p>
   <ul>
@@ -247,7 +176,7 @@
   <p><strong>Ver lo que ve el alojamiento.</strong> En Ajustes, «Lo que sabe el servidor», un botón te muestra la dirección IP con que tu petición llega al servidor en ese momento. Responde una función nuestra que se limita a devolverte la dirección que llegó con la petición: no guarda nada, no registra nada y no pregunta a ningún servicio externo dónde está tu IP. El país, la ciudad y el proveedor se quedan en la capa de entrada del alojamiento y no llegan a esa función, así que el botón no los muestra. Solo se ejecuta cuando pulsas el botón. La propia petición queda en los registros del alojamiento, como cualquier otra.</p>
   <p><strong>Novedades.</strong> Las novedades de Seixo aparecen en una conversación propia, <strong>«Seixo»</strong>, con un sello azul, arriba de la lista de conversaciones. No es una cuenta: nadie te escribe desde ahí, no se puede responder y no genera notificaciones. La app consulta las novedades al servidor y esa petición va <strong>sin la identificación de tu cuenta</strong>: la lista es pública e igual para todos, y los registros del alojamiento se quedan solo con la IP, no con la cuenta. Qué novedades ya leíste se guarda solo en tu teléfono. No tenemos estadísticas sobre eso.</p>
 
-  <h2>Permisos del teléfono</h2>
+  <h2 id="permisos-del-telefono">Permisos del teléfono</h2>
   <ul>
     <li><strong>Cámara</strong>: para leer el código QR de un contacto, para hacer fotos que decidas enviar y para la foto de tu perfil o de un grupo tuyo, si la quieres. Un código QR se lee en el teléfono y nunca se envía ni se guarda; una foto solo sale si la envías, cifrada.</li>
     <li><strong>Fotos</strong>: ningún acceso a tu galería. Cuando eliges una foto para enviar, es el propio sistema del teléfono (iPhone o Android) el que te muestra la galería y entrega a la app solo la que elegiste.</li>
@@ -258,10 +187,10 @@
     <li><strong>Notificaciones</strong>: para que sepas que ha llegado un mensaje y, en Android, para mostrar una llamada entrante a pantalla completa.</li>
   </ul>
 
-  <h2>Qué no recogemos</h2>
+  <h2 id="que-no-recogemos">Qué no recogemos</h2>
   <p>Número de teléfono, nombre (el de tu perfil, si lo creas, viaja cifrado y no podemos leerlo), email real (salvo que nos escribas para soporte), lista de contactos del teléfono, ubicación (la que envías en una conversación va cifrada y no podemos leerla), fotografías ni identificadores de publicidad. No usamos ningún SDK de analítica, rastreo o publicidad.</p>
 
-  <h2>Durante cuánto tiempo guardamos los datos</h2>
+  <h2 id="durante-cuanto-tiempo-guardamos-los-datos">Durante cuánto tiempo guardamos los datos</h2>
   <ul>
     <li><strong>Mensajes</strong>: se borran del servidor cuando termina el temporizador que elijas (entre 30 segundos y 1 semana, para la conversación o solo para un mensaje), aunque nadie abra la app. En el buzón (versión 2.0) salen antes: en cuanto el teléfono de quien los recibe los recoge.</li>
     <li><strong>Recuentos por minuto</strong> (entregas a cada buzón y archivos enviados por cada cuenta): <strong>2 minutos</strong>.</li>
@@ -276,7 +205,7 @@
     <li><strong>Copias de seguridad del servidor</strong>: la base de datos se copia todos los días, y cada copia se borra a los 7 días. Lo que borres puede quedar en esas copias hasta entonces. Los mensajes siguen cifrados.</li>
   </ul>
 
-  <h2>Quién más tiene acceso a tus datos</h2>
+  <h2 id="quien-mas-tiene-acceso-a-tus-datos">Quién más tiene acceso a tus datos</h2>
   <ul>
     <li><strong>Las personas de la conversación</strong>: solo ellas pueden descifrar el contenido, en sus teléfonos.</li>
     <li><strong>Supabase Inc.</strong>, que aloja la base de datos, el servidor y los archivos cifrados de las fotos y de los archivos enviados en la Unión Europea (París). Tiene acceso a los datos descritos arriba y al contenido cifrado, que no puede leer, así como al contenido de los mensajes denunciados. Es una empresa estadounidense: los servidores están en Europa, pero la empresa que los opera está sujeta a la ley de Estados Unidos, y una solicitud legal hecha allí puede alcanzarla. Lo que habría para entregar es exactamente lo que describe esta política: texto cifrado que nadie fuera de la conversación puede abrir, y metadatos mínimos que se borran solos en los plazos indicados arriba.</li>
@@ -287,7 +216,7 @@
     <li><strong>Nadie más.</strong> No vendemos, alquilamos ni compartimos datos con publicidad, redes sociales ni ningún otro tercero.</li>
   </ul>
 
-  <h2>Denuncias</h2>
+  <h2 id="denuncias">Denuncias</h2>
   <p>Puedes denunciar un mensaje o a una persona. Es la <strong>única forma de que el contenido de un mensaje llegue al servidor en texto legible</strong> (salvo lo que se escribe a la cuenta de demostración, más abajo), y solo ocurre porque quien lo recibió decide mostrarlo.</p>
   <ul>
     <li><strong>Una denuncia guarda:</strong> quién denunció, la cuenta denunciada, la conversación (si existe en el servidor; una conversación entre dos que solo existe en los teléfonos se denuncia sin conversación) y el mensaje denunciado: su texto, o la propia foto o mensaje de voz, que quien denuncia decide enviar. De un archivo denunciado, solo se envía el nombre: el archivo en sí no se envía. De una ubicación denunciada, no se envía la ubicación. <strong>Denunciar un perfil</strong> envía el nombre y la foto que esa persona te muestra. <strong>Denunciar la foto de un grupo</strong> envía esa foto, y la cuenta denunciada es la de quien creó el grupo. En una conversación entre dos, esto revela también quién envió ese mensaje, algo que el servidor normalmente no guarda.</li>
@@ -297,7 +226,7 @@
     <li><strong>Qué puede pasarle a la cuenta denunciada:</strong> si tres personas distintas la denuncian, queda suspendida automáticamente hasta que se revise. Si la denuncia se confirma, la cuenta es expulsada. Una cuenta suspendida o expulsada queda marcada en el servidor mientras exista, y es la única que puede ver esa marca.</li>
   </ul>
 
-  <h2>Cuenta de demostración</h2>
+  <h2 id="cuenta-de-demostracion">Cuenta de demostración</h2>
   <p>Existe una cuenta automática de demostración para que la app pueda probarse en un solo teléfono: la usa sobre todo el equipo de revisión de la App Store. Desde la versión 1.14 la app la ofrece, en una tarjeta de la lista de conversaciones, a quien aún no tiene ninguna conversación: solo le escribes si decides probarla.</p>
   <ul>
     <li><strong>Es nuestra, y el servidor hace de su teléfono.</strong> Por eso, a diferencia de cualquier otra conversación, <strong>lo que escribes a la cuenta de demostración lo descifra nuestro servidor</strong>: es el otro extremo de la conversación. Lee cada mensaje solo para responder, con mensajes de ejemplo siempre iguales (uno de ellos con lenguaje ofensivo, para mostrar el filtro), y no guarda ni registra lo que leyó.</li>
@@ -308,26 +237,35 @@
     <li><strong>En la versión 2.0, la cuenta de demostración no tiene buzón</strong>: la conversación con ella sigue pasando por el servidor como antes, y el servidor sabe quién le escribe, porque es él quien lee.</li>
   </ul>
 
-  <h2>Tus derechos</h2>
+  <h2 id="tus-derechos">Tus derechos</h2>
   <ul>
     <li><strong>Eliminar tu cuenta y todos los datos</strong>: en cualquier momento, en Ajustes → «Eliminar cuenta y todos los datos». Borra del servidor tu identidad, claves, participación en conversaciones, lista de bloqueados, tokens de notificaciones y de llamadas, tu buzón con lo que haya esperando en él, y credenciales de la copia de seguridad, y limpia los datos de tu teléfono. Los mensajes que ya enviaste siguen cifrados hasta que el temporizador los borre, y cualquier copia de seguridad que hayas guardado deja de funcionar.</li>
     <li><strong>Acceder, corregir o pedir una copia de tus datos</strong>: escribe a seixo.app@proton.me. Como no sabemos quién eres, podemos pedirte el ID que aparece en la app para encontrar los datos.</li>
     <li>Si estás en la Unión Europea, estos derechos corresponden a los derechos de acceso, rectificación, supresión y portabilidad previstos en el RGPD.</li>
   </ul>
 
-  <h2>Seguridad</h2>
+  <h2 id="seguridad">Seguridad</h2>
   <p>Los mensajes se cifran de extremo a extremo con el protocolo Signal (PQXDH y Double Ratchet), mediante la biblioteca oficial <code>libsignal</code>. A partir de la versión 2.0, entre quienes la tienen, también se entregan con remitente sellado («sealed sender», el mismo mecanismo de Signal): el nombre de quien envía va cifrado dentro del mensaje, y quien recibe lo comprueba con un certificado firmado por una clave nuestra, cuya parte pública viene dentro de la app. Tus claves quedan cifradas en el teléfono, protegidas por el Keychain (iOS) o el Keystore (Android), y las claves temporales de sesión se renuevan cada 2 días. En el iPhone, la clave que las protege solo está disponible después de que hayas desbloqueado el teléfono una vez desde que lo encendiste, y nunca sale de él: es lo que permite contestar una llamada con la pantalla bloqueada. Las llamadas de voz se cifran con DTLS-SRTP, con las claves acordadas dentro de la sesión Signal. Esto no es una garantía absoluta: ninguna app puede protegerte si tu propio teléfono está comprometido, o si alguien fotografía la pantalla con otro aparato.</p>
 
-  <h2>Menores de edad</h2>
+  <h2 id="menores-de-edad">Menores de edad</h2>
   <p>La app es solo para mayores de <strong>18 años</strong>, como dicen los términos de uso. No pedimos, a sabiendas, datos de menores de edad. No tenemos un mecanismo de verificación de edad.</p>
 
-  <h2>Cambios en esta política</h2>
+  <h2 id="cambios-en-esta-politica">Cambios en esta política</h2>
   <p>Si esta política cambia de forma significativa, se reflejará en esta página con la fecha de actualización revisada.</p>
 
-  <h2>Contacto</h2>
+  <h2 id="contacto">Contacto</h2>
   <div class="contact-box">
     <p style="margin:0">Dudas, peticiones sobre tus datos o denuncias:<br><strong><a href="mailto:seixo.app@proton.me">seixo.app@proton.me</a></strong></p>
   </div>
+  </main>
 </div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="promise"><img src="assets/pebble-64.png" alt="" width="30" height="27"><p>Seixo es un mensajero cifrado de extremo a extremo, sin número de teléfono, email ni contraseña. Estas páginas no usan cookies, estadísticas ni nada de otras empresas.</p></div>
+    <div><h4>Documentos</h4><ul><li><a href="es.html">Privacidad</a></li><li><a href="terms-es.html">Términos</a></li><li><a href="faq-es.html">Preguntas frecuentes</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li><a href="mailto:seixo.app@proton.me">seixo.app@proton.me</a></li><li><a href="https://apps.apple.com/app/id6799254811">App Store</a></li><li><a href="https://github.com/Xeixos-corp/seixo">Código abierto</a></li></ul></div>
+  </div>
+</footer>
 </body>
 </html>

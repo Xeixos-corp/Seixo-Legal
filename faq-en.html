@@ -4,134 +4,48 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seixo: FAQ</title>
-<style>
-  :root {
-    color-scheme: light dark;
-    --bg: #F5F1EC;
-    --surface: #FFFFFF;
-    --border: #DDD6CB;
-    --text: #2B2A27;
-    --text-secondary: #6B6558;
-    --accent: #CC785C;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #262624;
-      --surface: #30302E;
-      --border: #47463F;
-      --text: #F2EFE9;
-      --text-secondary: #B3ADA0;
-      --accent: #DA9179;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-  }
-  .wrapper {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 48px 24px 80px;
-  }
-  header {
-    margin-bottom: 32px;
-  }
-  .brand {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--accent);
-    margin: 0 0 8px;
-  }
-  h1 {
-    font-size: 28px;
-    margin: 0 0 8px;
-  }
-  .updated {
-    font-size: 14px;
-    color: var(--text-secondary);
-    margin: 0;
-  }
-  h2 {
-    font-size: 19px;
-    margin: 36px 0 12px;
-    border-top: 1px solid var(--border);
-    padding-top: 24px;
-  }
-  p, li {
-    font-size: 15px;
-    color: var(--text);
-  }
-  ul {
-    padding-left: 20px;
-  }
-  li {
-    margin-bottom: 8px;
-  }
-  a {
-    color: var(--accent);
-  }
-  strong {
-    font-weight: 600;
-  }
-  .contact-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 20px;
-    margin-top: 12px;
-  }
-  .lang-switch {
-    font-size: 13px;
-    margin-bottom: 24px;
-  }
-  .lang-switch a {
-    margin-right: 12px;
-    text-decoration: none;
-  }
-  .lang-switch a.current {
-    color: var(--text);
-    font-weight: 600;
-    text-decoration: underline;
-  }
-  .doc-switch {
-    margin-top: -12px;
-  }
-</style>
+<meta name="theme-color" content="#F5F1EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1F1D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="alternate" hreflang="pt" href="faq.html">
+<link rel="alternate" hreflang="en" href="faq-en.html">
+<link rel="alternate" hreflang="es" href="faq-es.html">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
-<div class="wrapper">
-  <nav class="lang-switch">
-    <a href="faq.html">Português</a>
-    <a href="faq-en.html" class="current">English</a>
-    <a href="faq-es.html">Español</a>
-  </nav>
-  <nav class="lang-switch doc-switch">
-    <a href="en.html">Privacy policy</a>
-    <a href="terms-en.html">Terms of use</a>
-    <a href="faq-en.html" class="current">FAQ</a>
-  </nav>
-  <header>
-    <p class="brand">Seixo</p>
-    <h1>Frequently asked questions</h1>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="faq-en.html"><img src="assets/pebble-64.png" alt="" width="28" height="25">Seixo</a>
+    <nav class="nav" aria-label="Pages"><a href="en.html">Privacy</a><a href="terms-en.html">Terms</a><a href="faq-en.html" class="current" aria-current="page">FAQ</a><a href="convite-en.html">Invite</a></nav>
+    <nav class="lang" aria-label="Language"><a href="faq.html" hreflang="pt" lang="pt">PT</a><a href="faq-en.html" hreflang="en" lang="en" class="current">EN</a><a href="faq-es.html" hreflang="es" lang="es">ES</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="pebble"><img src="assets/pebble.png" alt="" width="320" height="285"></div>
+  <p class="eyebrow">Seixo</p>
+  <h1>Frequently asked questions</h1>
     <p class="updated">Last updated: 8 December 2026</p>
-  </header>
+</section>
 
+<div class="page">
+  <main class="doc">
   <p>Answers to the questions Seixo raises by being unlike other messaging apps: it asks for no phone number, does not keep your conversations, and cannot read them. Everything here is verifiable in how the app behaves.</p>
-
-  <h2>Do I need a phone number, an email address or a password?</h2>
-  <p>No. None of the three, and there is nowhere to enter them.</p>
+  <div class="faq-tools"><input class="faq-search" type="search" placeholder="Search the questions" aria-label="Search the questions"></div>
+  <p class="faq-empty">No question has those words.</p>
+  <details class="qa" id="do-i-need-a-phone-number-an-email-address-or-a-password">
+    <summary>Do I need a phone number, an email address or a password?</summary>
+    <div class="answer">
+    <p>No. None of the three, and there is nowhere to enter them.</p>
   <p>The first time you open the app it creates an identity on your phone: a pair of cryptographic keys that never leave it, and a random identifier tied to nothing about you. That is all. There is no sign-up, no session to start, nothing to forget.</p>
   <p>The trade-off is the next question, and it is worth reading now rather than when it is too late.</p>
-
-  <h2>I am changing phones. How do I take my account with me?</h2>
-  <p>Before you switch, on the old phone: <strong>Settings → Backup → Create backup</strong>.</p>
+    </div>
+  </details>
+  <details class="qa" id="i-am-changing-phones-how-do-i-take-my-account-with-me">
+    <summary>I am changing phones. How do I take my account with me?</summary>
+    <div class="answer">
+    <p>Before you switch, on the old phone: <strong>Settings → Backup → Create backup</strong>.</p>
   <p>You get two things, and you need both:</p>
   <ul>
     <li><strong>Twelve words.</strong> Write them on paper. They are what opens the file, and there is no other way in.</li>
@@ -140,9 +54,12 @@
   <p>Keep them <strong>apart</strong>. A file without the words is useless to whoever finds it; the words without the file are useless too.</p>
   <p>On the new phone, on the first screen, choose <strong>"I already have a backup"</strong>, pick the file and type the twelve words.</p>
   <p>What crosses over: <strong>who you are</strong>, your ID and your key. Your contacts carry on talking to you without having to verify you again. What does <strong>not</strong> cross over: the messages. They stay on the old phone and disappear from it when their timer runs out.</p>
-
-  <h2>I lost my phone and had no backup. Can you recover my account?</h2>
-  <p>No. And this is not reluctance or policy: <strong>we have no way to</strong>.</p>
+    </div>
+  </details>
+  <details class="qa" id="i-lost-my-phone-and-had-no-backup-can-you-recover-my-account">
+    <summary>I lost my phone and had no backup. Can you recover my account?</summary>
+    <div class="answer">
+    <p>No. And this is not reluctance or policy: <strong>we have no way to</strong>.</p>
   <p>The key that decrypts your conversations only ever existed inside that phone. We never received it, never stored it, and there is no copy anywhere. An app whose owner could restore somebody's account is an app whose owner can enter anybody's account, and then nothing else on this page would be true.</p>
   <p>What actually happens:</p>
   <ul>
@@ -151,17 +68,23 @@
     <li>People who were already talking to you will see a warning that your safety key changed. That is the system working, not a fault: it is the same warning that would appear if somebody were impersonating you.</li>
   </ul>
   <p>If there is one thing to do after reading this page, it is the backup.</p>
-
-  <h2>What is my ID, and who can I give it to?</h2>
-  <p>It is your address inside Seixo: a random string that says nothing about you, no name, no country, no phone number, because the app never knew any of that.</p>
+    </div>
+  </details>
+  <details class="qa" id="what-is-my-id-and-who-can-i-give-it-to">
+    <summary>What is my ID, and who can I give it to?</summary>
+    <div class="answer">
+    <p>It is your address inside Seixo: a random string that says nothing about you, no name, no country, no phone number, because the app never knew any of that.</p>
   <p>You will find it under <strong>"My ID"</strong>, on the conversation list, with a QR code. Someone next to you scans the code; someone far away gets the ID copied through whatever channel suits you.</p>
   <p><strong>The easiest way to start is an invite.</strong> In the conversation list, tap <strong>"Invite someone"</strong> and send the link any way you like. When the other person taps it, the conversation opens. If they do not have Seixo yet, the link explains how to install it, and the invite is copied: after creating an account, the app asks "Were you invited?" and they just tap <strong>Paste</strong>. Each invite works once and expires after 7 days, and in <strong>Settings → "Your invites"</strong> you can cancel the ones not used yet.</p>
 
   <p><strong>There are no usernames and no phone numbers.</strong> To talk to someone you need their ID: typing their name will not work. If someone sends you the whole message ("My Seixo ID: …"), you can paste all of it into the field with the <strong>Paste</strong> button: the app finds the ID inside. In a group, people who are already your contacts are picked from a list, no ID needed.</p>
   <p>Give it to whoever you like. The only thing it allows is starting a conversation with you, and if that person becomes a nuisance, you block them and they can no longer write to you.</p>
-
-  <h2>Why do messages disappear? Can I change how long they last?</h2>
-  <p>Because that is what a conversation does when nobody is archiving it: it ends. A message that no longer exists cannot be read by whoever picks up the phone months later.</p>
+    </div>
+  </details>
+  <details class="qa" id="why-do-messages-disappear-can-i-change-how-long-they-last">
+    <summary>Why do messages disappear? Can I change how long they last?</summary>
+    <div class="answer">
+    <p>Because that is what a conversation does when nobody is archiving it: it ends. A message that no longer exists cannot be read by whoever picks up the phone months later.</p>
   <p>At the top of each conversation you choose: <strong>30 seconds, 5 minutes, 1 hour, 1 day or 1 week</strong>. It starts at 1 day.</p>
   <p>Two details nobody discovers on their own:</p>
   <ul>
@@ -169,13 +92,19 @@
     <li>For a single message that should last less than usual, <strong>press and hold the send button</strong> and pick a time. Only times shorter than the conversation's are offered: it is for saying something in passing, not for getting around what the conversation agreed.</li>
   </ul>
   <p>When the time is up, the message disappears from the phones and from the server. What we cannot promise is anything outside the app: whoever has the message in front of them can photograph or copy it, here as anywhere.</p>
-
-  <h2>Can I delete a message I have already sent?</h2>
-  <p>Yes: press and hold the message and choose "Delete now". It disappears from the server, from your phone and from the other person's: straight away if they have the app open, or the next time they open it. For a photo, the file goes with it.</p>
+    </div>
+  </details>
+  <details class="qa" id="can-i-delete-a-message-i-have-already-sent">
+    <summary>Can I delete a message I have already sent?</summary>
+    <div class="answer">
+    <p>Yes: press and hold the message and choose "Delete now". It disappears from the server, from your phone and from the other person's: straight away if they have the app open, or the next time they open it. For a photo, the file goes with it.</p>
   <p>Anyone in the conversation can delete any message, theirs or someone else's. What no app can undo is what has already been seen: the other person may already have read it, or taken a screenshot.</p>
-
-  <h2>Do the photos I send reveal where I am?</h2>
-  <p>No. It is the right question to ask, because normally they do.</p>
+    </div>
+  </details>
+  <details class="qa" id="do-the-photos-i-send-reveal-where-i-am">
+    <summary>Do the photos I send reveal where I am?</summary>
+    <div class="answer">
+    <p>No. It is the right question to ask, because normally they do.</p>
   <p>A photo taken with a phone carries, hidden inside it, the exact location, the device model and the time to the second. In an app where nobody knows your name, a photo of your cat could give away your home address.</p>
   <p>So before it leaves, the photo is <strong>rebuilt from its pixels</strong>: a new file comes out, with none of that. And the app does not trust that it worked: it reads the file it produced, field by field, and <strong>refuses to send</strong> if anything that should not be there survived. If you ever see that refusal, it is the app protecting you, not a fault.</p>
   <p>Three more things worth knowing:</p>
@@ -185,21 +114,30 @@
     <li><strong>Photos disappear like messages.</strong> On the server they last at most 24 hours, and are deleted about a minute after the message they belong to.</li>
     <li><strong>There is no button to save a photo you received.</strong> It would be the easiest way to put it beyond the timer's reach. Anyone who truly wants to keep it can take a screenshot, but then it is a decision, not a stray tap, and the other person will know. On Android not even that: screenshots are blocked inside conversations.</li>
   </ul>
-
-  <h2>Can I send files, like a PDF or an Excel sheet?</h2>
-  <p>Yes, up to <strong>10 MB</strong> each. Tap the paperclip next to the text box and choose <strong>"Choose a file"</strong>.</p>
+    </div>
+  </details>
+  <details class="qa" id="can-i-send-files-like-a-pdf-or-an-excel-sheet">
+    <summary>Can I send files, like a PDF or an Excel sheet?</summary>
+    <div class="answer">
+    <p>Yes, up to <strong>10 MB</strong> each. Tap the paperclip next to the text box and choose <strong>"Choose a file"</strong>.</p>
   <p>The file is encrypted on your phone, like a photo, and the server never sees its content, name or type: only its rounded size. It stays on the server for 24 hours at most.</p>
   <p>There is one important difference, which is why the app warns you before every send: <strong>a file is not cleaned.</strong> A photo is rebuilt from scratch and loses its location. A PDF, a Word or an Excel file cannot be rebuilt, and can carry hidden the name of whoever wrote it, the computer's name, dates, earlier versions, comments or photos with their location. All of it travels encrypted and only the recipient can see it, but it travels. If the file is sensitive, it is worth cleaning it first, for example by exporting it again as a PDF.</p>
   <p>And whoever receives a file can save it or open it in another app. From then on, it no longer depends on the conversation's timer.</p>
-
-  <h2>Can I send my location?</h2>
-  <p>Yes, once at a time. Tap the paperclip and choose <strong>"Send my location"</strong>. The app tells you what will happen and only sends it if you confirm.</p>
+    </div>
+  </details>
+  <details class="qa" id="can-i-send-my-location">
+    <summary>Can I send my location?</summary>
+    <div class="answer">
+    <p>Yes, once at a time. Tap the paperclip and choose <strong>"Send my location"</strong>. The app tells you what will happen and only sends it if you confirm.</p>
   <p>The location goes encrypted to that conversation only, like a message: the server never sees it. It is your position at that moment, it does not follow where you go, and it disappears with the conversation's timer. Seixo only asks for location access "while using the app" and never reads it in the background.</p>
   <p>The recipient sees the coordinates and an <strong>"Open in a map"</strong> button, which offers Maps and, if installed, Google Maps and Waze. Only then does the company behind the chosen map learn which place it is, because it is the one drawing the map. That is why the app does not show a map in the conversation.</p>
   <p><strong>In an emergency, do not rely on Seixo.</strong> Call 112 (or your local emergency number) or use your phone's emergency feature (Emergency SOS on an iPhone or on Android), which can also send your location to your emergency contacts. A message depends on the other person having their phone on and seeing the notification.</p>
-
-  <h2>Can I make voice calls?</h2>
-  <p>Yes, in a one-to-one conversation, between iPhone and Android. Tap the phone at the top of the conversation. The other person sees it as an ordinary call, even with the screen locked and the app closed, and answers or declines it the usual way.</p>
+    </div>
+  </details>
+  <details class="qa" id="can-i-make-voice-calls">
+    <summary>Can I make voice calls?</summary>
+    <div class="answer">
+    <p>Yes, in a one-to-one conversation, between iPhone and Android. Tap the phone at the top of the conversation. The other person sees it as an ordinary call, even with the screen locked and the app closed, and answers or declines it the usual way.</p>
 
   <p><strong>Your phone only rings for people you already talk to</strong>: someone you have written to at least once, or a conversation you started. If someone else opens a conversation with you and calls straight away, your phone does not ring: a line in the conversation says they called. Once you reply, their next calls ring. This does not depend on the messages: it still counts after they disappear.</p>
 
@@ -214,37 +152,58 @@
   <p>Seixo calls do not appear in the Phone app’s history and do not sync to iCloud. The conversation shows a line with the length, which disappears with the timer.</p>
 
   <p>There are no video calls or group calls for now. <strong>And in an emergency, call 112 or your local emergency number</strong>: Seixo does not call phone numbers.</p>
-
-  <h2>Can I have a profile name and photo?</h2>
-  <p>Yes, if you want. In <strong>Settings → Profile</strong> you choose a name, a photo (taken there and then or from your library) and who sees them: <strong>nobody</strong> (the default), <strong>all your contacts</strong> or <strong>only some</strong>. Contacts are the people you have a one-to-one conversation with.</p>
+    </div>
+  </details>
+  <details class="qa" id="can-i-have-a-profile-name-and-photo">
+    <summary>Can I have a profile name and photo?</summary>
+    <div class="answer">
+    <p>Yes, if you want. In <strong>Settings → Profile</strong> you choose a name, a photo (taken there and then or from your library) and who sees them: <strong>nobody</strong> (the default), <strong>all your contacts</strong> or <strong>only some</strong>. Contacts are the people you have a one-to-one conversation with.</p>
   <p>Your profile travels encrypted, inside the conversation with each person you chose: the server does not see the name or the photo. If you take someone off the list, your profile disappears from their phone. If they have already given you a name on their phone, they keep seeing that one. People still on an older version of the app do not see profiles.</p>
   <p>If someone's profile bothers you, the <strong>“⋯”</strong> button in the conversation lets you <strong>hide</strong> or <strong>report</strong> it.</p>
-
-  <h2>What is a link preview?</h2>
-  <p>When you send a link, a card with the page's title and an image appears above the message. <strong>Your phone</strong> fetches it, before sending, and the card travels encrypted with the message: the recipient never contacts the site, and the server never sees the link. The site sees your request, as if you had opened the link. You can remove the card with the <strong>×</strong> before sending, or turn previews off in <strong>Settings → “Preview links”</strong>. Some sites (Facebook, for example) only show the page to people who are signed in, and then there is no card.</p>
-
-  <h2>Are there stickers?</h2>
-  <p>Yes. In a conversation, tap the smiley beside the paperclip. Seixo's stickers are drawn by us and come inside the app: when you send one, <strong>no image travels</strong>, only a small code, encrypted like any message, and the other person's phone draws the sticker. The server does not learn it was a sticker. Someone on an older version of the app gets the matching emoji.</p>
+    </div>
+  </details>
+  <details class="qa" id="what-is-a-link-preview">
+    <summary>What is a link preview?</summary>
+    <div class="answer">
+    <p>When you send a link, a card with the page's title and an image appears above the message. <strong>Your phone</strong> fetches it, before sending, and the card travels encrypted with the message: the recipient never contacts the site, and the server never sees the link. The site sees your request, as if you had opened the link. You can remove the card with the <strong>×</strong> before sending, or turn previews off in <strong>Settings → “Preview links”</strong>. Some sites (Facebook, for example) only show the page to people who are signed in, and then there is no card.</p>
+    </div>
+  </details>
+  <details class="qa" id="are-there-stickers">
+    <summary>Are there stickers?</summary>
+    <div class="answer">
+    <p>Yes. In a conversation, tap the smiley beside the paperclip. Seixo's stickers are drawn by us and come inside the app: when you send one, <strong>no image travels</strong>, only a small code, encrypted like any message, and the other person's phone draws the sticker. The server does not learn it was a sticker. Someone on an older version of the app gets the matching emoji.</p>
 
   <p>You can also <strong>make your own</strong>: in the same sheet, under “My stickers”, tap <strong>+</strong> and choose a photo. If the photo has a transparent background (on iPhone, pressing and holding a person or an animal in Photos cuts it out), the sticker keeps it. Your stickers stay only on your phone and travel encrypted like a photo. When someone sends you a sticker they made, press and hold it and choose <strong>“Add to my stickers”</strong>. WhatsApp stickers cannot be brought over: they are locked inside WhatsApp.</p>
-
-  <h2>Does the other person know if I take a screenshot?</h2>
-  <p>Yes. If you take a screenshot inside a conversation, a line appears in that conversation, for everyone, saying that you did. It does not send a notification.</p>
+    </div>
+  </details>
+  <details class="qa" id="does-the-other-person-know-if-i-take-a-screenshot">
+    <summary>Does the other person know if I take a screenshot?</summary>
+    <div class="answer">
+    <p>Yes. If you take a screenshot inside a conversation, a line appears in that conversation, for everyone, saying that you did. It does not send a notification.</p>
   <p>It is a courtesy, not a protection. The iPhone only tells the app once the screenshot has been taken, and a photo of the screen taken with another phone is not detected at all. What the notice changes is that a screenshot here is no longer silent. Android goes further: inside a conversation, screenshots and screen recordings are blocked (they come out black), and the conversation does not show in the recent apps list either.</p>
-
-  <h2>Why doesn't the notification say who wrote, or what they said?</h2>
-  <p>Because there is no way for it to, and because it is better this way.</p>
+    </div>
+  </details>
+  <details class="qa" id="why-doesn-t-the-notification-say-who-wrote-or-what-they-said">
+    <summary>Why doesn't the notification say who wrote, or what they said?</summary>
+    <div class="answer">
+    <p>Because there is no way for it to, and because it is better this way.</p>
   <p>The server that sends the notification <strong>never saw the content</strong> of the message: it received it already encrypted. It does not even say which conversation it is: that does not travel in the notification, precisely so that Apple and the push service never learn who you talk to. The generic wording is chosen by your phone, not by us.</p>
   <p>A side effect that is an advantage: anyone glancing at your lock screen learns nothing. When you open the app, it takes you to the right conversation.</p>
   <p>If a conversation bothers you without warranting a block, you can <strong>mute</strong> it: press and hold it in the list and choose "Mute". With people who already use version 2.0, the server no longer knows which conversation each message belongs to, so the app asks them, in an encrypted and silent message, to send to you from there without a notification.</p>
-
-  <h2>What is the "safety number" and when should I compare it?</h2>
-  <p>It is the fingerprint of your conversation. Inside a conversation, under <strong>"Verify"</strong>, you see a long number, and the other person sees exactly the same one, if you really are talking to each other with nobody in between.</p>
+    </div>
+  </details>
+  <details class="qa" id="what-is-the-safety-number-and-when-should-i-compare-it">
+    <summary>What is the "safety number" and when should I compare it?</summary>
+    <div class="answer">
+    <p>It is the fingerprint of your conversation. Inside a conversation, under <strong>"Verify"</strong>, you see a long number, and the other person sees exactly the same one, if you really are talking to each other with nobody in between.</p>
   <p>Compare it <strong>through another channel</strong>: side by side, or over a call. If it matches, you are fine.</p>
   <p>If the app ever warns you that somebody's key has <strong>changed</strong>, it is almost always because they reinstalled the app or changed phones. But it is also what you would see if somebody were impersonating them, and the app has no way to tell the two apart. So ask them, through another channel, before carrying on.</p>
-
-  <h2>Can you read my messages? What does the server know?</h2>
-  <p>Read them, no. Messages are encrypted on your phone before they leave, and the key never leaves it. What reaches the server is a block it cannot open.</p>
+    </div>
+  </details>
+  <details class="qa" id="can-you-read-my-messages-what-does-the-server-know">
+    <summary>Can you read my messages? What does the server know?</summary>
+    <div class="answer">
+    <p>Read them, no. Messages are encrypted on your phone before they leave, and the key never leaves it. What reaches the server is a block it cannot open.</p>
   <p>What it does <strong>see</strong>, set out in full in the <a href="en.html">privacy policy</a>:</p>
   <p>From version 2.0, this depends on who is at the other end. <strong>Between two people who both have 2.0</strong>:</p>
   <ul>
@@ -268,12 +227,18 @@
   <p>The names you give contacts, the names and photos of groups and your profile (if you create one) never reach the server in readable form.</p>
   <p>And you do not have to take our word for any of this. On any message, press and hold and choose <strong>"What the server saw"</strong>: the app reads that message from the server right then and shows you exactly what is there. For a message that went through the mailbox, the app cannot read it back, because it sits in the recipient's mailbox and leaves as soon as they receive it: it explains what the server saw of it instead. In Settings, <strong>"What the server knows"</strong> does the same for your whole account, and at the end has a button that shows you the IP address the host sees you with at that moment. With a VPN, you see the VPN's address.</p>
   <p>News appears in the <strong>"Seixo"</strong> conversation, with the blue badge, at the top of the conversation list. It comes from a public list, the same for everyone. The app fetches it without saying who you are, and what you have read stays only on your phone. That conversation is not an account: nobody can imitate it or write to you from it.</p>
-
-  <h2>What is the demo account?</h2>
-  <p>An automatic account of ours that replies by itself with sample messages. It exists so the app can be tried on a single phone, mainly by the App Store review team, and it does not appear anywhere in the app. One important difference: because our server is its phone, <strong>what you write to it is read by the server</strong>, unlike any conversation with a person. The details are in the <a href="en.html">privacy policy</a>.</p>
-
-  <h2>Somebody is harassing me. What do I do?</h2>
-  <ul>
+    </div>
+  </details>
+  <details class="qa" id="what-is-the-demo-account">
+    <summary>What is the demo account?</summary>
+    <div class="answer">
+    <p>An automatic account of ours that replies by itself with sample messages. It exists so the app can be tried on a single phone, mainly by the App Store review team, and it does not appear anywhere in the app. One important difference: because our server is its phone, <strong>what you write to it is read by the server</strong>, unlike any conversation with a person. The details are in the <a href="en.html">privacy policy</a>.</p>
+    </div>
+  </details>
+  <details class="qa" id="somebody-is-harassing-me-what-do-i-do">
+    <summary>Somebody is harassing me. What do I do?</summary>
+    <div class="answer">
+    <ul>
     <li><strong>In a one-to-one conversation:</strong> open it, tap <strong>"⋯"</strong> at the top and choose <strong>"Block"</strong>. They can no longer write to you or call you. In version 2.0, the app also changes your access key and gives the new one to your other contacts, silently. During a call, the same is in the call screen's <strong>"⋯"</strong>.</li>
     <li><strong>In a group:</strong> open <strong>"Members"</strong> and block that person. Their messages stop reaching you (in the group and in any conversation) while they stay in the group and are never told. If you would rather leave, tap <strong>"⋯"</strong> at the top of the conversation and choose <strong>"Leave group"</strong>.</li>
     <li><strong>To tell us:</strong> press and hold the message and choose <strong>"Report"</strong>. The report reaches us immediately, with that message (text, photo or audio), and it is the only way we can ever see it, because we cannot read messages. In a one-to-one conversation you can also report the person from the <strong>“⋯”</strong> at the top of the conversation, or from the call screen.</li>
@@ -281,9 +246,12 @@
   </ul>
   <p>Received messages containing offensive language are hidden, and received photos are blurred, until you tap them.</p>
   <p>Everyone you have blocked is listed under <strong>Settings → Blocked</strong>, and it can be undone.</p>
-
-  <h2>What if someone forces me to open the app?</h2>
-  <p>You can set a <strong>panic code</strong>. In <strong>Settings → App lock</strong>, choose "Seixo code": the app will ask for a six-digit code that it checks itself. There you can set a second code, the panic code.</p>
+    </div>
+  </details>
+  <details class="qa" id="what-if-someone-forces-me-to-open-the-app">
+    <summary>What if someone forces me to open the app?</summary>
+    <div class="answer">
+    <p>You can set a <strong>panic code</strong>. In <strong>Settings → App lock</strong>, choose "Seixo code": the app will ask for a six-digit code that it checks itself. There you can set a second code, the panic code.</p>
   <p>If someone forces you to open Seixo, you type the panic code instead of the real one. The app opens as if it had just been installed, and that is what it becomes: everything on this phone is erased at that moment, conversations, photos, keys and settings, and it stops receiving notifications.</p>
   <p>Your account stays on the server. With your backup and the 12 words you can restore it later, on this phone or another, and talk to the same contacts again. Old messages do not come back.</p>
   <ul>
@@ -292,18 +260,24 @@
     <li><strong>The Seixo code does not use Face ID.</strong> If it did, anyone could just hold the phone up to your face. If you forget it, the only way out is to reinstall the app.</li>
   </ul>
   <p>What it does not protect against: someone who already copied the phone's contents before you typed the code.</p>
-
-  <h2>How do I delete my account, and what disappears?</h2>
-  <p><strong>Settings → Delete account.</strong> This is not a button that only clears this phone:</p>
+    </div>
+  </details>
+  <details class="qa" id="how-do-i-delete-my-account-and-what-disappears">
+    <summary>How do I delete my account, and what disappears?</summary>
+    <div class="answer">
+    <p><strong>Settings → Delete account.</strong> This is not a button that only clears this phone:</p>
   <ul>
     <li><strong>On the server:</strong> your identity, your keys, your conversations, your block list and your notification token are deleted.</li>
     <li><strong>On the phone:</strong> the keys, the messages and everything else the app had stored.</li>
   </ul>
   <p>If the server does not confirm the deletion, nothing is deleted locally: you are left with an intact account and a clear error, rather than a half-wiped phone and an account you cannot be sure still exists.</p>
   <p>What we cannot delete are messages already delivered to somebody else's phone. Those stay with them until their timer runs out.</p>
-
-  <h2>If I don't use the app for a long time, do I lose my account?</h2>
-  <p>Yes. An account that goes <strong>six months without being opened is deleted</strong>, along with everything belonging to it.</p>
+    </div>
+  </details>
+  <details class="qa" id="if-i-don-t-use-the-app-for-a-long-time-do-i-lose-my-account">
+    <summary>If I don't use the app for a long time, do I lose my account?</summary>
+    <div class="answer">
+    <p>Yes. An account that goes <strong>six months without being opened is deleted</strong>, along with everything belonging to it.</p>
   <p>That is deliberate: what is never deleted eventually becomes an archive, and an archive is something somebody can one day demand be handed over. To make this work we keep only the day of last use: never the time.</p>
   <p>Opening the app now and then is enough. And note that this applies to an account you have a backup of too: if the account is deleted, the backup no longer gets you back in.</p>
 
@@ -314,12 +288,26 @@
   <p>Updates are not automatic: when there is a new version, the app tells you, with the link to download it.</p>
   <p><strong>On some phones (Huawei, Xiaomi and Samsung especially)</strong>, battery saving stops the app from waking while it is closed, and notifications or calls arrive late or not at all. If that happens, in the phone's battery settings, allow Seixo to start and run in the background.</p>
   <p>There are no plans for desktop.</p>
-
-  <h2>My question isn't here</h2>
-  <div class="contact-box">
+    </div>
+  </details>
+  <details class="qa" id="my-question-isn-t-here">
+    <summary>My question isn't here</summary>
+    <div class="answer">
+    <div class="contact-box">
     <p style="margin:0">Write to <strong><a href="mailto:seixo.app@proton.me">seixo.app@proton.me</a></strong></p>
   </div>
   <p>A note on what we can answer: we cannot see your messages, your conversations, or who your contacts are. That means a great deal another service would sort out for you ("restore my account", "recover that message") has no solution on our side. It is the price of everything else on this page.</p>
+    </div>
+  </details>
+  </main>
 </div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="promise"><img src="assets/pebble-64.png" alt="" width="30" height="27"><p>Seixo is an end-to-end encrypted messenger with no phone number, email or password. These pages use no cookies, no analytics and nothing from other companies.</p></div>
+    <div><h4>Documents</h4><ul><li><a href="en.html">Privacy</a></li><li><a href="terms-en.html">Terms</a></li><li><a href="faq-en.html">FAQ</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:seixo.app@proton.me">seixo.app@proton.me</a></li><li><a href="https://apps.apple.com/app/id6799254811">App Store</a></li><li><a href="https://github.com/Xeixos-corp/seixo">Open source</a></li></ul></div>
+  </div>
+</footer>
 </body>
 </html>

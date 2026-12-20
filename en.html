@@ -4,129 +4,58 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seixo: Privacy policy</title>
-<style>
-  :root {
-    color-scheme: light dark;
-    --bg: #F5F1EC;
-    --surface: #FFFFFF;
-    --border: #DDD6CB;
-    --text: #2B2A27;
-    --text-secondary: #6B6558;
-    --accent: #CC785C;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #262624;
-      --surface: #30302E;
-      --border: #47463F;
-      --text: #F2EFE9;
-      --text-secondary: #B3ADA0;
-      --accent: #DA9179;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-  }
-  .wrapper {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 48px 24px 80px;
-  }
-  header {
-    margin-bottom: 32px;
-  }
-  .brand {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--accent);
-    margin: 0 0 8px;
-  }
-  h1 {
-    font-size: 28px;
-    margin: 0 0 8px;
-  }
-  .updated {
-    font-size: 14px;
-    color: var(--text-secondary);
-    margin: 0;
-  }
-  h2 {
-    font-size: 19px;
-    margin: 36px 0 12px;
-    border-top: 1px solid var(--border);
-    padding-top: 24px;
-  }
-  p, li {
-    font-size: 15px;
-    color: var(--text);
-  }
-  ul {
-    padding-left: 20px;
-  }
-  li {
-    margin-bottom: 8px;
-  }
-  a {
-    color: var(--accent);
-  }
-  strong {
-    font-weight: 600;
-  }
-  .contact-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 20px;
-    margin-top: 12px;
-  }
-  .lang-switch {
-    font-size: 13px;
-    margin-bottom: 24px;
-  }
-  .lang-switch a {
-    margin-right: 12px;
-    text-decoration: none;
-  }
-  .lang-switch a.current {
-    color: var(--text);
-    font-weight: 600;
-    text-decoration: underline;
-  }
-  .doc-switch {
-    margin-top: -12px;
-  }
-</style>
+<meta name="theme-color" content="#F5F1EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1F1D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="alternate" hreflang="pt" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="alternate" hreflang="es" href="es.html">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
-<div class="wrapper">
-  <nav class="lang-switch">
-    <a href="index.html">Português</a>
-    <a href="en.html" class="current">English</a>
-    <a href="es.html">Español</a>
-  </nav>
-  <nav class="lang-switch doc-switch">
-    <a href="en.html" class="current">Privacy policy</a>
-    <a href="terms-en.html">Terms of use</a>
-    <a href="faq-en.html">FAQ</a>
-  </nav>
-  <header>
-    <p class="brand">Seixo</p>
-    <h1>Privacy policy</h1>
-    <p class="updated">Last updated: 12 December 2026</p>
-  </header>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="faq-en.html"><img src="assets/pebble-64.png" alt="" width="28" height="25">Seixo</a>
+    <nav class="nav" aria-label="Pages"><a href="en.html" class="current" aria-current="page">Privacy</a><a href="terms-en.html">Terms</a><a href="faq-en.html">FAQ</a><a href="convite-en.html">Invite</a></nav>
+    <nav class="lang" aria-label="Language"><a href="index.html" hreflang="pt" lang="pt">PT</a><a href="en.html" hreflang="en" lang="en" class="current">EN</a><a href="es.html" hreflang="es" lang="es">ES</a></nav>
+  </div>
+</header>
 
+<section class="hero">
+  <div class="pebble"><img src="assets/pebble.png" alt="" width="320" height="285"></div>
+  <p class="eyebrow">Seixo</p>
+  <h1>Privacy policy</h1>
+    <p class="updated">Last updated: 12 December 2026</p>
+</section>
+
+<div class="page with-toc">
+    <nav class="toc" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <ol>
+          <li><a href="#in-short">In short</a></li>
+          <li><a href="#what-the-server-keeps">What the server keeps</a></li>
+          <li><a href="#ip-addresses">IP addresses</a></li>
+          <li><a href="#phone-permissions">Phone permissions</a></li>
+          <li><a href="#what-we-do-not-collect">What we do not collect</a></li>
+          <li><a href="#how-long-we-keep-data">How long we keep data</a></li>
+          <li><a href="#who-else-has-access-to-your-data">Who else has access to your data</a></li>
+          <li><a href="#reports">Reports</a></li>
+          <li><a href="#demo-account">Demo account</a></li>
+          <li><a href="#your-rights">Your rights</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#children">Children</a></li>
+          <li><a href="#changes-to-this-policy">Changes to this policy</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </details>
+    </nav>
+  <main class="doc">
   <p>This policy describes, accurately and verifiably against the app's actual source code, what data the Seixo app collects, who else has access to it, for how long, and how you can ask for it to be deleted.</p>
   <p>Data controller: Bruno, individual developer of the Seixo app. Contact: <a href="mailto:seixo.app@proton.me">seixo.app@proton.me</a>.</p>
 
-  <h2>In short</h2>
+  <h2 id="in-short">In short</h2>
   <ul>
     <li>We never ask for a phone number, name, email or access to your contacts. If you want, you can show a name and a photo to the people you choose: they travel encrypted and the server does not see them.</li>
     <li>The server can never read your messages or listen to your calls: they are encrypted on your phone before they leave it. The exceptions are a message someone reports (the person who received it chooses to show it), and what you write to our automatic demo account.</li>
@@ -135,7 +64,7 @@
     <li>We use no third-party advertising, analytics or tracking.</li>
   </ul>
 
-  <h2>What the server keeps</h2>
+  <h2 id="what-the-server-keeps">What the server keeps</h2>
   <p><strong>About your account:</strong></p>
   <ul>
     <li><strong>A random identifier</strong>, created the first time you open the app. It is not linked to any data about you.</li>
@@ -226,7 +155,7 @@
     <li><strong>The backup file does not stay with us.</strong> It lives wherever you put it, and only opens with your 12 words, which we never receive.</li>
   </ul>
 
-  <h2>IP addresses</h2>
+  <h2 id="ip-addresses">IP addresses</h2>
   <p>Like any internet service, the server sees the IP address you connect from. It appears in two places, and we can only act on one of them.</p>
   <p><strong>In our database</strong>, where we can act:</p>
   <ul>
@@ -247,7 +176,7 @@
   <p><strong>See what the host sees.</strong> In Settings, “What the server knows”, a button shows you the IP address your request reaches the server with at that moment. The answer comes from a function of ours that only hands back the address that arrived with the request: it stores nothing, logs nothing and asks no outside service where your IP is. The country, city and provider stay in the hosting provider's entry layer and never reach that function, so the button does not show them. It only runs when you press the button. The request itself goes into the hosting logs, like any other.</p>
   <p><strong>Notices.</strong> Seixo's news appears in a conversation of its own, <strong>"Seixo"</strong>, with a blue badge, at the top of the conversation list. It is not an account: nobody writes to you from it, you cannot reply and it sends no notifications. The app fetches the news from the server, and that request goes <strong>without your account's identification</strong>: the list is public and the same for everyone, and the hosting logs keep only the IP, not the account. Which news you have read is kept only on your phone. We have no statistics about it.</p>
 
-  <h2>Phone permissions</h2>
+  <h2 id="phone-permissions">Phone permissions</h2>
   <ul>
     <li><strong>Camera</strong>: to scan a contact's QR code, to take photos you choose to send and for your profile photo or a group of yours, if you want one. A QR code is read on the phone and never sent or stored; a photo only leaves if you send it, encrypted.</li>
     <li><strong>Photos</strong>: no access to your library. When you choose a photo to send, the phone’s own system (iPhone or Android) shows you your library and hands the app only the one you picked.</li>
@@ -258,10 +187,10 @@
     <li><strong>Notifications</strong>: so you know a message has arrived and, on Android, to show a ringing call full screen.</li>
   </ul>
 
-  <h2>What we do not collect</h2>
+  <h2 id="what-we-do-not-collect">What we do not collect</h2>
   <p>Phone number, name (the one on your profile, if you create it, travels encrypted and we cannot read it), real email (unless you write to us for support), your phone's contact list, location (the one you send in a conversation travels encrypted and we cannot read it), photos or advertising identifiers. We use no analytics, tracking or advertising SDKs.</p>
 
-  <h2>How long we keep data</h2>
+  <h2 id="how-long-we-keep-data">How long we keep data</h2>
   <ul>
     <li><strong>Messages</strong>: deleted from the server when the timer you chose runs out (between 30 seconds and 1 week, for the conversation or for a single message), even if nobody opens the app. In the mailbox (version 2.0) they leave sooner: as soon as the recipient's phone collects them.</li>
     <li><strong>Per-minute counts</strong> (deliveries to each mailbox and files uploaded by each account): <strong>2 minutes</strong>.</li>
@@ -276,7 +205,7 @@
     <li><strong>Server backups</strong>: the database is copied every day, and each copy is deleted after 7 days. What you delete can remain in those copies until then. Messages stay encrypted.</li>
   </ul>
 
-  <h2>Who else has access to your data</h2>
+  <h2 id="who-else-has-access-to-your-data">Who else has access to your data</h2>
   <ul>
     <li><strong>The people in the conversation</strong>: only they can decrypt the content, on their own phones.</li>
     <li><strong>Supabase Inc.</strong>, which hosts the database, the server and the encrypted photo and file uploads in the European Union (Paris). It has access to the data described above and to the encrypted content, which it cannot read, as well as to the content of reported messages. It is a United States company: the servers are in Europe, but the company operating them is subject to US law, and a legal demand made there can reach it. What would be there to hand over is exactly what this policy describes: encrypted text nobody outside the conversation can open, and minimal metadata that deletes itself within the periods given above.</li>
@@ -287,7 +216,7 @@
     <li><strong>No one else.</strong> We do not sell, rent or share data with advertisers, social networks or any other third parties.</li>
   </ul>
 
-  <h2>Reports</h2>
+  <h2 id="reports">Reports</h2>
   <p>You can report a message or a person. It is the <strong>only way message content ever reaches the server in readable form</strong> (apart from what is written to the demo account, below), and it happens only because the person who received it chooses to show it.</p>
   <ul>
     <li><strong>A report keeps:</strong> who reported, the reported account, the conversation (if it exists on the server; a one-to-one conversation that exists only on the phones is reported without one), and the reported message: its text, or the photo or voice message itself, which the reporter chooses to send. For a reported file, only its name goes: the file itself is not sent. For a reported location, the location does not go. <strong>Reporting a profile</strong> sends the name and photo that person shows you. <strong>Reporting a group photo</strong> sends that photo, and the account reported is the one that created the group. In a one-to-one conversation this also reveals who sent that message, which the server does not normally keep.</li>
@@ -297,7 +226,7 @@
     <li><strong>What can happen to the reported account:</strong> if three different people report it, it is suspended automatically until reviewed. If the report is confirmed, the account is expelled. A suspended or expelled account stays marked on the server for as long as it exists, and it is the only one that can see that mark.</li>
   </ul>
 
-  <h2>Demo account</h2>
+  <h2 id="demo-account">Demo account</h2>
   <p>There is an automatic demo account so the app can be tried on a single phone: it is used mainly by the App Store review team. Since version 1.14 the app offers it, in a card on the conversation list, to anyone who has no conversation yet: you only write to it if you choose to try it.</p>
   <ul>
     <li><strong>It is ours, and the server is its phone.</strong> So, unlike any other conversation, <strong>what you write to the demo account is decrypted by our server</strong>: it is the other end of the conversation. It reads each message only to reply, with sample messages that are always the same (one of them with offensive language, to show the filter), and it does not keep or log what it read.</li>
@@ -308,26 +237,35 @@
     <li><strong>In version 2.0, the demo account has no mailbox</strong>: the conversation with it still goes through the server as before, and the server knows who writes to it, because it is the one reading.</li>
   </ul>
 
-  <h2>Your rights</h2>
+  <h2 id="your-rights">Your rights</h2>
   <ul>
     <li><strong>Delete your account and all data</strong>: at any time, under Settings → “Delete account and all data”. This deletes your identity, keys, conversation memberships, block list, notification and call tokens, your mailbox with whatever is waiting in it, and backup credentials from the server, and clears the data on your phone. Messages you already sent remain encrypted until their timer deletes them, and any backup you saved stops working.</li>
     <li><strong>Access, correct or request a copy of your data</strong>: write to seixo.app@proton.me. Since we do not know who you are, we may ask for the ID shown in the app to find your data.</li>
     <li>If you are in the European Union, these correspond to the rights of access, rectification, erasure and portability under the GDPR.</li>
   </ul>
 
-  <h2>Security</h2>
+  <h2 id="security">Security</h2>
   <p>Messages are end-to-end encrypted with the Signal Protocol (PQXDH and Double Ratchet), using the official <code>libsignal</code> library. From version 2.0, between people who have it, they are also delivered with sealed sender (the same mechanism Signal uses): the sender's name is encrypted inside the message, and the recipient checks it with a certificate signed by a key of ours, whose public part ships inside the app. Your keys are stored encrypted on your phone, protected by the Keychain (iOS) or Keystore (Android), and temporary session keys are renewed every 2 days. On the iPhone, the key that protects them becomes available only after you have unlocked the phone once since switching it on, and it never leaves the phone: that is what lets you answer a call on the lock screen. Voice calls are encrypted with DTLS-SRTP, with keys agreed inside the Signal session. This is not an absolute guarantee: no app can protect you if your own phone is compromised, or if someone photographs the screen with another device.</p>
 
-  <h2>Children</h2>
+  <h2 id="children">Children</h2>
   <p>The app is for adults <strong>18 and over</strong> only, as the terms of use say. We do not knowingly request data from minors. We do not have an age verification mechanism.</p>
 
-  <h2>Changes to this policy</h2>
+  <h2 id="changes-to-this-policy">Changes to this policy</h2>
   <p>If this policy changes significantly, it will be reflected on this page with a revised update date.</p>
 
-  <h2>Contact</h2>
+  <h2 id="contact">Contact</h2>
   <div class="contact-box">
     <p style="margin:0">Questions, requests about your data, or reports:<br><strong><a href="mailto:seixo.app@proton.me">seixo.app@proton.me</a></strong></p>
   </div>
+  </main>
 </div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="promise"><img src="assets/pebble-64.png" alt="" width="30" height="27"><p>Seixo is an end-to-end encrypted messenger with no phone number, email or password. These pages use no cookies, no analytics and nothing from other companies.</p></div>
+    <div><h4>Documents</h4><ul><li><a href="en.html">Privacy</a></li><li><a href="terms-en.html">Terms</a></li><li><a href="faq-en.html">FAQ</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:seixo.app@proton.me">seixo.app@proton.me</a></li><li><a href="https://apps.apple.com/app/id6799254811">App Store</a></li><li><a href="https://github.com/Xeixos-corp/seixo">Open source</a></li></ul></div>
+  </div>
+</footer>
 </body>
 </html>

@@ -4,134 +4,48 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seixo: Perguntas frequentes</title>
-<style>
-  :root {
-    color-scheme: light dark;
-    --bg: #F5F1EC;
-    --surface: #FFFFFF;
-    --border: #DDD6CB;
-    --text: #2B2A27;
-    --text-secondary: #6B6558;
-    --accent: #CC785C;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #262624;
-      --surface: #30302E;
-      --border: #47463F;
-      --text: #F2EFE9;
-      --text-secondary: #B3ADA0;
-      --accent: #DA9179;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-  }
-  .wrapper {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 48px 24px 80px;
-  }
-  header {
-    margin-bottom: 32px;
-  }
-  .brand {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--accent);
-    margin: 0 0 8px;
-  }
-  h1 {
-    font-size: 28px;
-    margin: 0 0 8px;
-  }
-  .updated {
-    font-size: 14px;
-    color: var(--text-secondary);
-    margin: 0;
-  }
-  h2 {
-    font-size: 19px;
-    margin: 36px 0 12px;
-    border-top: 1px solid var(--border);
-    padding-top: 24px;
-  }
-  p, li {
-    font-size: 15px;
-    color: var(--text);
-  }
-  ul {
-    padding-left: 20px;
-  }
-  li {
-    margin-bottom: 8px;
-  }
-  a {
-    color: var(--accent);
-  }
-  strong {
-    font-weight: 600;
-  }
-  .contact-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 20px;
-    margin-top: 12px;
-  }
-  .lang-switch {
-    font-size: 13px;
-    margin-bottom: 24px;
-  }
-  .lang-switch a {
-    margin-right: 12px;
-    text-decoration: none;
-  }
-  .lang-switch a.current {
-    color: var(--text);
-    font-weight: 600;
-    text-decoration: underline;
-  }
-  .doc-switch {
-    margin-top: -12px;
-  }
-</style>
+<meta name="theme-color" content="#F5F1EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1F1D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="alternate" hreflang="pt" href="faq.html">
+<link rel="alternate" hreflang="en" href="faq-en.html">
+<link rel="alternate" hreflang="es" href="faq-es.html">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
-<div class="wrapper">
-  <nav class="lang-switch">
-    <a href="faq.html" class="current">Português</a>
-    <a href="faq-en.html">English</a>
-    <a href="faq-es.html">Español</a>
-  </nav>
-  <nav class="lang-switch doc-switch">
-    <a href="index.html">Política de privacidade</a>
-    <a href="terms.html">Termos de utilização</a>
-    <a href="faq.html" class="current">Perguntas frequentes</a>
-  </nav>
-  <header>
-    <p class="brand">Seixo</p>
-    <h1>Perguntas frequentes</h1>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="faq.html"><img src="assets/pebble-64.png" alt="" width="28" height="25">Seixo</a>
+    <nav class="nav" aria-label="Páginas"><a href="index.html">Privacidade</a><a href="terms.html">Termos</a><a href="faq.html" class="current" aria-current="page">Perguntas frequentes</a><a href="convite.html">Convidar</a></nav>
+    <nav class="lang" aria-label="Language"><a href="faq.html" hreflang="pt" lang="pt" class="current">PT</a><a href="faq-en.html" hreflang="en" lang="en">EN</a><a href="faq-es.html" hreflang="es" lang="es">ES</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="pebble"><img src="assets/pebble.png" alt="" width="320" height="285"></div>
+  <p class="eyebrow">Seixo</p>
+  <h1>Perguntas frequentes</h1>
     <p class="updated">Última atualização: 8 de dezembro de 2026</p>
-  </header>
+</section>
 
+<div class="page">
+  <main class="doc">
   <p>Respostas às perguntas que a Seixo levanta por ser diferente das outras apps de mensagens: não pede número de telefone, não guarda as tuas conversas e não consegue lê-las. Tudo o que está aqui é verificável no comportamento da app.</p>
-
-  <h2>Preciso de número de telefone, de email ou de palavra-passe?</h2>
-  <p>Não. Nenhum dos três, e não há sítio onde os pedir.</p>
+  <div class="faq-tools"><input class="faq-search" type="search" placeholder="Procurar nas perguntas" aria-label="Procurar nas perguntas"></div>
+  <p class="faq-empty">Nenhuma pergunta tem essas palavras.</p>
+  <details class="qa" id="preciso-de-numero-de-telefone-de-email-ou-de-palavra-passe">
+    <summary>Preciso de número de telefone, de email ou de palavra-passe?</summary>
+    <div class="answer">
+    <p>Não. Nenhum dos três, e não há sítio onde os pedir.</p>
   <p>Quando abres a app pela primeira vez, ela cria uma identidade no teu telemóvel: um par de chaves criptográficas que nunca saem dali, e um identificador aleatório que não está ligado a nada teu. É tudo. Não há registo, não há sessão para iniciar, não há nada para esquecer.</p>
   <p>A contrapartida está na pergunta seguinte, e vale a pena lê-la agora e não quando for tarde.</p>
-
-  <h2>Mudei de telemóvel. Como levo a minha conta comigo?</h2>
-  <p>Antes de mudares, no telemóvel antigo: <strong>Definições → Cópia de segurança → Criar cópia de segurança</strong>.</p>
+    </div>
+  </details>
+  <details class="qa" id="mudei-de-telemovel-como-levo-a-minha-conta-comigo">
+    <summary>Mudei de telemóvel. Como levo a minha conta comigo?</summary>
+    <div class="answer">
+    <p>Antes de mudares, no telemóvel antigo: <strong>Definições → Cópia de segurança → Criar cópia de segurança</strong>.</p>
   <p>Recebes duas coisas, e precisas das duas:</p>
   <ul>
     <li><strong>Doze palavras.</strong> Escreve-as num papel. São elas que abrem o ficheiro, e não existe mais nenhuma via.</li>
@@ -140,9 +54,12 @@
   <p>Guarda-os <strong>separados</strong>. Um ficheiro sem as palavras não serve de nada a quem o encontre; as palavras sem o ficheiro também não.</p>
   <p>No telemóvel novo, no primeiro ecrã, escolhe <strong>«Já tenho uma cópia de segurança»</strong>, indica o ficheiro e escreve as doze palavras.</p>
   <p>O que atravessa: <strong>quem tu és</strong>, o teu ID e a tua chave. Os teus contactos continuam a falar contigo sem terem de te verificar outra vez. O que <strong>não</strong> atravessa: as mensagens. Ficam no telemóvel antigo e desaparecem de lá quando o temporizador delas chegar ao fim.</p>
-
-  <h2>Perdi o telemóvel e não tinha cópia de segurança. Conseguem recuperar a minha conta?</h2>
-  <p>Não. E não é má vontade nem política da casa: <strong>não temos como</strong>.</p>
+    </div>
+  </details>
+  <details class="qa" id="perdi-o-telemovel-e-nao-tinha-copia-de-seguranca-conseguem-r">
+    <summary>Perdi o telemóvel e não tinha cópia de segurança. Conseguem recuperar a minha conta?</summary>
+    <div class="answer">
+    <p>Não. E não é má vontade nem política da casa: <strong>não temos como</strong>.</p>
   <p>A chave que decifra as tuas conversas só existiu dentro daquele telemóvel. Nunca a recebemos, nunca a guardámos, não há cópia em lado nenhum. Uma app onde o dono pudesse repor a conta de alguém seria uma app onde o dono pode entrar na conta de qualquer pessoa, e então nada do resto desta página seria verdade.</p>
   <p>O que acontece na prática:</p>
   <ul>
@@ -151,17 +68,23 @@
     <li>Quem já falava contigo vai ver um aviso de que a tua chave de segurança mudou. É o sistema a funcionar bem, não uma avaria: é o mesmo aviso que apareceria se alguém se estivesse a tentar fazer passar por ti.</li>
   </ul>
   <p>Se houver uma coisa a fazer depois de ler esta página, é a cópia de segurança.</p>
-
-  <h2>O que é o meu ID e a quem o posso dar?</h2>
-  <p>É o teu endereço dentro da Seixo: uma sequência aleatória que não diz nada sobre ti, nem nome, nem país, nem telefone, porque a app nunca soube nada disso.</p>
+    </div>
+  </details>
+  <details class="qa" id="o-que-e-o-meu-id-e-a-quem-o-posso-dar">
+    <summary>O que é o meu ID e a quem o posso dar?</summary>
+    <div class="answer">
+    <p>É o teu endereço dentro da Seixo: uma sequência aleatória que não diz nada sobre ti, nem nome, nem país, nem telefone, porque a app nunca soube nada disso.</p>
   <p>Encontra-lo em <strong>«O meu ID»</strong>, na lista de conversas, com um código QR. Quem estiver a teu lado lê o código; quem estiver longe recebe o ID copiado por onde te der jeito.</p>
   <p><strong>A forma mais simples de começar é um convite.</strong> Na lista de conversas, carrega em <strong>«Convidar alguém»</strong> e envia o link por onde quiseres. Quando a outra pessoa tocar nele, a conversa abre-se. Se ainda não tiver o Seixo, o link explica como o instalar, e o convite fica copiado: depois de criar a conta, a app pergunta «Vieste por um convite?» e basta carregar em <strong>Colar</strong>. Cada convite serve uma vez e expira ao fim de 7 dias, e em <strong>Definições → «Os teus convites»</strong> podes cancelar os que ainda não foram usados.</p>
 
   <p><strong>Não há nomes de utilizador nem números de telefone.</strong> Para falares com alguém, precisas do ID dessa pessoa: escrever o nome dela não serve. Se te mandarem a mensagem inteira («O meu ID da Seixo: …»), podes colá-la toda no campo, com o botão <strong>Colar</strong>: a app encontra o ID lá dentro. Num grupo, quem já é teu contacto escolhe-se da lista, sem ID.</p>
   <p>Podes dá-lo a quem quiseres. A única coisa que permite é iniciar uma conversa contigo, e se essa pessoa se tornar incómoda, bloqueia-la e deixa de te conseguir escrever.</p>
-
-  <h2>Porque é que as mensagens desaparecem? Posso mudar o tempo?</h2>
-  <p>Porque é o que uma conversa faz quando ninguém a está a arquivar: acaba. Uma mensagem que já não existe não pode ser lida por quem pegue no telemóvel daqui a uns meses.</p>
+    </div>
+  </details>
+  <details class="qa" id="porque-e-que-as-mensagens-desaparecem-posso-mudar-o-tempo">
+    <summary>Porque é que as mensagens desaparecem? Posso mudar o tempo?</summary>
+    <div class="answer">
+    <p>Porque é o que uma conversa faz quando ninguém a está a arquivar: acaba. Uma mensagem que já não existe não pode ser lida por quem pegue no telemóvel daqui a uns meses.</p>
   <p>Dentro de cada conversa, no topo, escolhes: <strong>30 segundos, 5 minutos, 1 hora, 1 dia ou 1 semana</strong>. Começa em 1 dia.</p>
   <p>Dois pormenores que ninguém descobre sozinho:</p>
   <ul>
@@ -169,13 +92,19 @@
     <li>Para uma única mensagem mais curta do que o costume, <strong>mantém o dedo no botão de enviar</strong> e escolhe o tempo. Só aparecem tempos mais curtos do que o da conversa: serve para dizer uma coisa de passagem, não para contornar o que a conversa combinou.</li>
   </ul>
   <p>Quando o tempo acaba, a mensagem desaparece dos telemóveis e do servidor. O que não podemos prometer é o que está fora da app: quem tiver a mensagem à frente pode fotografá-la ou copiá-la, aqui como em qualquer lado.</p>
-
-  <h2>Posso apagar uma mensagem que já enviei?</h2>
-  <p>Sim: mantém o dedo sobre a mensagem e escolhe «Apagar agora». Desaparece do servidor, do teu telemóvel e do telemóvel da outra pessoa: logo, se ela tiver a app aberta, ou da próxima vez que a abrir. Numa fotografia, o ficheiro vai com ela.</p>
+    </div>
+  </details>
+  <details class="qa" id="posso-apagar-uma-mensagem-que-ja-enviei">
+    <summary>Posso apagar uma mensagem que já enviei?</summary>
+    <div class="answer">
+    <p>Sim: mantém o dedo sobre a mensagem e escolhe «Apagar agora». Desaparece do servidor, do teu telemóvel e do telemóvel da outra pessoa: logo, se ela tiver a app aberta, ou da próxima vez que a abrir. Numa fotografia, o ficheiro vai com ela.</p>
   <p>Qualquer pessoa da conversa pode apagar qualquer mensagem, sua ou dos outros. O que nenhuma app consegue desfazer é o que já foi visto: a outra pessoa pode já ter lido a mensagem, ou ter feito uma captura de ecrã.</p>
-
-  <h2>As fotografias que envio revelam onde estou?</h2>
-  <p>Não. É a pergunta certa a fazer, porque normalmente revelam.</p>
+    </div>
+  </details>
+  <details class="qa" id="as-fotografias-que-envio-revelam-onde-estou">
+    <summary>As fotografias que envio revelam onde estou?</summary>
+    <div class="answer">
+    <p>Não. É a pergunta certa a fazer, porque normalmente revelam.</p>
   <p>Uma fotografia tirada com o telemóvel leva escondidos a localização exacta, o modelo do aparelho e a hora ao segundo. Numa app onde ninguém sabe o teu nome, uma fotografia do teu gato podia dar a morada de tua casa.</p>
   <p>Por isso, antes de sair, a fotografia é <strong>refeita a partir dos píxeis</strong>: sai um ficheiro novo, sem nada disso. E a app não confia que funcionou: lê o ficheiro que produziu, campo a campo, e <strong>recusa enviar</strong> se tiver ficado algum dado que não devia. Se alguma vez vires essa recusa, é a app a proteger-te, não uma avaria.</p>
   <p>Três coisas mais que convém saberes:</p>
@@ -185,21 +114,30 @@
     <li><strong>As fotografias desaparecem como as mensagens.</strong> No servidor ficam no máximo 24 horas, e são apagadas cerca de um minuto depois da mensagem a que pertencem.</li>
     <li><strong>Não há botão para guardar uma fotografia recebida.</strong> Seria a forma mais fácil de a tirar do alcance do temporizador. Quem quiser mesmo guardá-la pode tirar uma captura de ecrã, mas aí é uma decisão, não um toque por engano, e a outra pessoa fica a saber. No Android nem isso: as capturas estão bloqueadas dentro das conversas.</li>
   </ul>
-
-  <h2>Posso enviar ficheiros, como um PDF ou um Excel?</h2>
-  <p>Sim, até <strong>10 MB</strong> cada. Carrega no clipe ao lado da caixa de texto e escolhe <strong>«Escolher ficheiro»</strong>.</p>
+    </div>
+  </details>
+  <details class="qa" id="posso-enviar-ficheiros-como-um-pdf-ou-um-excel">
+    <summary>Posso enviar ficheiros, como um PDF ou um Excel?</summary>
+    <div class="answer">
+    <p>Sim, até <strong>10 MB</strong> cada. Carrega no clipe ao lado da caixa de texto e escolhe <strong>«Escolher ficheiro»</strong>.</p>
   <p>O ficheiro é cifrado no teu telemóvel, como uma fotografia, e o servidor nunca vê o conteúdo, o nome nem o tipo: só o tamanho arredondado. Fica no servidor no máximo 24 horas.</p>
   <p>Há uma diferença importante, e por isso a app avisa antes de cada envio: <strong>um ficheiro não é limpo.</strong> Uma fotografia, a app refá-la de raiz e tira-lhe a localização. Um PDF, um Word ou um Excel não se consegue refazer, e pode levar escondidos o nome de quem o escreveu, o nome do computador, datas, versões anteriores, comentários ou fotografias com localização. Tudo isso vai cifrado e só quem recebe o pode ver, mas vai. Se o ficheiro for sensível, vale a pena limpá-lo antes, por exemplo exportando-o de novo como PDF.</p>
   <p>E quem recebe um ficheiro pode guardá-lo ou abri-lo noutra app. A partir daí, já não depende do temporizador da conversa.</p>
-
-  <h2>Posso enviar a minha localização?</h2>
-  <p>Sim, uma vez de cada vez. Carrega no clipe e escolhe <strong>«Enviar a minha localização»</strong>. A app mostra-te o que vai acontecer e só envia se confirmares.</p>
+    </div>
+  </details>
+  <details class="qa" id="posso-enviar-a-minha-localizacao">
+    <summary>Posso enviar a minha localização?</summary>
+    <div class="answer">
+    <p>Sim, uma vez de cada vez. Carrega no clipe e escolhe <strong>«Enviar a minha localização»</strong>. A app mostra-te o que vai acontecer e só envia se confirmares.</p>
   <p>A localização vai cifrada só para aquela conversa, como uma mensagem: o servidor nunca a vê. É a posição desse momento, não acompanha os teus movimentos, e desaparece com o temporizador da conversa. O Seixo só pede acesso à localização «durante a utilização» e nunca a lê em segundo plano.</p>
   <p>Quem recebe vê as coordenadas e um botão <strong>«Abrir num mapa»</strong>, que oferece o Mapas e, se estiverem instalados, o Google Maps e o Waze. Só nesse momento a empresa do mapa escolhido fica a saber de que sítio se trata, porque é ela que desenha o mapa. Por isso a app não mostra um mapa logo na conversa.</p>
   <p><strong>Numa emergência, não contes com o Seixo.</strong> Liga para o 112 ou usa a função de emergência do teu telemóvel (Emergência SOS no iPhone, SOS de emergência no Android), que também pode enviar a tua localização aos teus contactos de emergência. Uma mensagem depende de a outra pessoa ter o telemóvel ligado e ver a notificação.</p>
-
-  <h2>Posso fazer chamadas de voz?</h2>
-  <p>Sim, numa conversa a dois, entre iPhone e Android. Carrega no telefone no topo da conversa. Quem recebe vê a chamada como uma chamada normal, mesmo com o ecrã bloqueado e a app fechada, e atende ou recusa da forma habitual.</p>
+    </div>
+  </details>
+  <details class="qa" id="posso-fazer-chamadas-de-voz">
+    <summary>Posso fazer chamadas de voz?</summary>
+    <div class="answer">
+    <p>Sim, numa conversa a dois, entre iPhone e Android. Carrega no telefone no topo da conversa. Quem recebe vê a chamada como uma chamada normal, mesmo com o ecrã bloqueado e a app fechada, e atende ou recusa da forma habitual.</p>
 
   <p><strong>O teu telemóvel só toca para quem já tem conversa contigo</strong>: alguém a quem já escreveste pelo menos uma vez, ou com quem foste tu a começar a conversa. Se outra pessoa abrir uma conversa contigo e ligar logo, o telefone não toca: fica uma linha na conversa a dizer que ligou. Se lhe responderes, as chamadas seguintes já tocam. Isto não depende das mensagens: mesmo depois de desaparecerem, continua a contar.</p>
 
@@ -214,37 +152,58 @@
   <p>As chamadas do Seixo não aparecem no histórico da app Telefone e não se sincronizam com o iCloud. Na conversa fica uma linha com a duração, que desaparece com o temporizador.</p>
 
   <p>Por agora não há chamadas de vídeo nem chamadas de grupo. <strong>E numa emergência, liga para o 112</strong>: o Seixo não liga para números de telefone.</p>
-
-  <h2>Posso ter um nome e uma fotografia de perfil?</h2>
-  <p>Sim, se quiseres. Em <strong>Definições → Perfil</strong> escolhes um nome, uma fotografia (tirada na hora ou da galeria) e quem os vê: <strong>ninguém</strong> (é o que está por omissão), <strong>todos os teus contactos</strong> ou <strong>só alguns</strong>. Contactos são as pessoas com quem tens uma conversa a dois.</p>
+    </div>
+  </details>
+  <details class="qa" id="posso-ter-um-nome-e-uma-fotografia-de-perfil">
+    <summary>Posso ter um nome e uma fotografia de perfil?</summary>
+    <div class="answer">
+    <p>Sim, se quiseres. Em <strong>Definições → Perfil</strong> escolhes um nome, uma fotografia (tirada na hora ou da galeria) e quem os vê: <strong>ninguém</strong> (é o que está por omissão), <strong>todos os teus contactos</strong> ou <strong>só alguns</strong>. Contactos são as pessoas com quem tens uma conversa a dois.</p>
   <p>O perfil vai cifrado, dentro da conversa com cada pessoa que escolheste: o servidor não vê o nome nem a fotografia. Se tirares alguém da lista, o teu perfil desaparece do telemóvel dessa pessoa. Se ela já te tiver dado um nome no telemóvel dela, continua a ver esse. Quem ainda tem uma versão antiga da app não vê perfis.</p>
   <p>Se o perfil de alguém te incomodar, no botão <strong>«⋯»</strong> da conversa podes <strong>escondê-lo</strong> ou <strong>denunciá-lo</strong>.</p>
-
-  <h2>O que é a pré-visualização de um link?</h2>
-  <p>Quando envias um link, aparece por cima da mensagem um cartão com o título e uma imagem da página. É <strong>o teu telemóvel</strong> que vai buscar isso, antes de enviar, e o cartão vai cifrado com a mensagem: quem recebe não contacta o site, e o servidor nunca vê o link. O site vê o teu pedido, como se tivesses aberto o link. Podes tirar o cartão com o <strong>×</strong> antes de enviar, ou desligar as pré-visualizações em <strong>Definições → «Pré-visualizar links»</strong>. Alguns sites (o Facebook, por exemplo) só mostram a página a quem tem sessão iniciada, e aí não há cartão.</p>
-
-  <h2>Há stickers?</h2>
-  <p>Sim. Numa conversa, carrega na carinha ao lado do clipe. Os stickers do Seixo são desenhados por nós e já vêm dentro da app: ao enviares um, <strong>não viaja nenhuma imagem</strong>, só um pequeno código cifrado como qualquer mensagem, e o telemóvel de quem recebe desenha o sticker. O servidor não fica a saber que foi um sticker. Quem tiver uma versão antiga da app recebe o emoji equivalente.</p>
+    </div>
+  </details>
+  <details class="qa" id="o-que-e-a-pre-visualizacao-de-um-link">
+    <summary>O que é a pré-visualização de um link?</summary>
+    <div class="answer">
+    <p>Quando envias um link, aparece por cima da mensagem um cartão com o título e uma imagem da página. É <strong>o teu telemóvel</strong> que vai buscar isso, antes de enviar, e o cartão vai cifrado com a mensagem: quem recebe não contacta o site, e o servidor nunca vê o link. O site vê o teu pedido, como se tivesses aberto o link. Podes tirar o cartão com o <strong>×</strong> antes de enviar, ou desligar as pré-visualizações em <strong>Definições → «Pré-visualizar links»</strong>. Alguns sites (o Facebook, por exemplo) só mostram a página a quem tem sessão iniciada, e aí não há cartão.</p>
+    </div>
+  </details>
+  <details class="qa" id="ha-stickers">
+    <summary>Há stickers?</summary>
+    <div class="answer">
+    <p>Sim. Numa conversa, carrega na carinha ao lado do clipe. Os stickers do Seixo são desenhados por nós e já vêm dentro da app: ao enviares um, <strong>não viaja nenhuma imagem</strong>, só um pequeno código cifrado como qualquer mensagem, e o telemóvel de quem recebe desenha o sticker. O servidor não fica a saber que foi um sticker. Quem tiver uma versão antiga da app recebe o emoji equivalente.</p>
 
   <p>Também podes <strong>criar os teus</strong>: na mesma folha, em «Os meus stickers», carrega no <strong>+</strong> e escolhe uma fotografia. Se a fotografia tiver o fundo transparente (no iPhone, um toque longo sobre uma pessoa ou um animal nas Fotografias recorta-o), o sticker fica assim. Os teus stickers ficam só no teu telemóvel e vão cifrados como uma fotografia. Quando alguém te envia um sticker que criou, mantém o dedo sobre ele e escolhe <strong>«Adicionar aos meus stickers»</strong>. Os stickers do WhatsApp não podem ser trazidos: ficam fechados dentro do WhatsApp.</p>
-
-  <h2>A outra pessoa sabe se eu fizer uma captura de ecrã?</h2>
-  <p>Sim. Se fizeres uma captura de ecrã dentro de uma conversa, aparece nessa conversa, para todos, uma linha a dizer que o fizeste. Não gera notificação.</p>
+    </div>
+  </details>
+  <details class="qa" id="a-outra-pessoa-sabe-se-eu-fizer-uma-captura-de-ecra">
+    <summary>A outra pessoa sabe se eu fizer uma captura de ecrã?</summary>
+    <div class="answer">
+    <p>Sim. Se fizeres uma captura de ecrã dentro de uma conversa, aparece nessa conversa, para todos, uma linha a dizer que o fizeste. Não gera notificação.</p>
   <p>É uma cortesia, não uma protecção. O iPhone só avisa a app depois de a captura estar feita, e uma fotografia tirada ao ecrã com outro telemóvel não é detectada de todo. O que o aviso muda é que uma captura aqui deixa de ser silenciosa. No Android vai-se mais longe: dentro de uma conversa, as capturas e as gravações de ecrã ficam bloqueadas (saem pretas), e a conversa também não aparece na lista de apps recentes.</p>
-
-  <h2>Porque é que a notificação não diz quem escreveu nem o que dizia?</h2>
-  <p>Porque não há como dizer, e porque é melhor assim.</p>
+    </div>
+  </details>
+  <details class="qa" id="porque-e-que-a-notificacao-nao-diz-quem-escreveu-nem-o-que-d">
+    <summary>Porque é que a notificação não diz quem escreveu nem o que dizia?</summary>
+    <div class="answer">
+    <p>Porque não há como dizer, e porque é melhor assim.</p>
   <p>O servidor que envia a notificação <strong>nunca viu o conteúdo</strong> da mensagem: recebeu-a já cifrada. Nem sequer diz de que conversa se trata: essa informação não viaja na notificação, precisamente para que a Apple e o serviço de envio não fiquem a saber com quem falas. O texto genérico é escolhido pelo teu telemóvel, não por nós.</p>
   <p>Efeito secundário que é uma vantagem: quem espreite o teu ecrã bloqueado não fica a saber nada. Ao abrires a app, ela leva-te à conversa certa.</p>
   <p>Se uma conversa te incomoda sem ser ao ponto de a bloqueares, podes <strong>silenciá-la</strong>: mantém o dedo sobre ela na lista e escolhe «Silenciar». Com quem já usa a versão 2.0, o servidor já não sabe de que conversa é cada mensagem, por isso a app pede a essas pessoas, numa mensagem cifrada e silenciosa, que te enviem dali sem notificação.</p>
-
-  <h2>O que é o «número de segurança» e quando o devo comparar?</h2>
-  <p>É a impressão digital da vossa conversa. Dentro de uma conversa, em <strong>«Verificar»</strong>, vês um número comprido, e a outra pessoa vê exactamente o mesmo, se estiverem mesmo a falar um com o outro e mais ninguém estiver pelo meio.</p>
+    </div>
+  </details>
+  <details class="qa" id="o-que-e-o-numero-de-seguranca-e-quando-o-devo-comparar">
+    <summary>O que é o «número de segurança» e quando o devo comparar?</summary>
+    <div class="answer">
+    <p>É a impressão digital da vossa conversa. Dentro de uma conversa, em <strong>«Verificar»</strong>, vês um número comprido, e a outra pessoa vê exactamente o mesmo, se estiverem mesmo a falar um com o outro e mais ninguém estiver pelo meio.</p>
   <p>Compara-o <strong>por outra via</strong>: lado a lado, ou por chamada. Se bater certo, está tudo bem.</p>
   <p>Se um dia a app te avisar que a chave de alguém <strong>mudou</strong>, quase sempre é porque essa pessoa reinstalou a app ou mudou de telemóvel. Mas é também o que se veria se alguém estivesse a tentar fazer-se passar por ela, e a app não tem como distinguir as duas coisas. Por isso pergunta-lhe, por outra via, antes de continuar.</p>
-
-  <h2>Vocês conseguem ler as minhas mensagens? O que é que o servidor sabe?</h2>
-  <p>Ler, não. As mensagens são cifradas no teu telemóvel antes de saírem e a chave nunca sai de lá. O que chega ao servidor é um bloco que ele não consegue abrir.</p>
+    </div>
+  </details>
+  <details class="qa" id="voces-conseguem-ler-as-minhas-mensagens-o-que-e-que-o-servid">
+    <summary>Vocês conseguem ler as minhas mensagens? O que é que o servidor sabe?</summary>
+    <div class="answer">
+    <p>Ler, não. As mensagens são cifradas no teu telemóvel antes de saírem e a chave nunca sai de lá. O que chega ao servidor é um bloco que ele não consegue abrir.</p>
   <p>O que ele <strong>vê</strong>, e que dizemos por inteiro na <a href="index.html">política de privacidade</a>:</p>
   <p>A partir da versão 2.0, isto depende de quem está do outro lado. <strong>Entre duas pessoas que já tenham a 2.0</strong>:</p>
   <ul>
@@ -268,12 +227,18 @@
   <p>Os nomes que dás aos contactos, os nomes e as fotografias dos grupos e o teu perfil (se o criares) nunca chegam ao servidor em texto legível.</p>
   <p>E não tens de acreditar só no que aqui escrevemos. Em qualquer mensagem, mantém o dedo e escolhe <strong>«O que o servidor viu»</strong>: a app lê essa mensagem no servidor nesse momento e mostra-te exactamente o que lá está. Numa mensagem que foi pela caixa de correio, a app não a consegue ler de volta, porque está na caixa de quem a recebe e sai de lá quando essa pessoa a recebe: explica-te o que o servidor viu dela. Em Definições, <strong>«O que o servidor sabe»</strong> faz o mesmo para a tua conta inteira, e no fim tem um botão que te mostra o endereço IP com que o alojamento te vê nesse momento. Com uma VPN, vês o endereço da VPN.</p>
   <p>As <strong>novidades</strong> aparecem na conversa <strong>«Seixo»</strong>, com o selo azul, no topo da lista de conversas. Vêm de uma lista pública, igual para toda a gente. A app vai buscá-la sem dizer quem és, e o que já leste fica só no teu telemóvel. Essa conversa não é uma conta: ninguém consegue imitá-la nem escrever-te a partir dela.</p>
-
-  <h2>O que é a conta de demonstração?</h2>
-  <p>Uma conta automática, nossa, que responde sozinha com mensagens de exemplo. Existe para que a app possa ser experimentada num só telemóvel, sobretudo pela equipa de revisão da App Store, e não aparece em lado nenhum da app. Há uma diferença importante: como o nosso servidor faz de telemóvel dela, <strong>o que lhe escreves é lido pelo servidor</strong>, ao contrário de qualquer conversa com uma pessoa. Os pormenores estão na <a href="index.html">política de privacidade</a>.</p>
-
-  <h2>Alguém me está a incomodar. O que faço?</h2>
-  <ul>
+    </div>
+  </details>
+  <details class="qa" id="o-que-e-a-conta-de-demonstracao">
+    <summary>O que é a conta de demonstração?</summary>
+    <div class="answer">
+    <p>Uma conta automática, nossa, que responde sozinha com mensagens de exemplo. Existe para que a app possa ser experimentada num só telemóvel, sobretudo pela equipa de revisão da App Store, e não aparece em lado nenhum da app. Há uma diferença importante: como o nosso servidor faz de telemóvel dela, <strong>o que lhe escreves é lido pelo servidor</strong>, ao contrário de qualquer conversa com uma pessoa. Os pormenores estão na <a href="index.html">política de privacidade</a>.</p>
+    </div>
+  </details>
+  <details class="qa" id="alguem-me-esta-a-incomodar-o-que-faco">
+    <summary>Alguém me está a incomodar. O que faço?</summary>
+    <div class="answer">
+    <ul>
     <li><strong>Numa conversa a dois:</strong> abre a conversa, carrega em <strong>«⋯»</strong> no topo e escolhe <strong>«Bloquear»</strong>. Essa pessoa deixa de te conseguir escrever e ligar. Na versão 2.0, a app muda também a tua chave de acesso e entrega a nova aos teus outros contactos, em silêncio. Durante uma chamada, o mesmo está no <strong>«⋯»</strong> do ecrã da chamada.</li>
     <li><strong>Num grupo:</strong> abre <strong>«Membros»</strong> e bloqueia essa pessoa. As mensagens dela deixam de te chegar (no grupo e em qualquer conversa) enquanto ela continua no grupo e não fica a saber. Se preferires sair, carrega em <strong>«⋯»</strong> no topo da conversa e escolhe <strong>«Sair do grupo»</strong>.</li>
     <li><strong>Para nos dizeres:</strong> mantém o dedo sobre a mensagem e escolhe <strong>«Denunciar»</strong>. A denúncia chega-nos de imediato, com essa mensagem (texto, fotografia ou áudio), e é a única forma de a vermos, porque não conseguimos ler as mensagens. Numa conversa a dois, também podes denunciar a pessoa no <strong>«⋯»</strong> no topo da conversa, ou no ecrã de uma chamada.</li>
@@ -281,9 +246,12 @@
   </ul>
   <p>Mensagens recebidas com linguagem ofensiva aparecem ocultadas, e as fotografias recebidas aparecem desfocadas, até tocares nelas.</p>
   <p>Quem bloqueaste fica em <strong>Definições → Bloqueados</strong>, e podes desfazer.</p>
-
-  <h2>E se alguém me obrigar a abrir a app?</h2>
-  <p>Podes definir um <strong>código de pânico</strong>. Em <strong>Definições → Bloqueio da app</strong>, escolhe «Código do Seixo»: a app passa a pedir um código de seis dígitos, verificado por ela própria. Aí podes definir um segundo código, o de pânico.</p>
+    </div>
+  </details>
+  <details class="qa" id="e-se-alguem-me-obrigar-a-abrir-a-app">
+    <summary>E se alguém me obrigar a abrir a app?</summary>
+    <div class="answer">
+    <p>Podes definir um <strong>código de pânico</strong>. Em <strong>Definições → Bloqueio da app</strong>, escolhe «Código do Seixo»: a app passa a pedir um código de seis dígitos, verificado por ela própria. Aí podes definir um segundo código, o de pânico.</p>
   <p>Se alguém te obrigar a abrir o Seixo, escreves o de pânico em vez do verdadeiro. A app abre como se tivesse acabado de ser instalada, e é isso que passa a ser: tudo o que estava neste telemóvel é apagado nesse instante, conversas, fotografias, chaves e definições, e deixa de receber notificações.</p>
   <p>A tua conta continua no servidor. Com a cópia de segurança e as 12 palavras, podes recuperá-la mais tarde, neste ou noutro telemóvel, e voltar a falar com os mesmos contactos. As mensagens antigas não voltam.</p>
   <ul>
@@ -292,18 +260,24 @@
     <li><strong>O código do Seixo não usa Face ID.</strong> Se usasse, bastava alguém encostar o telemóvel à tua cara. Se te esqueceres dele, a única saída é reinstalar a app.</li>
   </ul>
   <p>O que não protege: quem já tiver copiado o conteúdo do telemóvel antes de escreveres o código.</p>
-
-  <h2>Como apago a minha conta, e o que é que desaparece?</h2>
-  <p><strong>Definições → Apagar conta.</strong> Não é um botão que limpa só este telemóvel:</p>
+    </div>
+  </details>
+  <details class="qa" id="como-apago-a-minha-conta-e-o-que-e-que-desaparece">
+    <summary>Como apago a minha conta, e o que é que desaparece?</summary>
+    <div class="answer">
+    <p><strong>Definições → Apagar conta.</strong> Não é um botão que limpa só este telemóvel:</p>
   <ul>
     <li><strong>No servidor:</strong> a tua identidade, as tuas chaves, as tuas conversas, a tua lista de bloqueados e o teu token de notificações são apagados.</li>
     <li><strong>No telemóvel:</strong> as chaves, as mensagens e tudo o resto que a app tinha guardado.</li>
   </ul>
   <p>Se o servidor não confirmar a eliminação, nada é apagado localmente: ficas com a conta intacta e um erro à frente, em vez de meio telemóvel limpo e uma conta que não sabes se ainda existe.</p>
   <p>O que não podemos apagar são as mensagens que já foram entregues ao telemóvel de outra pessoa. Essas ficam com ela até o temporizador delas acabar.</p>
-
-  <h2>Se eu não usar a app durante muito tempo, perco a conta?</h2>
-  <p>Sim. Uma conta que passe <strong>seis meses sem ser aberta é apagada</strong>, com tudo o que lhe pertence.</p>
+    </div>
+  </details>
+  <details class="qa" id="se-eu-nao-usar-a-app-durante-muito-tempo-perco-a-conta">
+    <summary>Se eu não usar a app durante muito tempo, perco a conta?</summary>
+    <div class="answer">
+    <p>Sim. Uma conta que passe <strong>seis meses sem ser aberta é apagada</strong>, com tudo o que lhe pertence.</p>
   <p>É deliberado: o que nunca se apaga acaba por ser um arquivo, e um arquivo é uma coisa que alguém pode um dia exigir que se entregue. Para isto funcionar guardamos apenas o dia do último uso: nunca a hora.</p>
   <p>Basta abrires a app de vez em quando. E repara que isto também se aplica a uma conta de que tenhas cópia de segurança: se a conta for apagada, a cópia deixa de servir para voltar a entrar.</p>
 
@@ -314,12 +288,26 @@
   <p>As atualizações não são automáticas: quando houver uma versão nova, a app avisa, com o link para a descarregar.</p>
   <p><strong>Nalguns telemóveis (sobretudo Huawei, Xiaomi e Samsung)</strong>, a poupança de bateria impede a app de acordar quando está fechada, e as notificações ou as chamadas chegam tarde ou não chegam. Se isso acontecer, nas definições de bateria do telemóvel, deixa o Seixo arrancar e correr em segundo plano.</p>
   <p>Para computador não há planos.</p>
-
-  <h2>Não encontrei aqui a minha pergunta</h2>
-  <div class="contact-box">
+    </div>
+  </details>
+  <details class="qa" id="nao-encontrei-aqui-a-minha-pergunta">
+    <summary>Não encontrei aqui a minha pergunta</summary>
+    <div class="answer">
+    <div class="contact-box">
     <p style="margin:0">Escreve para <strong><a href="mailto:seixo.app@proton.me">seixo.app@proton.me</a></strong></p>
   </div>
   <p>Uma nota sobre o que podemos responder: não conseguimos ver as tuas mensagens, nem as tuas conversas, nem quem são os teus contactos. Isso quer dizer que muita coisa que outro serviço resolveria por ti («reponham-me a conta», «recuperem aquela mensagem») aqui não tem solução do nosso lado. É o preço de tudo o resto que está nesta página.</p>
+    </div>
+  </details>
+  </main>
 </div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="promise"><img src="assets/pebble-64.png" alt="" width="30" height="27"><p>O Seixo é um mensageiro cifrado de ponta a ponta, sem número de telefone, email nem palavra-passe. Estas páginas não usam cookies, estatísticas nem nada de outras empresas.</p></div>
+    <div><h4>Documentos</h4><ul><li><a href="index.html">Privacidade</a></li><li><a href="terms.html">Termos</a></li><li><a href="faq.html">Perguntas frequentes</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li><a href="mailto:seixo.app@proton.me">seixo.app@proton.me</a></li><li><a href="https://apps.apple.com/app/id6799254811">App Store</a></li><li><a href="https://github.com/Xeixos-corp/seixo">Código aberto</a></li></ul></div>
+  </div>
+</footer>
 </body>
 </html>
