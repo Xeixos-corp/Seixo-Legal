@@ -26,7 +26,7 @@
   <div class="pebble"><img src="assets/pebble.png" alt="" width="320" height="285"></div>
   <p class="eyebrow">Seixo</p>
   <h1>Privacy policy</h1>
-    <p class="updated">Last updated: 12 December 2026</p>
+    <p class="updated">Last updated: 23 December 2026</p>
 </section>
 
 <div class="page with-toc">
@@ -69,7 +69,7 @@
   <ul>
     <li><strong>A random identifier</strong>, created the first time you open the app. It is not linked to any data about you.</li>
     <li><strong>Your public identity key and temporary public keys</strong> (Signal Protocol), so other people can start encrypted conversations with you. Private keys never leave your phone.</li>
-    <li><strong>The date you last used the app</strong> (the day only, never the time), so abandoned accounts can be deleted.</li>
+    <li><strong>The date you last used the app</strong> (the day only), so abandoned accounts can be deleted. The authentication service also keeps the time of the last two session renewals: see “<a href="#ip-addresses">IP addresses</a>”.</li>
     <li><strong>The list of people you have blocked</strong>, visible only to you. It stays on the server because of people still using a version older than 2.0. With people who already use 2.0, blocking is done by your phone (see “About your mailbox”).</li>
     <li><strong>Your mailbox</strong> (from version 2.0): that it is yours, and an irreversible fingerprint (hash) of your access key. See “About your mailbox”.</li>
     <li><strong>A notification token</strong> for your phone and the generic text your phone chose to display (for example, “You have a new message.”). It never includes the content or the sender.</li>
@@ -160,6 +160,7 @@
   <p><strong>In our database</strong>, where we can act:</p>
   <ul>
     <li>The authentication service records the IP and device type for each session. <strong>We erase both fields every minute.</strong></li>
+    <li>The authentication service keeps the time at which the app renews its session, which happens when you use it. <strong>We erase that history every minute</strong>, leaving only the last two renewals of each session, needed so that you don't lose your account if the network fails.</li>
     <li>The authentication audit log is deleted after <strong>one hour</strong>.</li>
   </ul>
   <p><strong>In the hosting logs</strong>, where we cannot. Before a request reaches our code, the provider's entry layer records it. That record keeps:</p>

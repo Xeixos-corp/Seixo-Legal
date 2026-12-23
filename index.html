@@ -26,7 +26,7 @@
   <div class="pebble"><img src="assets/pebble.png" alt="" width="320" height="285"></div>
   <p class="eyebrow">Seixo</p>
   <h1>Política de privacidade</h1>
-    <p class="updated">Última atualização: 12 de dezembro de 2026</p>
+    <p class="updated">Última atualização: 23 de dezembro de 2026</p>
 </section>
 
 <div class="page with-toc">
@@ -69,7 +69,7 @@
   <ul>
     <li><strong>Um identificador aleatório</strong>, criado quando abres a app pela primeira vez. Não está ligado a nenhum dado teu.</li>
     <li><strong>A tua chave pública de identidade e chaves públicas temporárias</strong> (protocolo Signal), para outras pessoas poderem iniciar conversas cifradas contigo. As chaves privadas nunca saem do teu telemóvel.</li>
-    <li><strong>A data do último uso</strong> (só o dia, nunca a hora) para podermos apagar contas abandonadas.</li>
+    <li><strong>A data do último uso</strong> (só o dia) para podermos apagar contas abandonadas. O serviço de autenticação guarda também a hora das duas últimas renovações da sessão: ver «<a href="#enderecos-ip">Endereços IP</a>».</li>
     <li><strong>A lista de pessoas que bloqueaste</strong>, visível só para ti. Continua no servidor por causa das pessoas que ainda usam uma versão anterior à 2.0. Com quem já usa a 2.0, o bloqueio é feito pelo teu telemóvel (ver «Sobre a tua caixa de correio»).</li>
     <li><strong>A tua caixa de correio</strong> (a partir da versão 2.0): que é tua, e uma impressão irreversível (hash) da tua chave de acesso. Ver «Sobre a tua caixa de correio».</li>
     <li><strong>Um token de notificações</strong> do teu telemóvel e os textos genéricos que o teu telemóvel escolheu mostrar (por exemplo, «Tens uma mensagem nova.»). Nunca incluem o conteúdo nem quem enviou.</li>
@@ -160,6 +160,7 @@
   <p><strong>Na nossa base de dados</strong>, onde temos poder para agir:</p>
   <ul>
     <li>O serviço de autenticação regista o IP e o tipo de dispositivo em cada sessão. <strong>Apagamos esses dois campos a cada minuto.</strong></li>
+    <li>O serviço de autenticação guarda a hora a que a app renova a sessão, o que acontece quando a usas. <strong>Apagamos esse histórico a cada minuto</strong> e ficam só as duas últimas renovações de cada sessão, necessárias para não perderes a conta se a rede falhar.</li>
     <li>O registo de auditoria da autenticação é apagado ao fim de <strong>uma hora</strong>.</li>
   </ul>
   <p><strong>Nos registos do alojamento</strong>, onde não temos. Antes de um pedido chegar ao nosso código, a camada de entrada do fornecedor regista-o. Esse registo guarda:</p>

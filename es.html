@@ -26,7 +26,7 @@
   <div class="pebble"><img src="assets/pebble.png" alt="" width="320" height="285"></div>
   <p class="eyebrow">Seixo</p>
   <h1>Política de privacidad</h1>
-    <p class="updated">Última actualización: 12 de diciembre de 2026</p>
+    <p class="updated">Última actualización: 23 de diciembre de 2026</p>
 </section>
 
 <div class="page with-toc">
@@ -69,7 +69,7 @@
   <ul>
     <li><strong>Un identificador aleatorio</strong>, creado la primera vez que abres la app. No está vinculado a ningún dato tuyo.</li>
     <li><strong>Tu clave pública de identidad y claves públicas temporales</strong> (protocolo Signal), para que otras personas puedan iniciar conversaciones cifradas contigo. Las claves privadas nunca salen de tu teléfono.</li>
-    <li><strong>La fecha del último uso</strong> (solo el día, nunca la hora) para poder borrar cuentas abandonadas.</li>
+    <li><strong>La fecha del último uso</strong> (solo el día) para poder borrar cuentas abandonadas. El servicio de autenticación guarda también la hora de las dos últimas renovaciones de la sesión: ver «<a href="#direcciones-ip">Direcciones IP</a>».</li>
     <li><strong>La lista de personas que has bloqueado</strong>, visible solo para ti. Sigue en el servidor por las personas que aún usan una versión anterior a la 2.0. Con quien ya usa la 2.0, el bloqueo lo hace tu teléfono (ver «Sobre tu buzón»).</li>
     <li><strong>Tu buzón</strong> (a partir de la versión 2.0): que es tuyo, y una huella irreversible (hash) de tu clave de acceso. Ver «Sobre tu buzón».</li>
     <li><strong>Un token de notificaciones</strong> de tu teléfono y los textos genéricos que tu teléfono eligió mostrar (por ejemplo, «Tienes un mensaje nuevo.»). Nunca incluyen el contenido ni quién lo envió.</li>
@@ -160,6 +160,7 @@
   <p><strong>En nuestra base de datos</strong>, donde sí podemos:</p>
   <ul>
     <li>El servicio de autenticación registra la IP y el tipo de dispositivo en cada sesión. <strong>Borramos esos dos campos cada minuto.</strong></li>
+    <li>El servicio de autenticación guarda la hora a la que la app renueva la sesión, lo que ocurre cuando la usas. <strong>Borramos ese historial cada minuto</strong> y quedan solo las dos últimas renovaciones de cada sesión, necesarias para que no pierdas la cuenta si falla la red.</li>
     <li>El registro de auditoría de la autenticación se borra al cabo de <strong>una hora</strong>.</li>
   </ul>
   <p><strong>En los registros del alojamiento</strong>, donde no podemos. Antes de que una petición llegue a nuestro código, la capa de entrada del proveedor la registra. Ese registro guarda:</p>
