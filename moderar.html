@@ -44,6 +44,7 @@
   .evidence { margin-top: 12px; }
   .evidence img { max-width: 100%; border-radius: 10px; display: block; }
   .evidence audio { width: 100%; }
+  .evidence video { max-width: 100%; max-height: 70vh; border-radius: 10px; display: block; background: #000; }
   blockquote { margin: 0; white-space: pre-wrap; word-break: break-word; border-left: 3px solid var(--accent); padding-left: 12px; }
   code { font-size: 13px; word-break: break-all; }
   .muted { color: var(--text-secondary); font-size: 14px; }
@@ -99,18 +100,29 @@
     var what = el('div', 'card');
     what.append(el('p', 'label', rep.content ? 'Reported message' : 'Report'));
     what.append(rep.content ? el('blockquote', null, rep.content) : el('p', null, 'A report about the person, without a specific message.'));
-    // The photo or recording the reporter chose to send. The link is signed
+    // The photo, recording or video the reporter chose to send. The link is signed
     // and expires in ten minutes; reopening the email link makes a new one.
     if (rep.evidenceKind) {
       var box = el('div', 'evidence');
       if (!rep.evidenceUrl) {
-        box.append(el('p', 'muted', 'The file did not reach the server (the person may have lost their connection while reporting).'));
+        box.append(el('p', 'muted', rep.evidenceKind === 'video'
+          ? 'The video has not arrived. It can take a few minutes: open this page again from the email. If it is still missing, the person lost their connection while reporting.'
+          : 'The file did not reach the server (the person may have lost their connection while reporting).'));
       } else if (rep.evidenceKind === 'photo') {
         var img = el('img');
         img.src = rep.evidenceUrl;
         img.alt = 'Reported photo';
         img.onerror = function () { box.replaceChildren(el('p', 'muted', 'Could not show the photo. The link expires after 10 minutes: open it again from the email.')); };
         box.append(img);
+      } else if (rep.evidenceKind === 'video') {
+        // Never plays by itself: whoever opens this should choose to look.
+        var video = el('video');
+        video.controls = true;
+        video.preload = 'metadata';
+        video.setAttribute('playsinline', '');
+        video.src = rep.evidenceUrl;
+        video.onerror = function () { box.replaceChildren(el('p', 'muted', 'Could not show the video. The link expires after 10 minutes: open it again from the email.')); };
+        box.append(video);
       } else {
         var audio = el('audio');
         audio.controls = true;
